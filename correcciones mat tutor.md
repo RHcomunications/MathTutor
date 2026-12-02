@@ -1078,3 +1078,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 17. Selección de distractor en opciones semánticas (no magnitudes)
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/AdaptiveEngine.cs` (`GetAdaptedOptions`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se verifica si las opciones representan magnitudes numéricas antes de ordenar por `Math.Abs(o.Value - correct.Value)`; para opciones semánticas se selecciona el distractor de forma determinista usando la identidad del ejercicio.
+
+#### Bug 18. Consistencia de `RecalculateStars` sin historial de calificaciones
+- **Componente / Archivo:** `src/MathTutor.Core/Models/UserProfile.cs`, `tests/MathTutor.Tests/ProfileStorageTests.cs`.
+- **Corrección:** Se eliminó la condición `LessonStarRatings.Count > 0` en `RecalculateStars()` para que `StarsTotal` sea siempre `LessonStarRatings.Values.Sum()` (0 cuando no hay calificaciones).

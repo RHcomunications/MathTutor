@@ -246,10 +246,7 @@ public class UserProfile
     /// </summary>
     public int RecalculateStars()
     {
-        if (LessonStarRatings.Count > 0)
-        {
-            StarsTotal = LessonStarRatings.Values.Sum();
-        }
+        StarsTotal = LessonStarRatings.Values.Sum();
         return StarsTotal;
     }
 

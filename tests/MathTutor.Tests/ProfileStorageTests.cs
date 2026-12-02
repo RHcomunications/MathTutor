@@ -46,6 +46,11 @@ public class ProfileStorageTests : IDisposable
         profile.Preferences.SpeechRate = 3;
         profile.Preferences.SpeechVolume = 80;
         profile.CompletedLessonIds.Add("kinder_counting_01");
+        profile.LessonStarRatings["kinder_counting_01"] = 3;
+        profile.LessonStarRatings["kinder_shapes_01"] = 3;
+        profile.LessonStarRatings["kinder_colors_01"] = 3;
+        profile.LessonStarRatings["kinder_patterns_01"] = 3;
+        profile.LessonStarRatings["kinder_sizes_01"] = 3;
         profile.Disabilities.Add(DisabilityType.Visual);
 
         _storage.Save(profile);
@@ -563,6 +568,16 @@ public class ProfileStorageTests : IDisposable
         profile.Disability = DisabilityType.None;
         Assert.False(profile.HasDisability(DisabilityType.Motor));
         Assert.True(profile.HasDisability(DisabilityType.ADHD));
+    }
+
+    [Fact]
+    public void RecalculateStars_ResetsToZeroWhenHistoryIsEmpty()
+    {
+        var profile = new UserProfile { StarsTotal = 99 };
+        int result = profile.RecalculateStars();
+
+        Assert.Equal(0, result);
+        Assert.Equal(0, profile.StarsTotal);
     }
 
     public void Dispose()
