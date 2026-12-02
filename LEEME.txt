@@ -1,6 +1,6 @@
 ﻿MATH TUTOR ACCESIBLE
 Guía para familias, docentes y estudiantes
-Versión 1.11.1 - Octubre de 2026
+Versión 1.11.2 - Diciembre de 2026
 
 QUÉ ES MATH TUTOR
 
@@ -35,7 +35,7 @@ nada para usar el programa.
 
 CÓMO ABRIRLO
 
-1. Descarga el archivo MathTutor-v1.11.1-Windows.zip
+1. Descarga el archivo MathTutor-v1.11.2-Windows.zip
    desde la página de esta versión.
 
 2. Haz clic derecho sobre el archivo descargado y elige
@@ -187,21 +187,13 @@ No sé qué hacer:
 - Presiona F1 para escuchar o leer la instrucción otra vez.
 - Consulta el secreto matemático que aparece en la pantalla.
 
-NOVEDADES DE ESTA VERSIÓN (v1.11.1)
+NOVEDADES DE ESTA VERSIÓN (v1.11.2)
 
-- Expansión curricular oficial a 74 estaciones continuas del Reino del Conocimiento: desde preescolar y primaria hasta secundaria, preparatoria y programación inclusiva con DUA completo.
-- Foco y navegación accesible optimizados: compatibilidad total con lectores de pantalla (NVDA, JAWS y Narrador) sin trampas de teclado y foco inmediato en los manipulables de aprendizaje.
-- Manipulables didácticos enriquecidos: monedas, billetes, regla, reloj analógico, fracciones y gráficos con locución semántica y exploración no saturante.
-- Gamificación y estrellas sincronizadas: cálculo dinámico del total de estrellas y desbloqueo consistente de insignias.
-- Aleatorización y rejugabilidad: retos procedimentales al repetir misiones completadas para afianzar el dominio matemático.
-- Rendimiento ultra-rápido: arranque inmediato con caché curricular y latencia de audio de apoyos auditivos sub-milisegundo.
-
-GRACIAS
-
-Gracias por acompañar a niñas, niños y jóvenes en su
-aprendizaje. Math Tutor busca que cada estudiante se sienta
-capaz, escuchado y libre de aprender a su manera.
+- Voz interna de respaldo: si no hay lector de pantalla externo activo, la aplicación sintetiza las instrucciones, pistas y retroalimentación en español respetando la velocidad y el volumen del perfil (conmutable con F2).
+- Opciones reducidas sin penalización injusta: el seguimiento de respuestas ya probadas sobrevive al re-renderizado y conserva el foco en la opción elegida.
+- Mapa y progreso precisos: bloqueo efectivo de estaciones pendientes, estrellas reales ganadas en cada misión, racha expresada como aciertos seguidos y locución coherente al repetir misiones.
+- Ejercicios y regionalización mejorados: moneda y artículos regionales correctos, gráficas de barras con orden estricto, fracciones equivalentes y no equivalentes, ángulos sin revelar la respuesta, plurales gramaticales y copias de sesión para no alterar los retos curados entre perfiles.
 
 MathTutor Accesible
-Versión 1.11.1
-Octubre de 2026
+Versión 1.11.2
+Diciembre de 2026

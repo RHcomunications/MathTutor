@@ -1114,3 +1114,9 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 26. Caché de temas mutada al abrir una misión
 - **Componente / Archivo:** `src/MathTutor.Core/Models/PedagogicalTopic.cs`, `src/MathTutor.WinUI/MainWindow.xaml.cs` (`OpenTopicLesson`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se agregó `PedagogicalTopic.CloneWithExercises(List<Exercise>)` y se actualizó `OpenTopicLesson` para crear una copia de sesión con los ejercicios generados sin sobrescribir `Exercises` en la caché estática de `CurriculumService`. Se añadieron pruebas para verificar la inmutabilidad de la caché y el respeto de bandas de edad en kínder entre perfiles.
+
+### Cierre de Implementación - Reporte v1.11.1 / Release v1.11.2
+
+- **Resultado de Pruebas:** 260 pruebas unitarias aprobadas al 100% (`260 passed, 0 failed, 0 skipped`).
+- **Compilación `MathTutor.WinUI` (`x64`):** 0 advertencias, 0 errores.
+- **Versión:** elevada a `1.11.2` en `MathTutor.Core.csproj`, `MathTutor.WinUI.csproj`, `LEEME.txt`, `README.md` y `context.md`.

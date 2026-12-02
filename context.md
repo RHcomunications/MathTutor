@@ -627,3 +627,22 @@ Release de parche correctivo y refinamiento de experiencia integral (Fase 9):
 - **Suite Automatizada:**
   - 239/239 pruebas automatizadas superadas al 100% (añadidas 5 pruebas pedagógicas en `PedagogyAndAccessibilityTests.cs`).
   - Versión general del sistema elevada a `1.11.1`.
+
+
+## 10. Correcciones de Accesibilidad, Voz Interna y Estabilidad Curricular v1.11.2 (dic 2026)
+
+Release de corrección integral sobre el reporte de auditoría de v1.11.1 (26 bugs y 3 ajustes de endurecimiento):
+- **Voz Interna y Accesibilidad:**
+  - `SpeechService`: agregado Canal A de voz interna con `Windows.Media.SpeechSynthesis.SpeechSynthesizer` y `MediaPlayer` cuando no hay lector de pantalla externo activo (con caché de detección de 3 segundos), soporte real de `SpeechRate`/`SpeechVolume` y conmutación independiente con F2 sin degradar el Canal B (NVDA/JAWS/Narrador/UIA).
+  - `GamePage`: seguimiento de opciones incorrectas por `option.Id` estable en perfiles de opciones reducidas; repetición de anuncio descriptivo al volver a pulsar manipulables simbólicos.
+  - `VerticalListNavigation` y `LessonPage`: reintento de foco en listas virtualizadas con `DispatcherQueuePriority.Low` y uso de pistas/éxito adaptados en el ejemplo guiado.
+  - `App.xaml.cs` y `ProfileStorageService`: registro de excepciones no controladas en `LocalApplicationData\MathTutor\errors.log`.
+- **Gamificación, Mapa y Perfil:**
+  - `MapPage`, `MenuPage`, `MainWindow` y `RewardService`: bloqueo efectivo de estaciones no desbloqueadas, estrellas reales ganadas en mapa y menú, racha expresada como `aciertos seguidos`, requisito de `RequiredStars` en insignias de tema, locución consistente de estrellas al repetir misiones y reinicio de última misión seleccionada al cambiar de perfil.
+  - `UserProfile`: limpieza del valor primario previo en el setter de `Disability` y recálculo consistente de `StarsTotal` en `0` cuando no hay calificaciones.
+- **Motor de Ejercicios y Caché Curricular:**
+  - `PedagogicalTopic.CloneWithExercises` y `MainWindow.OpenTopicLesson`: aislamiento de ejercicios generados por sesión sin mutar `_cachedTopics` en `CurriculumService`.
+  - `ExerciseGenerator` y `AdaptiveEngine`: regionalización monetaria en `elem_money_currency_01`, artículo correcto por comercio regional, orden estricto en gráficas de barras, casos equivalentes y no equivalentes en fracciones, ángulos sin revelar la respuesta, pluralización gramatical (`Pluralize`), límites exactos en resta, selección determinista de distractores semánticos, cobertura completa de `BuildDiagnosticWrongFeedback` y `SimplifiedHintCatalog`, y umbrales de edad simplificada alineados en secundaria, preparatoria y programación.
+- **Suite Automatizada:**
+  - 260/260 pruebas unitarias superadas al 100% (0 advertencias, 0 errores en `MathTutor.WinUI`).
+  - Versión general del sistema elevada a `1.11.2`.
