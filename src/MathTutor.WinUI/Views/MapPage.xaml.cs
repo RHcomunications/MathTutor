@@ -128,8 +128,8 @@ public sealed partial class MapPage : Page
 
             if (s.IsCompleted)
             {
-                status = "⭐ ¡Estación Completada con Éxito! (3 Estrellas)";
-                cleanState = "Misión completada";
+                status = RewardService.FormatStationCompletedStatus(s.StarsEarned);
+                cleanState = $"Misión completada con {RewardService.FormatStarsCount(s.StarsEarned).ToLowerInvariant()}";
                 statusBrush = ResourceBrush("AppSuccessBrush");
             }
             else if (s.IsCurrentStation)

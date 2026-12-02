@@ -1,5 +1,6 @@
 using MathTutor.Core.Engine;
 using MathTutor.Core.Models;
+using MathTutor.Core.Services;
 using MathTutor.WinUI.Services;
 using MathTutor.WinUI.Navigation;
 using Microsoft.UI.Xaml;
@@ -101,8 +102,11 @@ public sealed partial class MenuPage : Page
             bool isCompleted = profile.CompletedLessonIds.Contains(t.Id);
             bool isCurrentLevel = t.Level == profile.CurrentLevel;
 
+            int earnedStars = profile.LessonStarRatings.TryGetValue(t.Id, out int stars) ? stars : 0;
             string statusBadge = isCompleted
-                ? "✅ ¡Misión Completada con Éxito! (⭐)"
+                ? (earnedStars > 0
+                    ? $"✅ ¡Misión Completada con Éxito! ({RewardService.FormatStarsCount(earnedStars)})"
+                    : "✅ ¡Misión Completada con Éxito! (⭐)")
                 : isCurrentLevel
                     ? "🎯 Recomendada para tu Grado Actual"
                     : "🧭 Misión Disponible para Explorar";

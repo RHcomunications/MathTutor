@@ -1446,4 +1446,10 @@ new()
 
         return stations;
     }
+
+    public static string FormatStarsCount(int stars) =>
+        stars == 1 ? "1 Estrella" : $"{stars} Estrellas";
+
+    public static string FormatStationCompletedStatus(int starsEarned) =>
+        $"⭐ ¡Estación Completada con Éxito! ({FormatStarsCount(starsEarned)})";
 }

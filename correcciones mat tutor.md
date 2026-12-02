@@ -1022,3 +1022,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 3. Repetición de anuncio descriptivo en manipulables simbólicos
 - **Componente / Archivo:** `src/MathTutor.WinUI/Views/GamePage.xaml.cs` (`Item_Click`).
 - **Corrección:** Se separó la verificación de `_answerLocked` y `_countedItemKeys.Contains(view.Key)`. Cuando un elemento simbólico (`view.IsSymbolicAdvanced`) ya fue contado y se vuelve a pulsar, se reproduce su pista sonora y se re-anuncia `{Name}: {AccessibleDescription}.` mediante `BuildSymbolicItemSpeech` sin alterar los contadores.
+
+#### Bug 4. Anuncio de estrellas reales en el mapa y el menú
+- **Componente / Archivo:** `src/MathTutor.Core/Services/RewardService.cs`, `src/MathTutor.WinUI/Views/MapPage.xaml.cs`, `src/MathTutor.WinUI/Views/MenuPage.xaml.cs`, `tests/MathTutor.Tests/RewardServiceTests.cs`.
+- **Corrección:** Se agregaron `FormatStarsCount` y `FormatStationCompletedStatus` en `RewardService` y se usaron `s.StarsEarned` en `MapPage` y `LessonStarRatings` en `MenuPage` para mostrar `(1 Estrella)`, `(2 Estrellas)`, etc., en lugar del texto fijo `(3 Estrellas)` / `(⭐)`.

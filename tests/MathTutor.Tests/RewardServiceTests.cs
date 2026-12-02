@@ -108,4 +108,20 @@ public class RewardServiceTests
             Assert.Equal(topic.Title, station.Name);
         }
     }
+
+    [Fact]
+    public void FormatStationCompletedStatus_ReflectsActualStarsEarned()
+    {
+        var profile = new UserProfile();
+        profile.CompletedLessonIds.Add("kinder_counting_01");
+        profile.LessonStarRatings["kinder_counting_01"] = 1;
+
+        var station = _rewards.GetRealmStations(profile).First(s => s.TopicId == "kinder_counting_01");
+        string status = RewardService.FormatStationCompletedStatus(station.StarsEarned);
+
+        Assert.Equal(1, station.StarsEarned);
+        Assert.Contains("(1 Estrella)", status);
+        Assert.DoesNotContain("3 Estrellas", status);
+        Assert.Contains("(2 Estrellas)", RewardService.FormatStationCompletedStatus(2));
+    }
 }
