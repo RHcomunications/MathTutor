@@ -1070,3 +1070,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 15. Singularización gramatical en opciones con valor 1
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`BuildOptions`, `Pluralize`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se centralizó `ExerciseGenerator.Pluralize(int valor, string unidad)` y se aplicó en `BuildOptions` para usar singular cuando el valor es 1 o -1 (ej. `"1 manzana"`, `"1 parte tomada"`, `"1 gema"`, `"1 sol"`).
+
+#### Bug 16. Límite superior de `total` en `GenerateSubtractionExercise`
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`GenerateSubtractionExercise`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se ajustó el límite superior exclusivo de `rng.Next` de `max + 2` a `max + 1` para garantizar que `total` nunca exceda `max` del rango objetivo del perfil.

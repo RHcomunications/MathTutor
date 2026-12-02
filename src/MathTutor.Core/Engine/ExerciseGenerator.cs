@@ -287,7 +287,9 @@ public class ExerciseGenerator
     {
         rng ??= Random.Shared;
         var (min, max) = GetTargetRange(profile);
-        int total = rng.Next(Math.Max(3, min + 1), max + 2);
+        int lowerTotal = Math.Max(3, min + 1);
+        int upperTotal = Math.Max(lowerTotal + 1, max + 1);
+        int total = rng.Next(lowerTotal, upperTotal);
         int remove = rng.Next(1, total);
         int remaining = total - remove;
 

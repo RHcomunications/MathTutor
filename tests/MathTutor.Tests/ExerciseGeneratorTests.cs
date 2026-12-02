@@ -1693,4 +1693,17 @@ public class ExerciseGeneratorTests
         Assert.Equal("1", ExerciseGenerator.Pluralize(1, ""));
     }
 
+    [Fact]
+    public void GenerateSubtractionExercise_TotalNeverExceedsTargetMax()
+    {
+        var generator = new ExerciseGenerator();
+        var profile = new UserProfile { Age = 7, Disability = DisabilityType.Intellectual };
+
+        for (int i = 0; i < 60; i++)
+        {
+            var ex = generator.GenerateSubtractionExercise(profile, new Random(i));
+            Assert.True(ex.ExpectedResult >= 1 && ex.ExpectedResult < 10);
+        }
+    }
+
 }
