@@ -153,7 +153,10 @@ public sealed partial class LessonPage : Page
 
         var sample = topic.Exercises[0];
         string problem = _adaptive.GetAdaptedInstruction(sample, profile);
-        return $"Situación: {problem}. Paso 1: {sample.FirstHint}. Paso 2: {sample.SecondHintDetailed}. Conclusión: {sample.ExplanationOfSuccess}";
+        string step1 = _adaptive.GetAdaptedHint(sample, profile, false);
+        string step2 = _adaptive.GetAdaptedHint(sample, profile, true);
+        string conclusion = _adaptive.GetAdaptedSuccess(sample, profile);
+        return $"Situación: {problem}. Paso 1: {step1}. Paso 2: {step2}. Conclusión: {conclusion}";
     }
 
     private void Page_KeyDown(object sender, KeyRoutedEventArgs e)

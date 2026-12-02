@@ -1058,3 +1058,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 12. Cobertura completa de retroalimentación diagnóstica por `GamePlayType`
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`BuildDiagnosticWrongFeedback`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se agregaron los 21 casos faltantes de `GamePlayType` al `switch` de `BuildDiagnosticWrongFeedback` para cubrir todos los valores del enum sin caer en el mensaje genérico por defecto, y se añadió una prueba de cobertura completa.
+
+#### Bug 13. Lenguaje simplificado en el ejemplo guiado de la lección
+- **Componente / Archivo:** `src/MathTutor.WinUI/Views/LessonPage.xaml.cs` (`BuildGuidedExampleText`).
+- **Corrección:** Se reemplazaron `FirstHint`, `SecondHintDetailed` y `ExplanationOfSuccess` crudos por `_adaptive.GetAdaptedHint(sample, profile, false/true)` y `_adaptive.GetAdaptedSuccess(sample, profile)`.
