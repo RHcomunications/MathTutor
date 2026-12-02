@@ -1038,3 +1038,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 7. Regionalización de moneda en el tema de dinero (`elem_money_currency_01`)
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs`, `src/MathTutor.Core/Engine/CurriculumService.cs`, `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se parametrizó `GenerateMoneyCurrencyExercise` con `profile.CurrencyName` y `profile.CurrencySymbol` (incluyendo `unitLabel`), y se agregó `"elem_money_currency_01"` a `isMonetaryTopic` en `CurriculumService.GenerateAdaptiveExercises`.
+
+#### Bug 8. Orden estricto y enunciado sin pistas de respuesta en gráficas de barras
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`GenerateDataBarChartsExercise`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se garantizó el orden estricto `v3 < v1 < v2` al sortear los valores en ambas ramas (estándar y simplificada) y se eliminó la mención de la categoría ganadora y el valor esperado del enunciado y título del modo 0.

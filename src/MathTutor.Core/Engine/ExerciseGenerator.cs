@@ -4281,9 +4281,9 @@ public class ExerciseGenerator
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
 
-        int v1 = isSimplified ? rng.Next(3, 7) : rng.Next(3, 9);
-        int v2 = isSimplified ? rng.Next(6, 10) : rng.Next(7, 12);
-        int v3 = isSimplified ? rng.Next(2, 5) : rng.Next(2, 6);
+        int v1 = isSimplified ? rng.Next(3, 7) : rng.Next(4, 9);
+        int v2 = isSimplified ? rng.Next(v1 + 1, 10) : rng.Next(v1 + 1, 13);
+        int v3 = rng.Next(2, v1);
 
         int mode = rng.Next(3);
         int expected;
@@ -4298,12 +4298,12 @@ public class ExerciseGenerator
         if (mode == 0) // Lectura directa del valor mayor
         {
             expected = v2;
-            title = $"Lectura de Barra: La Mayor Frecuencia ({v2} votos)";
-            stdDesc = $"En una encuesta escolar: Robótica = {v1} votos, Astronomía = {v2} votos, Música = {v3} votos. En la gráfica de barras, ¿cuál es la altura (número de votos) alcanzada por la barra más alta (Astronomía)?";
-            simDesc = $"Astronomía tiene {v2} votos y es la barra más alta. ¿Hasta qué número llega su barra?";
+            title = "Lectura de Barra: La Mayor Frecuencia";
+            stdDesc = $"En una encuesta escolar: Robótica = {v1} votos, Astronomía = {v2} votos, Música = {v3} votos. En la gráfica de barras, ¿cuál es la altura (número de votos) alcanzada por la barra más alta?";
+            simDesc = $"Robótica tiene {v1} votos, Astronomía {v2} y Música {v3}. ¿Cuántos votos tiene la barra más alta?";
             scrDesc = $"Gráfica de barras: Robótica {v1}, Astronomía {v2}, Música {v3}.";
-            hint1 = $"Observa la columna de Astronomía en el eje horizontal.";
-            hint2 = $"La altura de la barra de Astronomía llega exactamente al número {v2}.";
+            hint1 = "Observa cuál columna llega más arriba en la gráfica.";
+            hint2 = $"La altura de la barra más alta (Astronomía) llega exactamente al número {v2}.";
             success = $"¡Correcto! La barra más alta alcanza una frecuencia de {v2} votos.";
         }
         else if (mode == 1) // Diferencia entre barra mayor y menor

@@ -1643,4 +1643,29 @@ public class ExerciseGeneratorTests
         }
     }
 
+    [Fact]
+    public void GenerateDataBarChartsExercise_MaintainsStrictOrderAndDoesNotLeakWinner()
+    {
+        var generator = new ExerciseGenerator();
+        var profile = new UserProfile { Age = 9, CurrentLevel = AcademicLevel.MiddleElementary };
+
+        for (int i = 0; i < 60; i++)
+        {
+            var ex = generator.GenerateDataBarChartsExercise(profile, new Random(i));
+            Assert.Contains(ex.Options, o => o.IsCorrect && o.Value == ex.ExpectedResult);
+
+            if (ex.Title.StartsWith("Lectura de Barra", StringComparison.Ordinal))
+            {
+                Assert.DoesNotContain("(Astronomía)", ex.StandardInstruction);
+                Assert.DoesNotContain("es la barra más alta", ex.SimplifiedInstruction);
+            }
+
+            // Verificar que la diferencia mayor - menor siempre sea >= 2 (v2 > v1 > v3).
+            if (ex.Title.StartsWith("Comparación de Barras", StringComparison.Ordinal))
+            {
+                Assert.True(ex.ExpectedResult >= 2);
+            }
+        }
+    }
+
 }
