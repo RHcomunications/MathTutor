@@ -1110,3 +1110,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 25. Consistencia entre texto visual y locución de estrellas al repetir una misión
 - **Componente / Archivo:** `src/MathTutor.Core/Services/RewardService.cs`, `src/MathTutor.WinUI/MainWindow.xaml.cs`, `tests/MathTutor.Tests/RewardServiceTests.cs`.
 - **Corrección:** Se centralizó la composición del resumen de estrellas en `RewardService.FormatMissionStarsSummary` y se aplicó en todas las ramas de `MainWindow.OnMissionCompleted` (incluyendo fin de etapa y transición de ciclo) para anunciar la mejor calificación guardada al repetir una misión.
+
+#### Bug 26. Caché de temas mutada al abrir una misión
+- **Componente / Archivo:** `src/MathTutor.Core/Models/PedagogicalTopic.cs`, `src/MathTutor.WinUI/MainWindow.xaml.cs` (`OpenTopicLesson`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se agregó `PedagogicalTopic.CloneWithExercises(List<Exercise>)` y se actualizó `OpenTopicLesson` para crear una copia de sesión con los ejercicios generados sin sobrescribir `Exercises` en la caché estática de `CurriculumService`. Se añadieron pruebas para verificar la inmutabilidad de la caché y el respeto de bandas de edad en kínder entre perfiles.

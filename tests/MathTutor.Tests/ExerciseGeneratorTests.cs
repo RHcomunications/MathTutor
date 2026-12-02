@@ -1801,4 +1801,38 @@ public class ExerciseGeneratorTests
         }
     }
 
+    [Fact]
+    public void CloneWithExercises_DoesNotMutateCachedTopicExercises()
+    {
+        var curriculum = new CurriculumService();
+        var cachedTopic = curriculum.GetAllTopics().First(t => t.Id == "elem_money_currency_01");
+        var originalIds = cachedTopic.Exercises.Select(e => e.Id).ToList();
+
+        var peruProfile = new UserProfile { Age = 7, Region = RegionalContext.Peru };
+        var dynamicExercises = curriculum.GenerateAdaptiveExercises(cachedTopic, peruProfile, 3);
+        var sessionTopic = cachedTopic.CloneWithExercises(dynamicExercises);
+
+        Assert.Equal(dynamicExercises.Select(e => e.Id), sessionTopic.Exercises.Select(e => e.Id));
+        var reloaded = curriculum.GetAllTopics().First(t => t.Id == "elem_money_currency_01");
+        Assert.Equal(originalIds, reloaded.Exercises.Select(e => e.Id));
+    }
+
+    [Fact]
+    public void GenerateAdaptiveExercises_KindergartenPreservesAgeBandsAcrossProfiles()
+    {
+        var curriculum = new CurriculumService();
+        var topic = curriculum.GetAllTopics().First(t => t.Id == "kinder_counting_01");
+
+        var age3 = new UserProfile { Age = 3, CurrentLevel = AcademicLevel.Kindergarten };
+        var age5 = new UserProfile { Age = 5, CurrentLevel = AcademicLevel.Kindergarten };
+
+        var exAge3 = curriculum.GenerateAdaptiveExercises(topic, age3, 3);
+        var exAge5 = curriculum.GenerateAdaptiveExercises(topic, age5, 3);
+
+        Assert.NotEmpty(exAge3);
+        Assert.NotEmpty(exAge5);
+        Assert.All(exAge3, e => Assert.InRange(3, e.TargetAgeMin, e.TargetAgeMax));
+        Assert.All(exAge5, e => Assert.InRange(5, e.TargetAgeMin, e.TargetAgeMax));
+    }
+
 }

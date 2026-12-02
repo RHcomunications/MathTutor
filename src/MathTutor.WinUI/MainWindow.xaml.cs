@@ -225,19 +225,18 @@ public sealed partial class MainWindow : Window
 
     private void OpenTopicLesson(string topicId)
     {
-        var topic = _curriculum.GetAllTopics().Find(t => t.Id == topicId);
-        if (topic is null)
+        var cachedTopic = _curriculum.GetAllTopics().Find(t => t.Id == topicId);
+        if (cachedTopic is null)
             return;
 
-        int targetCount = GetTargetExerciseCount(topic, _acc.CurrentProfile);
-        var dynamicExercises = _curriculum.GenerateAdaptiveExercises(topic, _acc.CurrentProfile, targetCount);
-        if (dynamicExercises.Count > 0)
-        {
-            topic.Exercises = dynamicExercises;
-        }
+        int targetCount = GetTargetExerciseCount(cachedTopic, _acc.CurrentProfile);
+        var dynamicExercises = _curriculum.GenerateAdaptiveExercises(cachedTopic, _acc.CurrentProfile, targetCount);
+        var sessionTopic = dynamicExercises.Count > 0
+            ? cachedTopic.CloneWithExercises(dynamicExercises)
+            : cachedTopic.CloneWithExercises(new List<Exercise>(cachedTopic.Exercises));
 
-        _currentTopic = topic;
-        Navigation.Navigate(typeof(LessonPage), new LessonNavigationArgs(topic));
+        _currentTopic = sessionTopic;
+        Navigation.Navigate(typeof(LessonPage), new LessonNavigationArgs(sessionTopic));
     }
 
     private static int GetTargetExerciseCount(PedagogicalTopic topic, UserProfile profile)

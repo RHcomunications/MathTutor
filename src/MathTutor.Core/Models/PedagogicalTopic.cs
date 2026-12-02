@@ -29,4 +29,21 @@ public class PedagogicalTopic
 
     // Resumen de cierre significativo
     public string CongratulationMessage { get; set; } = string.Empty;
+
+    public PedagogicalTopic CloneWithExercises(List<Exercise> exercises) => new()
+    {
+        Id = Id,
+        Title = Title,
+        Level = Level,
+        TargetAgeMin = TargetAgeMin,
+        TargetAgeMax = TargetAgeMax,
+        CharacterName = CharacterName,
+        NarrativeIntro = NarrativeIntro,
+        NarrativeIntroSimplified = NarrativeIntroSimplified,
+        CoreConceptExplanation = CoreConceptExplanation,
+        CoreConceptSimplified = CoreConceptSimplified,
+        PrinciplesAddressed = new List<string>(PrinciplesAddressed),
+        Exercises = exercises,
+        CongratulationMessage = CongratulationMessage
+    };
 }
