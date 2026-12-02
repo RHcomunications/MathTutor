@@ -646,3 +646,19 @@ Release de corrección integral sobre el reporte de auditoría de v1.11.1 (26 bu
 - **Suite Automatizada:**
   - 260/260 pruebas unitarias superadas al 100% (0 advertencias, 0 errores en `MathTutor.WinUI`).
   - Versión general del sistema elevada a `1.11.2`.
+
+
+## 11. Regionalización Monetaria, Accesibilidad Avanzada y Repaso de Fallados v1.11.3 (dic 2026)
+
+Release de mejoras integrales sobre la auditoría v2 y revisión posterior a `v1.11.2`:
+- **Regionalización Monetaria (`RegionalCurrencyProfile`, `AdaptiveEngine`, `RewardService`, `ExerciseGenerator`):**
+  - Perfiles monetarios reales por país (México, Colombia, Argentina, Perú y Chile) con denominaciones circulantes, escalas de precios (`FoodStep`, `TacoRange`, `DrinkRange`), Argentina solo con billetes (`CoinDenominations` vacío), adaptación de títulos de misión/mapa (`"El Mercado: Números Decimales y Dinero"` para países sin centavos) y redacción hablada natural en Perú (`1 sol` y `céntimos`).
+- **Accesibilidad, Voz y Teclado (`AccessibilityManager`, `ProfilePage`, `LessonPage`, `GamePage`):**
+  - Voz interna de respaldo al mover el foco (`RootGrid_GotFocus` + `SpeakInternalOnly`) cuando no hay lector externo activo; adaptaciones visuales para `DisabilityType.Hearing`; foco inicial diferido en `ProfilePage`; anuncio de atajos numéricos acorde a la navegación simplificada; debounce (220 ms) en `CmbAge_SelectionChanged`; silencio temporal de sesión con `F2` (sin persistir `false` en disco); confirmación segura en diálogos (`DefaultButton = Close`) sin avance accidental por tecla global.
+- **Pedagogía, Ejercicios y Perfiles (`CurriculumService`, `ExerciseGenerator`, `UserProfile`):**
+  - `StageLabel` por tema, IDs estables en ejercicios generados, botón `"Repetir misión"` cuando `< 3` estrellas, conteo de errores en resumen de estrellas, nuevos retos procedimentales al repetir en Jardín de Niños y seguimiento exacto de ejercicios fallados con semilla (`FailedExerciseIds`, `FailedExerciseSeeds`, `GenerationSeed`) para el modo `"🔁 Repasar fallados"`.
+  - Eliminación de pistas/respuestas filtradas en opciones (`ExerciseOption.Label`) y objetos interactivos, datos recorribles `Dato N:` en estadística, ejemplo guiado distinto al reto 1 en `LessonPage` y pluralización española correcta (`PluralizeVisual`: `"flores"`, `"corazones"`) en todos los generadores visuales.
+  - Botón `"🆕 Crear perfil nuevo"` en `ProfilePage`, eliminación de `UnlimitedTime` y deduplicación de ejercicios por `Id` en `GenerateAdaptiveExercises`.
+- **Suite Automatizada:**
+  - 284/284 pruebas unitarias superadas al 100% (0 advertencias, 0 errores en `MathTutor.WinUI`).
+  - Versión general del sistema elevada a `1.11.3`.

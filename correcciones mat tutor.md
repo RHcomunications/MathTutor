@@ -1120,3 +1120,28 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 - **Resultado de Pruebas:** 260 pruebas unitarias aprobadas al 100% (`260 passed, 0 failed, 0 skipped`).
 - **Compilación `MathTutor.WinUI` (`x64`):** 0 advertencias, 0 errores.
 - **Versión:** elevada a `1.11.2` en `MathTutor.Core.csproj`, `MathTutor.WinUI.csproj`, `LEEME.txt`, `README.md` y `context.md`.
+
+---
+
+## 🛠️ Actualización Integral y Regionalización — Release v1.11.3 (dic 2026)
+
+### Resumen de cambios implementados (Fases A–E y revisiones posteriores)
+
+- **Fase A — Perfil monetario regional e IDs estables (`RegionalCurrencyProfile`, `PedagogicalTopic`, `ExerciseGenerator`):**
+  - Soporte monetario real para México, Colombia, Argentina, Perú y Chile (`PrimaryDenominations`, `FoodStep`, `TacoRange`, `DrinkRange`); Argentina configurada solo con billetes.
+  - IDs deterministas `gen_{topicId}_{GameType}_{i+1}` para ejercicios generados y propiedad `StageLabel` por tema.
+- **Fase B — Integridad pedagógica de ejercicios (`ExerciseGenerator`, `CurriculumService`, `LessonPage`):**
+  - Opciones sin paréntesis explicativos ni respuestas reveladas en objetos interactivos; datos recorribles `Dato N:` en `statscen_ex_01..04`; enunciados sin operaciones resueltas; ejemplo guiado generado con valores distintos al reto 1.
+  - Pluralización correcta en español (`PluralizeVisual`: `"flores"`, `"corazones"`) en conteo, suma, resta, multiplicación y división.
+- **Fase C — Accesibilidad de voz, sordera y foco (`AccessibilityManager`, `ProfilePage`, `GamePage`, `LessonPage`):**
+  - Voz interna en foco (`RootGrid_GotFocus` + `SpeakInternalOnly`) cuando no hay lector externo; adaptaciones visuales para discapacidad auditiva; foco inicial con `DispatcherQueuePriority.Low` en `ProfilePage`; anuncio honesto de atajos numéricos; `F2` como silencio temporal de sesión para todos los canales; debounce en `CmbAge_SelectionChanged`.
+- **Fase D — Diálogos seguros, etapas y repaso de fallados (`MainWindow`, `CurriculumService`, `RewardService`, `UserProfile`):**
+  - `DefaultButton = Close` y eliminación de avance global por `Enter`/`Espacio`; anuncio de etapa; botón `"Repetir misión"` con `< 3` estrellas; conteo de errores en resumen; retos procedimentales nuevos en Jardín de Niños al repetir; `GenerationSeed` + `FailedExerciseSeeds` para `"🔁 Repasar fallados"`.
+- **Fase E y adaptación regional de títulos (`ProfilePage`, `AdaptiveEngine`, `RewardService`, `SimplifiedHintCatalog`):**
+  - Botón `"🆕 Crear perfil nuevo"`, retiro de `UnlimitedTime`, deduplicación por `Id` en `GenerateAdaptiveExercises`, título neutro `"El Mercado: Números Decimales y Dinero"` en menú/lección/juego/mapa para países sin centavos (Colombia, Chile, Argentina) y redacción hablada natural para Perú.
+
+### Cierre de Implementación - Release v1.11.3
+
+- **Resultado de Pruebas:** 284 pruebas unitarias aprobadas al 100% (`284 passed, 0 failed, 0 skipped`).
+- **Compilación `MathTutor.WinUI` (`x64`):** 0 advertencias, 0 errores.
+- **Versión:** elevada a `1.11.3` en `MathTutor.Core.csproj`, `MathTutor.WinUI.csproj`, `LEEME.txt`, `README.md` y `context.md`.
