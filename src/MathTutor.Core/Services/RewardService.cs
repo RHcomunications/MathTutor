@@ -948,9 +948,13 @@ public class RewardService
             new()
             {
                 Id = "station_9",
-                Name = "El Mercado de los Centavos",
-                Description = "El bazar donde compramos con monedas y aprendemos el valor decimal.",
-                LandmarkEmoji = "🪙",
+                Name = profile.CurrencyProfile.HasFraction
+                    ? "El Mercado de los Centavos"
+                    : "El Mercado: Números Decimales y Dinero",
+                Description = profile.CurrencyProfile.HasFraction
+                    ? "El bazar donde compramos con monedas y aprendemos el valor decimal."
+                    : $"El bazar donde compramos con {profile.CurrencyProfile.PrimaryDenominationPlural} y sumamos dinero.",
+                LandmarkEmoji = profile.CurrencyProfile.HasFraction ? "🪙" : "💵",
                 TopicId = "elem_decimals_01",
                 OrderIndex = 9
             },

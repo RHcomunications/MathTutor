@@ -28,10 +28,13 @@ public sealed partial class ProfilePage : Page
     private bool _isInitializing = true;
     private bool _supportSelectionDirty;
     private UserProfile? _snapshot;
+    private DispatcherTimer? _ageDebounceTimer;
+    private int _pendingAgeAnnouncement;
 
     public ProfilePage()
     {
         InitializeComponent();
+        Unloaded += (_, _) => _ageDebounceTimer?.Stop();
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -346,7 +349,25 @@ public sealed partial class ProfilePage : Page
             _isInitializing = false;
 
             _acc.CurrentProfile.CurrentLevel = suggestedLevel;
-            _acc.Announce($"Edad: {age} años. Nivel escolar ajustado a {GetAcademicLevelDisplayLabel(suggestedLevel)}.");
+            _pendingAgeAnnouncement = age;
+
+            if (_ageDebounceTimer is null)
+            {
+                _ageDebounceTimer = new DispatcherTimer
+                {
+                    Interval = TimeSpan.FromMilliseconds(220)
+                };
+                _ageDebounceTimer.Tick += (_, _) =>
+                {
+                    _ageDebounceTimer.Stop();
+                    int latestAge = _pendingAgeAnnouncement;
+                    var level = AdaptiveEngine.GetRecommendedLevelForAge(latestAge);
+                    _acc.Announce($"Edad: {latestAge} años. Nivel escolar ajustado a {GetAcademicLevelDisplayLabel(level)}.");
+                };
+            }
+
+            _ageDebounceTimer.Stop();
+            _ageDebounceTimer.Start();
         }
     }
 

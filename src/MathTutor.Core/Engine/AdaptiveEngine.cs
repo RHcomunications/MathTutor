@@ -148,6 +148,19 @@ public class AdaptiveEngine
     }
 
     /// <summary>
+    /// Obtiene el título del tema adaptado al contexto regional del alumno.
+    /// </summary>
+    public string GetAdaptedTopicTitle(PedagogicalTopic topic, UserProfile profile)
+    {
+        if (topic.Id == "elem_decimals_01" && !profile.CurrencyProfile.HasFraction)
+        {
+            return "El Mercado: Números Decimales y Dinero";
+        }
+
+        return topic.Title;
+    }
+
+    /// <summary>
     /// Obtiene la explicación del tema adaptada.
     /// </summary>
     public string GetAdaptedTopicIntro(PedagogicalTopic topic, UserProfile profile)
@@ -168,7 +181,7 @@ public class AdaptiveEngine
 
                 return PrefersSimpleLanguage(profile)
                     ? $"Los números decimales nos sirven para contar {cp.CurrencyName} y {cp.CurrencyFractionName}."
-                    : $"¡Bienvenidos al Mercado! Cuando compramos en la {profile.StoreName}, usamos {cp.CurrencyName} y {cp.CurrencyFractionName} ({cp.CurrencySymbol}1.00 y {cp.CurrencySymbol}0.50). El punto decimal separa los {cp.CurrencyName} enteros de los {cp.CurrencyFractionName}.";
+                    : $"¡Bienvenidos al Mercado! Cuando compramos en la {profile.StoreName}, usamos {cp.CurrencyName} y {cp.CurrencyFractionName} (como 1 {cp.CurrencySingularName} y 50 {cp.CurrencyFractionName}). El punto decimal separa los {cp.CurrencyName} enteros de los {cp.CurrencyFractionName}.";
             }
 
             return PrefersSimpleLanguage(profile)
@@ -207,7 +220,7 @@ public class AdaptiveEngine
 
                 return PrefersSimpleLanguage(profile)
                     ? $"El punto decimal separa los {cp.CurrencyName} enteros de los {cp.CurrencyFractionName} sueltos."
-                    : $"El sistema decimal divide la unidad en partes: 1 {cp.CurrencySingularName} ({cp.CurrencySymbol}1.00) equivale a 100 {cp.CurrencyFractionName}, y la mitad son 50 {cp.CurrencyFractionName} ({cp.CurrencySymbol}0.50).";
+                    : $"El sistema decimal divide la unidad en partes: 1 {cp.CurrencySingularName} equivale a 100 {cp.CurrencyFractionName}, y la mitad son 50 {cp.CurrencyFractionName}.";
             }
 
             return PrefersSimpleLanguage(profile)

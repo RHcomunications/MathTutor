@@ -143,7 +143,7 @@ public sealed partial class GamePage : Page
         if (_topic.Exercises.Count == 0)
         {
             // Sin retos no se premia: la misión no se marca como ganada sin jugarla
-            _acc.AnnounceAssertive($"La misión {_topic.Title} todavía no tiene retos disponibles. Regresando a la lección.");
+            _acc.AnnounceAssertive($"La misión {_adaptive.GetAdaptedTopicTitle(_topic, _acc.CurrentProfile)} todavía no tiene retos disponibles. Regresando a la lección.");
             App.Navigation.RequestBackToLesson();
             return;
         }

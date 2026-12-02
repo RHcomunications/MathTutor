@@ -158,4 +158,29 @@ public class RewardServiceTests
         Assert.Equal("Ganaste 1 de 3 estrellas con 2 errores. Tu mejor calificación es 3 de 3 estrellas", RewardService.FormatMissionStarsSummary(false, 1, 3, forSpeech: true, errorCount: 2));
         Assert.Equal("Ganaste 1 de 3 estrellas sin errores. Mejor calificación: 3 de 3 estrellas", RewardService.FormatMissionStarsSummary(false, 1, 3, forSpeech: false, errorCount: 0));
     }
+
+    [Theory]
+    [InlineData(RegionalContext.Colombia, "monedas")]
+    [InlineData(RegionalContext.Chile, "monedas")]
+    [InlineData(RegionalContext.Argentina, "billetes")]
+    public void GetRealmStations_DecimalsStation_AdaptsTitleAndCurrencyFormForNonFractionCountries(RegionalContext region, string expectedUnit)
+    {
+        var profile = new UserProfile { Region = region };
+        var station = _rewards.GetRealmStations(profile).First(s => s.Id == "station_9");
+
+        Assert.Equal("El Mercado: Números Decimales y Dinero", station.Name);
+        Assert.DoesNotContain("Centavos", station.Name, System.StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(expectedUnit, station.Description);
+    }
+
+    [Theory]
+    [InlineData(RegionalContext.Mexico)]
+    [InlineData(RegionalContext.Peru)]
+    public void GetRealmStations_DecimalsStation_KeepsCentavosForFractionCountries(RegionalContext region)
+    {
+        var profile = new UserProfile { Region = region };
+        var station = _rewards.GetRealmStations(profile).First(s => s.Id == "station_9");
+
+        Assert.Equal("El Mercado de los Centavos", station.Name);
+    }
 }

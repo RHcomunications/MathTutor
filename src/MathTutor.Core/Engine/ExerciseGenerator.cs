@@ -24,6 +24,13 @@ public class ExerciseGenerator
         ("Corazón", "💖", "Un corazón brillante")
     };
 
+    private static string PluralizeVisual(string singular) => singular switch
+    {
+        "Flor" => "Flores",
+        "Corazón" => "Corazones",
+        _ => $"{singular}s"
+    };
+
     /// <summary>
     /// Determina el rango máximo numérico adecuado para el alumno.
     /// Para discapacidad intelectual o edades tempranas (3-4 años), reduce el límite superior.
@@ -57,25 +64,27 @@ public class ExerciseGenerator
         int count = rng.Next(min, max + 1);
 
         var visual = ItemVisualTypes[rng.Next(ItemVisualTypes.Length)];
+        string visualPlural = PluralizeVisual(visual.Name);
+        string visualPluralLower = visualPlural.ToLower();
 
         var ex = new Exercise
         {
             Id = $"gen_count_{Guid.NewGuid():N}",
-            Title = $"El Tesoro de las {visual.Name}s Mágicas",
+            Title = $"El Tesoro de las {visualPlural} Mágicas",
             GameType = GamePlayType.InteractiveCounting,
             TargetAgeMin = 3,
             TargetAgeMax = 6,
             Level = profile.CurrentLevel,
             ExpectedResult = count,
-            StandardInstruction = $"En el jardín aparecieron {visual.Name.ToLower()}s mágicas. Toca o selecciona cada una para contarla al ritmo de la música. ¿Cuántas hay en total?",
+            StandardInstruction = $"En el jardín aparecieron {visualPluralLower} mágicas. Toca o selecciona cada una para contarla al ritmo de la música. ¿Cuántas hay en total?",
             SimplifiedInstruction = $"Toca cada {visual.Name.ToLower()} para contar. Una, dos... ¿cuántas hay en total?",
-            ScreenReaderDescription = $"Hay varias {visual.Name.ToLower()}s en el jardín. Explora y cuenta una a una.",
+            ScreenReaderDescription = $"Hay varias {visualPluralLower} en el jardín. Explora y cuenta una a una.",
             FirstHint = $"Toca la primera {visual.Name.ToLower()} y escucha su tono musical. Luego sigue con la siguiente.",
-            SecondHintDetailed = $"Cuenta despacito: el último número que digas te dirá cuántas {visual.Name.ToLower()}s hay en total.",
-            ExplanationOfSuccess = $"¡Muy bien! Hay {count} {visual.Name.ToLower()}s en total.",
+            SecondHintDetailed = $"Cuenta despacito: el último número que digas te dirá cuántas {visualPluralLower} hay en total.",
+            ExplanationOfSuccess = $"¡Muy bien! Hay {count} {visualPluralLower} en total.",
             SimplifiedFirstHint = $"Toca la primera {visual.Name.ToLower()} y luego la siguiente.",
             SimplifiedSecondHint = $"Cuenta una por una y di el último número.",
-            SimplifiedExplanationOfSuccess = $"¡Muy bien! Hay {count} {visual.Name.ToLower()}s."
+            SimplifiedExplanationOfSuccess = $"¡Muy bien! Hay {count} {visualPluralLower}."
         };
 
         for (int i = 0; i < count; i++)
@@ -92,7 +101,7 @@ public class ExerciseGenerator
             });
         }
 
-        BuildOptions(ex, count, min: 1, max: max + 2, unitLabel: visual.Name.ToLower() + "s", rng);
+        BuildOptions(ex, count, min: 1, max: max + 2, unitLabel: visualPluralLower, rng);
         return ex;
     }
 

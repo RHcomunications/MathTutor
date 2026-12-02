@@ -129,19 +129,20 @@ public sealed partial class MenuPage : Page
                     ? "Misión recomendada"
                     : "Misión disponible";
 
+            string adaptedTitle = _adaptive.GetAdaptedTopicTitle(t, profile);
             displayList.Add(new TopicDisplayItem
             {
                 TopicId = t.Id,
-                Title = t.Title,
+                Title = adaptedTitle,
                 LevelDescription = GetAcademicLevelName(t.Level),
                 ConceptSnippet = concept,
                 PrinciplesSnippet = principles,
                 StatusBadgeText = statusBadge,
                 ActionButtonLabel = btnLabel,
-                AccessibleButtonName = $"{cleanState}: {t.Title}. Etapa: {t.StageLabel}",
+                AccessibleButtonName = $"{cleanState}: {adaptedTitle}. Etapa: {t.StageLabel}",
                 AccessibleActionName = isCompleted
-                    ? $"Volver a jugar: {t.Title}. Etapa: {t.StageLabel}"
-                    : $"Comenzar la misión: {t.Title}. Etapa: {t.StageLabel}"
+                    ? $"Volver a jugar: {adaptedTitle}. Etapa: {t.StageLabel}"
+                    : $"Comenzar la misión: {adaptedTitle}. Etapa: {t.StageLabel}"
             });
         }
 

@@ -52,7 +52,7 @@ public sealed partial class LessonPage : Page
         _currentStep = Math.Clamp(startStep, 1, TotalSteps);
 
         var profile = _acc.CurrentProfile;
-        TxtLessonTitle.Text = topic.Title;
+        TxtLessonTitle.Text = _adaptive.GetAdaptedTopicTitle(topic, profile);
         TxtNarrativeStory.Text = _adaptive.GetAdaptedTopicIntro(topic, profile);
         TxtCoreConcept.Text = _adaptive.GetAdaptedConceptExplanation(topic, profile);
         TxtGuidedExample.Text = BuildGuidedExampleText(topic, profile);
@@ -110,7 +110,7 @@ public sealed partial class LessonPage : Page
 
         string speechMessage = _currentStep switch
         {
-            1 => $"Paso 1 de 3. Etapa: {_topic.StageLabel}. Historia de la misión: {_topic.Title}. Cosmo dice: {TxtNarrativeStory.Text}. Presiona Enter o Espacio en el botón Continuar para avanzar.",
+            1 => $"Paso 1 de 3. Etapa: {_topic.StageLabel}. Historia de la misión: {_adaptive.GetAdaptedTopicTitle(_topic, _acc.CurrentProfile)}. Cosmo dice: {TxtNarrativeStory.Text}. Presiona Enter o Espacio en el botón Continuar para avanzar.",
             2 => $"Paso 2 de 3. El Secreto Matemático: {TxtCoreConcept.Text}. Presiona Enter o Espacio en el botón Continuar para ver el ejemplo guiado, o Flecha arriba para volver.",
             3 => $"Paso 3 de 3. Ejemplo guiado con Cosmo: {TxtGuidedExample.Text}. ¡Ejemplo guiado completado! Presiona Enter o Espacio en el botón Jugar para comenzar, o Flecha arriba para repasar.",
             _ => string.Empty

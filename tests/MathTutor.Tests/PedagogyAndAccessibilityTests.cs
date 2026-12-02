@@ -1334,6 +1334,73 @@ public class PedagogyAndAccessibilityTests
             }
         }
     }
+
+    [Theory]
+    [InlineData(RegionalContext.Colombia)]
+    [InlineData(RegionalContext.Chile)]
+    [InlineData(RegionalContext.Argentina)]
+    public void AdaptiveEngine_GetAdaptedTopicTitle_RemovesCentavosForNonFractionCountries(RegionalContext region)
+    {
+        var topic = _curriculum.GetAllTopics().First(t => t.Id == "elem_decimals_01");
+        var profile = new UserProfile { Region = region };
+
+        string title = _adaptive.GetAdaptedTopicTitle(topic, profile);
+
+        Assert.Equal("El Mercado: Números Decimales y Dinero", title);
+        Assert.DoesNotContain("Centavos", title, System.StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Theory]
+    [InlineData(RegionalContext.Mexico)]
+    [InlineData(RegionalContext.Peru)]
+    public void AdaptiveEngine_GetAdaptedTopicTitle_KeepsCentavosTitleForFractionCountries(RegionalContext region)
+    {
+        var topic = _curriculum.GetAllTopics().First(t => t.Id == "elem_decimals_01");
+        var profile = new UserProfile { Region = region };
+
+        string title = _adaptive.GetAdaptedTopicTitle(topic, profile);
+
+        Assert.Contains("Centavos", title);
+    }
+
+    [Fact]
+    public void AdaptiveEngine_PeruDecimalsLesson_AvoidsSlashCurrencySymbolInSpokenTexts()
+    {
+        var topic = _curriculum.GetAllTopics().First(t => t.Id == "elem_decimals_01");
+        var profile = new UserProfile
+        {
+            Region = RegionalContext.Peru,
+            Age = 10,
+            CurrentLevel = AcademicLevel.UpperElementary
+        };
+
+        string intro = _adaptive.GetAdaptedTopicIntro(topic, profile);
+        string concept = _adaptive.GetAdaptedConceptExplanation(topic, profile);
+
+        Assert.DoesNotContain("S/1.00", intro);
+        Assert.DoesNotContain("S/0.50", intro);
+        Assert.DoesNotContain("S/1.00", concept);
+        Assert.DoesNotContain("S/0.50", concept);
+        Assert.Contains("1 sol", intro);
+        Assert.Contains("céntimos", concept);
+    }
+
+    [Fact]
+    public void ExerciseGenerator_CountingExercises_UseCorrectSpanishPlurals()
+    {
+        var generator = new ExerciseGenerator();
+        var profile = new UserProfile { Age = 5, CurrentLevel = AcademicLevel.Kindergarten };
+        var rng = new System.Random(12345);
+
+        for (int i = 0; i < 40; i++)
+        {
+            var ex = generator.GenerateCountingExercise(profile, rng);
+            Assert.DoesNotContain("flors", ex.ExplanationOfSuccess, System.StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("corazóns", ex.ExplanationOfSuccess, System.StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("flors", ex.SimplifiedExplanationOfSuccess, System.StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("corazóns", ex.SimplifiedExplanationOfSuccess, System.StringComparison.OrdinalIgnoreCase);
+        }
+    }
 }
 
 
