@@ -199,23 +199,13 @@ public class UserProfile
     public AcademicLevel CurrentLevel { get; set; } = AcademicLevel.Kindergarten;
     public RegionalContext Region { get; set; } = RegionalContext.Mexico;
 
-    public string CurrencyName => Region switch
-    {
-        RegionalContext.Peru => "soles",
-        _ => "pesos"
-    };
+    public RegionalCurrencyProfile CurrencyProfile => RegionalCurrencyProfile.For(Region);
 
-    public string CurrencyFractionName => Region switch
-    {
-        RegionalContext.Peru => "céntimos",
-        _ => "centavos"
-    };
+    public string CurrencyName => CurrencyProfile.CurrencyName;
 
-    public string CurrencySymbol => Region switch
-    {
-        RegionalContext.Peru => "S/",
-        _ => "$"
-    };
+    public string CurrencyFractionName => CurrencyProfile.CurrencyFractionName;
+
+    public string CurrencySymbol => CurrencyProfile.CurrencySymbol;
 
     public string StoreName => Region switch
     {

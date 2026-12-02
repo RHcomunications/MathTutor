@@ -1843,4 +1843,28 @@ public class ExerciseGeneratorTests
         Assert.All(exAge5, e => Assert.InRange(5, e.TargetAgeMin, e.TargetAgeMax));
     }
 
+    [Fact]
+    public void RegionalCurrencyProfile_EnforcesRealDenominationsAndNoCentavosInColombiaChileArgentina()
+    {
+        var generator = new ExerciseGenerator();
+        var regionsWithoutCentavos = new[] { RegionalContext.Colombia, RegionalContext.Chile, RegionalContext.Argentina };
+
+        foreach (var region in regionsWithoutCentavos)
+        {
+            var profile = new UserProfile { Age = 9, Region = region };
+            var decEx = generator.GenerateDecimalsMoneyExercise(profile, new Random(1));
+            var moneyEx = generator.GenerateMoneyCurrencyExercise(profile, new Random(0));
+
+            Assert.DoesNotContain("centavos", decEx.StandardInstruction, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("centavos", moneyEx.StandardInstruction, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("$1 ", moneyEx.StandardInstruction);
+            Assert.DoesNotContain("$5 ", moneyEx.StandardInstruction);
+            Assert.True(moneyEx.ExpectedResult >= 10);
+        }
+
+        var peru = new UserProfile { Age = 9, Region = RegionalContext.Peru };
+        var peruDec = generator.GenerateDecimalsMoneyExercise(peru, new Random(1));
+        Assert.Contains("céntimos", peruDec.StandardInstruction, StringComparison.OrdinalIgnoreCase);
+    }
+
 }

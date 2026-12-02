@@ -670,14 +670,73 @@ public class ExerciseGenerator
     {
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        var cp = profile.CurrencyProfile;
+
+        if (!cp.HasFraction)
+        {
+            // Países sin centavos en circulación (Colombia, Chile, Argentina):
+            // trabajar con monedas y billetes reales en escala local.
+            int coinHigh = cp.CoinDenominations[^1];
+            int coinLow = cp.CoinDenominations[Math.Max(0, cp.CoinDenominations.Length - 2)];
+            int countHigh = isSimplified ? 1 : rng.Next(1, 4);
+            int countLow = isSimplified ? 1 : rng.Next(1, 3);
+            int total = (countHigh * coinHigh) + (countLow * coinLow);
+
+            var regionalEx = new Exercise
+            {
+                Id = $"gen_dec_{Guid.NewGuid():N}",
+                Title = $"El Monedero Mágico: {cp.FormatAmount(total)}",
+                GameType = GamePlayType.DecimalsMoney,
+                TargetAgeMin = 9,
+                TargetAgeMax = 12,
+                Level = AcademicLevel.UpperElementary,
+                ExpectedResult = total,
+                StandardInstruction = $"En el mercado compras frutas. Tienes {countHigh} moneda(s) de {cp.FormatAmount(coinHigh)} {cp.CurrencyName} y {countLow} moneda(s) de {cp.FormatAmount(coinLow)} {cp.CurrencyName}. ¿Cuánto dinero tienes en total?",
+                SimplifiedInstruction = $"Tienes {countHigh} de {cp.FormatAmount(coinHigh)} y {countLow} de {cp.FormatAmount(coinLow)}. ¿Cuánto suma en total?",
+                ScreenReaderDescription = $"{countHigh} monedas de {cp.FormatSpokenAmount(coinHigh)} y {countLow} monedas de {cp.FormatSpokenAmount(coinLow)}. Suma el valor de todas las monedas.",
+                FirstHint = $"Calcula el valor de cada grupo: ({countHigh} × {coinHigh}) + ({countLow} × {coinLow}).",
+                SecondHintDetailed = $"{countHigh * coinHigh} + {countLow * coinLow} = {cp.FormatSpokenAmount(total)}.",
+                ExplanationOfSuccess = $"¡Excelente! Tienes en total {cp.FormatSpokenAmount(total)}."
+            };
+
+            for (int i = 1; i <= countHigh; i++)
+            {
+                regionalEx.ItemsGroupA.Add(new ManipulableItem
+                {
+                    Id = $"coin_d_{i}",
+                    Name = $"Moneda de {cp.FormatAmount(coinHigh)} #{i}",
+                    EmojiSymbol = "🪙",
+                    AccessibleDescription = $"Moneda de {cp.FormatSpokenAmount(coinHigh)}",
+                    OrderIndex = i,
+                    MusicalPitchHz = PentatonicScaleHz[0]
+                });
+            }
+
+            for (int i = 1; i <= countLow; i++)
+            {
+                regionalEx.ItemsGroupB.Add(new ManipulableItem
+                {
+                    Id = $"coin_c_{i}",
+                    Name = $"Moneda de {cp.FormatAmount(coinLow)} #{i}",
+                    EmojiSymbol = "🥈",
+                    AccessibleDescription = $"Moneda de {cp.FormatSpokenAmount(coinLow)}",
+                    OrderIndex = countHigh + i,
+                    MusicalPitchHz = PentatonicScaleHz[2]
+                });
+            }
+
+            int step = Math.Max(cp.EarlyElementaryStep, coinLow);
+            BuildSteppedOptions(regionalEx, total, min: Math.Max(step, total - (2 * step)), max: total + (2 * step), unitLabel: cp.CurrencyName, rng, step);
+            return regionalEx;
+        }
 
         int wholeUnits = isSimplified ? 1 : rng.Next(1, 4);
         int halfUnits = isSimplified ? 1 : rng.Next(1, 3);
         int totalSubUnits = (wholeUnits * 100) + (halfUnits * 50);
         decimal decimalAmount = totalSubUnits / 100m;
-        string currency = profile.CurrencyName;
-        string fraction = profile.CurrencyFractionName;
-        string symbol = profile.CurrencySymbol;
+        string currency = cp.CurrencyName;
+        string fraction = cp.CurrencyFractionName;
+        string symbol = cp.CurrencySymbol;
 
         var ex = new Exercise
         {
@@ -986,11 +1045,13 @@ public class ExerciseGenerator
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 11);
 
-        int initialBalance = isSimplified ? 4 : rng.Next(3, 8);
-        int debt = initialBalance + (isSimplified ? 2 : rng.Next(2, 6));
+        var cp = profile.CurrencyProfile;
+        int step = cp.EarlyElementaryStep;
+        int initialBalance = (isSimplified ? 4 : rng.Next(3, 8)) * step;
+        int debt = initialBalance + ((isSimplified ? 2 : rng.Next(2, 6)) * step);
         int finalBalance = initialBalance - debt;
-        string currency = profile.CurrencyName;
-        string symbol = profile.CurrencySymbol;
+        string currency = cp.CurrencyName;
+        string symbol = cp.CurrencySymbol;
         string store = profile.StoreName;
         string storeWithArticle = WithStoreArticle(store);
 
@@ -1031,7 +1092,7 @@ public class ExerciseGenerator
             MusicalPitchHz = PentatonicScaleHz[2]
         });
 
-        BuildOptions(ex, finalBalance, min: finalBalance - 3, max: finalBalance + 3, unitLabel: currency, rng);
+        BuildSteppedOptions(ex, finalBalance, min: finalBalance - (3 * step), max: finalBalance + (3 * step), unitLabel: currency, rng, step);
         return ex;
     }
 
@@ -1104,12 +1165,14 @@ public class ExerciseGenerator
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 11);
 
+        var cp = profile.CurrencyProfile;
+        int step = cp.SecondaryStep;
         int a = isSimplified ? 2 : rng.Next(2, 4);
-        int x = isSimplified ? 3 : rng.Next(2, 6);
-        int b = isSimplified ? 4 : rng.Next(2, 8);
+        int x = (isSimplified ? 3 : rng.Next(2, 6)) * step;
+        int b = (isSimplified ? 4 : rng.Next(2, 8)) * step;
         int c = (a * x) + b;
-        string currency = profile.CurrencyName;
-        string symbol = profile.CurrencySymbol;
+        string currency = cp.CurrencyName;
+        string symbol = cp.CurrencySymbol;
 
         var ex = new Exercise
         {
@@ -1141,7 +1204,7 @@ public class ExerciseGenerator
             });
         }
 
-        BuildOptions(ex, x, min: Math.Max(1, x - 2), max: x + 3, unitLabel: currency, rng);
+        BuildSteppedOptions(ex, x, min: Math.Max(step, x - (2 * step)), max: x + (3 * step), unitLabel: currency, rng, step);
         return ex;
     }
 
@@ -1153,14 +1216,16 @@ public class ExerciseGenerator
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 11);
 
-        int basePrice = isSimplified ? 100 : (rng.Next(1, 4) * 100);
+        var cp = profile.CurrencyProfile;
+        int priceScale = cp.SecondaryStep >= 100 ? 100 : 1;
+        int basePrice = (isSimplified ? 100 : (rng.Next(1, 4) * 100)) * priceScale;
         int[] allowedPercents = isSimplified ? new[] { 10, 50 } : new[] { 10, 20, 25, 50 };
         int percent = allowedPercents[rng.Next(allowedPercents.Length)];
 
         int discountAmount = (basePrice * percent) / 100;
         int finalPrice = basePrice - discountAmount;
-        string currency = profile.CurrencyName;
-        string symbol = profile.CurrencySymbol;
+        string currency = cp.CurrencyName;
+        string symbol = cp.CurrencySymbol;
 
         var ex = new Exercise
         {
@@ -1189,7 +1254,8 @@ public class ExerciseGenerator
             MusicalPitchHz = PentatonicScaleHz[0]
         });
 
-        BuildOptions(ex, discountAmount, min: Math.Max(5, discountAmount - 15), max: discountAmount + 20, unitLabel: currency, rng);
+        int optStep = 5 * priceScale;
+        BuildSteppedOptions(ex, discountAmount, min: Math.Max(optStep, discountAmount - (3 * optStep)), max: discountAmount + (4 * optStep), unitLabel: currency, rng, optStep);
         return ex;
     }
 
@@ -1317,12 +1383,14 @@ public class ExerciseGenerator
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
-        int tacoPrice = isSimplified ? 12 : rng.Next(12, 19);
-        int drinkPrice = isSimplified ? 15 : rng.Next(14, 22);
+        var cp = profile.CurrencyProfile;
+        int step = cp.SecondaryStep >= 100 ? cp.SecondaryStep : 1;
+        int tacoPrice = (isSimplified ? 12 : rng.Next(12, 19)) * step;
+        int drinkPrice = (isSimplified ? 15 : rng.Next(14, 22)) * step;
         int p2 = tacoPrice + drinkPrice;
         int p1 = (2 * tacoPrice) + drinkPrice;
-        string currency = profile.CurrencyName;
-        string symbol = profile.CurrencySymbol;
+        string currency = cp.CurrencyName;
+        string symbol = cp.CurrencySymbol;
 
         var ex = new Exercise
         {
@@ -1361,7 +1429,7 @@ public class ExerciseGenerator
             MusicalPitchHz = PentatonicScaleHz[2]
         });
 
-        BuildOptions(ex, tacoPrice, min: Math.Max(5, tacoPrice - 4), max: tacoPrice + 5, unitLabel: currency, rng);
+        BuildSteppedOptions(ex, tacoPrice, min: Math.Max(5 * step, tacoPrice - (4 * step)), max: tacoPrice + (5 * step), unitLabel: currency, rng, step);
         return ex;
     }
 
@@ -1722,13 +1790,15 @@ public class ExerciseGenerator
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 14);
 
-        int m = isSimplified ? 3 : rng.Next(2, 5);
-        int b = isSimplified ? 5 : rng.Next(2, 8);
+        var cp = profile.CurrencyProfile;
+        int step = cp.SecondaryStep >= 100 ? cp.SecondaryStep : 1;
+        int m = (isSimplified ? 3 : rng.Next(2, 5)) * step;
+        int b = (isSimplified ? 5 : rng.Next(2, 8)) * step;
         int x = isSimplified ? 4 : rng.Next(2, 6);
         int expectedY = (m * x) + b;
 
-        string currency = profile.CurrencyName;
-        string symbol = profile.CurrencySymbol;
+        string currency = cp.CurrencyName;
+        string symbol = cp.CurrencySymbol;
 
         var ex = new Exercise
         {
@@ -1757,7 +1827,7 @@ public class ExerciseGenerator
             MusicalPitchHz = PentatonicScaleHz[3]
         });
 
-        BuildOptions(ex, expectedY, min: Math.Max(5, expectedY - 5), max: expectedY + 5, unitLabel: currency, rng);
+        BuildSteppedOptions(ex, expectedY, min: Math.Max(5 * step, expectedY - (5 * step)), max: expectedY + (5 * step), unitLabel: currency, rng, step);
         return ex;
     }
 
@@ -2083,13 +2153,15 @@ public class ExerciseGenerator
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
-        int initial = isSimplified ? rng.Next(5, 10) : rng.Next(10, 21);
-        int deposit = isSimplified ? rng.Next(2, 6) : rng.Next(4, 10);
-        int expense = isSimplified ? rng.Next(1, 4) : rng.Next(2, 7);
+        var cp = profile.CurrencyProfile;
+        int step = cp.EarlyElementaryStep;
+        int initial = (isSimplified ? rng.Next(5, 10) : rng.Next(10, 21)) * step;
+        int deposit = (isSimplified ? rng.Next(2, 6) : rng.Next(4, 10)) * step;
+        int expense = (isSimplified ? rng.Next(1, 4) : rng.Next(2, 7)) * step;
         int afterDeposit = initial + deposit;
         int finalValue = afterDeposit - expense;
 
-        string currency = profile.CurrencyName;
+        string currency = cp.CurrencyName;
         string store = profile.StoreName;
 
         var ex = new Exercise
@@ -2119,7 +2191,7 @@ public class ExerciseGenerator
             MusicalPitchHz = PentatonicScaleHz[2]
         });
 
-        BuildOptions(ex, finalValue, min: Math.Max(1, finalValue - 4), max: finalValue + 4, unitLabel: currency, rng);
+        BuildSteppedOptions(ex, finalValue, min: Math.Max(step, finalValue - (4 * step)), max: finalValue + (4 * step), unitLabel: currency, rng, step);
         return ex;
     }
 
@@ -2277,13 +2349,15 @@ public class ExerciseGenerator
     {
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
-        string currency = profile.CurrencyName;
+        var cp = profile.CurrencyProfile;
+        int step = cp.EarlyElementaryStep;
+        string currency = cp.CurrencyName;
         string store = profile.StoreName;
 
-        int v0 = isSimplified ? rng.Next(2, 5) : rng.Next(3, 7);
-        int v1 = v0 + rng.Next(2, 4);
-        int v2 = v1 + rng.Next(2, 4);
-        int v3 = v2 + rng.Next(2, 4);
+        int v0 = (isSimplified ? rng.Next(2, 5) : rng.Next(3, 7)) * step;
+        int v1 = v0 + (rng.Next(2, 4) * step);
+        int v2 = v1 + (rng.Next(2, 4) * step);
+        int v3 = v2 + (rng.Next(2, 4) * step);
         int[] arr = [v0, v1, v2, v3];
 
         int idxA = 0;
@@ -2317,7 +2391,7 @@ public class ExerciseGenerator
             MusicalPitchHz = PentatonicScaleHz[6]
         });
 
-        BuildOptions(ex, expectedSum, min: Math.Max(3, expectedSum - 4), max: expectedSum + 4, unitLabel: currency, rng);
+        BuildSteppedOptions(ex, expectedSum, min: Math.Max(3 * step, expectedSum - (4 * step)), max: expectedSum + (4 * step), unitLabel: currency, rng, step);
         return ex;
     }
 
@@ -3312,17 +3386,21 @@ public class ExerciseGenerator
             ex.Options[i].AccessibleKeyShortcut = (i + 1).ToString();
         }
     }
-    private static void BuildOptions(Exercise ex, int correctValue, int min, int max, string unitLabel, Random rng)
+    private static void BuildOptions(Exercise ex, int correctValue, int min, int max, string unitLabel, Random rng) =>
+        BuildSteppedOptions(ex, correctValue, min, max, unitLabel, rng, step: 1);
+
+    private static void BuildSteppedOptions(Exercise ex, int correctValue, int min, int max, string unitLabel, Random rng, int step)
     {
+        step = Math.Max(1, step);
         // Distractores cercanos al resultado pero elegidos aleatoriamente dentro del
         // rango definido por cada tipo de ejercicio, sin salirse de sus límites.
         int span = Math.Max(0, max - min);
-        int jitter = Math.Max(1, span / 3);
+        int jitter = Math.Max(step, span / 3);
 
         var candidates = new List<int>();
         int lower = Math.Min(min, correctValue);
         int upper = Math.Max(max, correctValue);
-        for (int v = lower; v <= upper; v++)
+        for (int v = lower; v <= upper; v += step)
         {
             if (v == correctValue) continue;
             candidates.Add(v);
@@ -3337,18 +3415,15 @@ public class ExerciseGenerator
 
         // Respaldo determinista (siempre terminante): si el rango no aporta dos
         // distractores, se expande alternando lados (arriba y abajo) para no
-        // sesgar la dirección de la pista. Caso extremo: un rango con solo dos
-        // opciones posibles (p. ej. fracción 1/2 con max = 2).
-        int delta = 1;
+        // sesgar la dirección de la pista.
+        int delta = step;
         while (chosen.Count < 2)
         {
-            // Si el rango no tiene espacio a un lado, se usa el otro; si tiene
-            // espacio en ambos, se alterna el lado según la distancia.
             bool aboveFirst = correctValue <= min
                 ? true
                 : correctValue >= max
                     ? false
-                    : delta % 2 == 1;
+                    : (delta / step) % 2 == 1;
 
             int above = correctValue + delta;
             int below = correctValue - delta;
@@ -3363,7 +3438,7 @@ public class ExerciseGenerator
                 if (below != correctValue && !chosen.Contains(below)) chosen.Add(below);
                 if (chosen.Count < 2 && above != correctValue && !chosen.Contains(above)) chosen.Add(above);
             }
-            delta++;
+            delta += step;
         }
 
         var listValues = new List<int>(chosen) { correctValue };
@@ -3863,8 +3938,9 @@ public class ExerciseGenerator
     {
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 7);
-        string currency = profile.CurrencyName;
-        string symbol = profile.CurrencySymbol;
+        var cp = profile.CurrencyProfile;
+        string currency = cp.CurrencyName;
+        int step = cp.EarlyElementaryStep;
 
         int mode = rng.Next(3);
         int expected;
@@ -3876,44 +3952,56 @@ public class ExerciseGenerator
         string hint2;
         string success;
 
-        if (mode == 0) // Suma de monedas
+        if (mode == 0) // Suma de monedas reales del país
         {
-            int c5 = rng.Next(1, isSimplified ? 3 : 4);
-            int c1 = rng.Next(1, isSimplified ? 4 : 6);
-            expected = (c5 * 5) + c1;
-            title = $"Contando Monedas: {c5} de {symbol}5 y {c1} de {symbol}1";
-            stdDesc = $"En el monedero hay {c5} moneda(s) de {symbol}5 y {c1} moneda(s) de {symbol}1. ¿Cuánto dinero hay en total en {currency}?";
-            simDesc = $"Tienes {c5} moneda(s) de {symbol}5 y {c1} de {symbol}1. ¿Cuánto dinero suma en total?";
-            scrDesc = $"{c5} monedas de {symbol}5 y {c1} monedas de {symbol}1 ({currency}) sobre el mostrador.";
-            hint1 = $"Primero multiplica las de {symbol}5: {c5} × 5 = {c5 * 5}.";
-            hint2 = $"Luego suma las de {symbol}1: {c5 * 5} + {c1} = {expected} {currency}.";
-            success = $"¡Excelente! Tienes exactamente {expected} {currency}.";
+            int coinHigh = cp.CoinDenominations.Length >= 3 ? cp.CoinDenominations[2] : cp.CoinDenominations[^1];
+            int coinLow = cp.CoinDenominations[0];
+            int cHigh = rng.Next(1, isSimplified ? 3 : 4);
+            int cLow = rng.Next(1, isSimplified ? 4 : 6);
+            expected = (cHigh * coinHigh) + (cLow * coinLow);
+            title = $"Contando Monedas: {cHigh} de {cp.FormatAmount(coinHigh)} y {cLow} de {cp.FormatAmount(coinLow)}";
+            stdDesc = $"En el monedero hay {cHigh} moneda(s) de {cp.FormatAmount(coinHigh)} {currency} y {cLow} moneda(s) de {cp.FormatAmount(coinLow)} {currency}. ¿Cuánto dinero hay en total en {currency}?";
+            simDesc = $"Tienes {cHigh} moneda(s) de {cp.FormatAmount(coinHigh)} y {cLow} de {cp.FormatAmount(coinLow)}. ¿Cuánto dinero suma en total?";
+            scrDesc = $"{cHigh} monedas de {cp.FormatSpokenAmount(coinHigh)} y {cLow} monedas de {cp.FormatSpokenAmount(coinLow)} sobre el mostrador.";
+            hint1 = $"Primero multiplica las de {cp.FormatAmount(coinHigh)}: {cHigh} × {coinHigh} = {cHigh * coinHigh}.";
+            hint2 = $"Luego suma las de {cp.FormatAmount(coinLow)}: {cHigh * coinHigh} + {cLow * coinLow} = {cp.FormatSpokenAmount(expected)}.";
+            success = $"¡Excelente! Tienes exactamente {cp.FormatSpokenAmount(expected)}.";
         }
-        else if (mode == 1) // Cambio
+        else if (mode == 1) // Cambio con denominaciones reales
         {
-            int price = isSimplified ? rng.Next(4, 9) : rng.Next(6, 17);
-            int payment = price <= 10 ? 10 : 20;
+            int minSteps = Math.Max(2, cp.EarlyElementaryRange.Min / step);
+            int maxSteps = Math.Max(minSteps + 2, (cp.EarlyElementaryRange.Max / 2) / step);
+            int price = rng.Next(minSteps, Math.Min(maxSteps, minSteps + (isSimplified ? 4 : 8))) * step;
+            int payment = cp.BillDenominations.Concat(cp.CoinDenominations)
+                .OrderBy(d => d)
+                .FirstOrDefault(d => d > price);
+            if (payment <= price) payment = price + (5 * step);
+
             expected = payment - price;
-            title = $"Calculando Cambio de una Compra de {symbol}{price}";
-            stdDesc = $"Compras un producto que cuesta {symbol}{price} {currency} y pagas con una denominación de {symbol}{payment} {currency}. ¿Cuánto te deben devolver de cambio?";
-            simDesc = $"Cuesta {symbol}{price} y pagas con {symbol}{payment}. Resta {payment} menos {price}. ¿Cuánto sobra?";
-            scrDesc = $"Un objeto con precio de {price} {currency} y un pago de {payment} {currency}.";
+            title = $"Calculando Cambio de una Compra de {cp.FormatAmount(price)}";
+            stdDesc = $"Compras un producto que cuesta {cp.FormatAmount(price, includeCurrencyName: true)} y pagas con {cp.FormatAmount(payment, includeCurrencyName: true)}. ¿Cuánto te deben devolver de cambio?";
+            simDesc = $"Cuesta {cp.FormatAmount(price)} y pagas con {cp.FormatAmount(payment)}. Resta {payment} menos {price}. ¿Cuánto sobra?";
+            scrDesc = $"Un objeto con precio de {cp.FormatSpokenAmount(price)} y un pago de {cp.FormatSpokenAmount(payment)}.";
             hint1 = $"Resta el costo del dinero entregado: {payment} - {price}.";
-            hint2 = $"{payment} menos {price} da {expected} {currency} de cambio.";
-            success = $"¡Muy bien! Te deben devolver {expected} {currency} de cambio.";
+            hint2 = $"{payment} menos {price} da {cp.FormatSpokenAmount(expected)} de cambio.";
+            success = $"¡Muy bien! Te deben devolver {cp.FormatSpokenAmount(expected)} de cambio.";
         }
         else // Cuánto falta
         {
-            int total = isSimplified ? rng.Next(8, 15) : rng.Next(12, 25);
-            int have = isSimplified ? rng.Next(3, 7) : rng.Next(5, 12);
+            int minSteps = Math.Max(4, cp.EarlyElementaryRange.Min / step);
+            int maxSteps = Math.Max(minSteps + 4, cp.EarlyElementaryRange.Max / step);
+            int totalSteps = rng.Next(minSteps + 2, Math.Min(maxSteps, minSteps + (isSimplified ? 6 : 12)));
+            int haveSteps = rng.Next(Math.Max(1, minSteps - 1), totalSteps - 1);
+            int total = totalSteps * step;
+            int have = haveSteps * step;
             expected = total - have;
-            title = $"¿Cuánto Falta para Alcanzar {symbol}{total}?";
-            stdDesc = $"Deseas comprar un artículo de {symbol}{total} {currency} y tienes ahorrados {symbol}{have} {currency}. ¿Cuántos {currency} te faltan para poder comprarlo?";
-            simDesc = $"Cuesta {symbol}{total} y tienes {symbol}{have}. Resta {total} menos {have}. ¿Cuánto te falta?";
-            scrDesc = $"Meta de ahorro de {total} {currency} con {have} {currency} reunidos.";
+            title = $"¿Cuánto Falta para Alcanzar {cp.FormatAmount(total)}?";
+            stdDesc = $"Deseas comprar un artículo de {cp.FormatAmount(total, includeCurrencyName: true)} y tienes ahorrados {cp.FormatAmount(have, includeCurrencyName: true)}. ¿Cuánto dinero te falta para poder comprarlo?";
+            simDesc = $"Cuesta {cp.FormatAmount(total)} y tienes {cp.FormatAmount(have)}. Resta {total} menos {have}. ¿Cuánto te falta?";
+            scrDesc = $"Meta de ahorro de {cp.FormatSpokenAmount(total)} con {cp.FormatSpokenAmount(have)} reunidos.";
             hint1 = $"Resta lo que tienes de lo que cuesta: {total} - {have}.";
-            hint2 = $"{total} menos {have} son {expected} {currency}.";
-            success = $"¡Exacto! Te faltan {expected} {currency} para completar la compra.";
+            hint2 = $"{total} menos {have} son {cp.FormatSpokenAmount(expected)}.";
+            success = $"¡Exacto! Te faltan {cp.FormatSpokenAmount(expected)} para completar la compra.";
         }
 
         var ex = new Exercise
@@ -3946,7 +4034,8 @@ public class ExerciseGenerator
             MusicalPitchHz = PentatonicScaleHz[mode % PentatonicScaleHz.Length]
         });
 
-        BuildOptions(ex, expected, min: Math.Max(1, expected - 5), max: expected + 8, unitLabel: currency, rng);
+        int optionStep = Math.Max(step, cp.CoinDenominations[0]);
+        BuildSteppedOptions(ex, expected, min: Math.Max(optionStep, expected - (4 * optionStep)), max: expected + (4 * optionStep), unitLabel: currency, rng, optionStep);
         return ex;
     }
 
@@ -5491,3 +5580,4 @@ public class ExerciseGenerator
         return ex;
     }
 }
+
