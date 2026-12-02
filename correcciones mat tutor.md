@@ -1066,3 +1066,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 14. Limpieza del valor primario anterior en el setter de `Disability`
 - **Componente / Archivo:** `src/MathTutor.Core/Models/UserProfile.cs`, `tests/MathTutor.Tests/ProfileStorageTests.cs`.
 - **Corrección:** El setter de `Disability` ahora guarda el valor primario previo y lo retira de `Disabilities` cuando cambia la discapacidad primaria, evitando discapacidades fantasma sin afectar discapacidades secundarias explícitas.
+
+#### Bug 15. Singularización gramatical en opciones con valor 1
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`BuildOptions`, `Pluralize`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se centralizó `ExerciseGenerator.Pluralize(int valor, string unidad)` y se aplicó en `BuildOptions` para usar singular cuando el valor es 1 o -1 (ej. `"1 manzana"`, `"1 parte tomada"`, `"1 gema"`, `"1 sol"`).

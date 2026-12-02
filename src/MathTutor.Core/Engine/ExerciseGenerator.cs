@@ -3330,7 +3330,7 @@ public class ExerciseGenerator
         foreach (int val in listValues)
         {
             bool isCorrect = (val == correctValue);
-            string label = string.IsNullOrWhiteSpace(unitLabel) ? val.ToString() : $"{val} {unitLabel}";
+            string label = Pluralize(val, unitLabel);
             string shortcut = (listValues.IndexOf(val) + 1).ToString();
 
             ex.Options.Add(new ExerciseOption
@@ -3349,6 +3349,63 @@ public class ExerciseGenerator
         // Aleatorizar opciones para eliminar el sesgo de posición
         ShuffleOptions(ex, rng);
     }
+
+    public static string Pluralize(int valor, string unidad)
+    {
+        if (string.IsNullOrWhiteSpace(unidad))
+            return valor.ToString();
+
+        if (valor != 1 && valor != -1)
+            return $"{valor} {unidad}";
+
+        return $"{valor} {SingularizeUnit(unidad)}";
+    }
+
+    private static string SingularizeUnit(string unidad)
+    {
+        string trimmed = unidad.Trim();
+        if (trimmed is "°" or "%" or "m" or "cm" or "m²" or "m³" or "x" or "(exponente)" or "en X" or "señal")
+            return trimmed;
+
+        if (trimmed.Equals("partes tomadas", StringComparison.Ordinal))
+            return "parte tomada";
+        if (trimmed.Equals("baldosas por lado", StringComparison.Ordinal))
+            return "baldosa por lado";
+
+        const string eachSuffix = " a cada uno";
+        if (trimmed.EndsWith(eachSuffix, StringComparison.Ordinal))
+        {
+            string head = trimmed[..^eachSuffix.Length];
+            return SingularizeWord(head) + eachSuffix;
+        }
+
+        if (trimmed.StartsWith("manzanas ", StringComparison.Ordinal))
+        {
+            string color = trimmed["manzanas ".Length..];
+            return "manzana " + SingularizeWord(color);
+        }
+
+        return SingularizeWord(trimmed);
+    }
+
+    private static string SingularizeWord(string word) => word switch
+    {
+        "soles" => "sol",
+        "dólares" => "dólar",
+        "cristales" => "cristal",
+        "peces" => "pez",
+        "lápices" => "lápiz",
+        "flores" => "flor",
+        "árboles" => "árbol",
+        "botones" => "botón",
+        "aviones" => "avión",
+        "corazones" => "corazón",
+        "leones" => "león",
+        "ratones" => "ratón",
+        "balones" => "balón",
+        _ when word.Length > 1 && word.EndsWith('s') => word[..^1],
+        _ => word
+    };
 
     public static string BuildDiagnosticWrongFeedback(Exercise ex, int selectedValue, int correctValue, string label)
     {

@@ -1639,7 +1639,7 @@ public class ExerciseGeneratorTests
         {
             Assert.Contains("S/", ex.Title);
             Assert.DoesNotContain("pesos", ex.StandardInstruction, StringComparison.OrdinalIgnoreCase);
-            Assert.All(ex.Options, o => Assert.Contains("soles", o.Label));
+            Assert.All(ex.Options, o => Assert.True(o.Label.Contains("soles") || o.Label == "1 sol"));
         }
     }
 
@@ -1677,6 +1677,20 @@ public class ExerciseGeneratorTests
             string feedback = ExerciseGenerator.BuildDiagnosticWrongFeedback(ex, 2, 5, "2");
             Assert.DoesNotContain("Revisa paso a paso los datos del problema.", feedback);
         }
+    }
+
+    [Fact]
+    public void Pluralize_UsesSingularForOneAndPluralOtherwise()
+    {
+        Assert.Equal("1 manzana", ExerciseGenerator.Pluralize(1, "manzanas"));
+        Assert.Equal("1 parte tomada", ExerciseGenerator.Pluralize(1, "partes tomadas"));
+        Assert.Equal("1 gema", ExerciseGenerator.Pluralize(1, "gemas"));
+        Assert.Equal("1 sol", ExerciseGenerator.Pluralize(1, "soles"));
+        Assert.Equal("1 pez", ExerciseGenerator.Pluralize(1, "peces"));
+        Assert.Equal("1 manzana roja", ExerciseGenerator.Pluralize(1, "manzanas rojas"));
+        Assert.Equal("2 manzanas", ExerciseGenerator.Pluralize(2, "manzanas"));
+        Assert.Equal("0 gemas", ExerciseGenerator.Pluralize(0, "gemas"));
+        Assert.Equal("1", ExerciseGenerator.Pluralize(1, ""));
     }
 
 }
