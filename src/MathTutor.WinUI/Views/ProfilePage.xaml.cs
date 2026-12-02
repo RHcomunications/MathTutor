@@ -396,6 +396,7 @@ public sealed partial class ProfilePage : Page
         _acc.CurrentProfile.Preferences.MarkManual(AccessibilityPreferences.VoiceSynthesisPreference);
         _acc.IsInternalAudioEnabled = enabled;
         _acc.Audio.Enabled = enabled;
+        _acc.Speech.IsInternalVoiceEnabled = enabled;
         _acc.Announce(enabled ? "Audio interno habilitado." : "Audio interno deshabilitado.");
     }
 

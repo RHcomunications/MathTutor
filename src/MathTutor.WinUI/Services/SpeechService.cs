@@ -1,7 +1,13 @@
 using System;
 using System.Diagnostics;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Threading;
+using System.Threading.Tasks;
+using Windows.Media.Core;
+using Windows.Media.Playback;
+using Windows.Media.SpeechSynthesis;
 
 namespace MathTutor.WinUI.Services;
 
@@ -27,12 +33,35 @@ public class SpeechService : IDisposable
     private static extern int nvdaController_cancelSpeech();
 
     private bool _enabled = true;
+    private bool _internalVoiceEnabled = true;
+    private int _speechRate = -1;
+    private int _speechVolume = 100;
     private object? _jawsComObject;
     private bool _jawsInitialized;
     private bool _jawsFailed;
     private bool _jawsDetected;
     private bool _nvdaClientDllAvailable = true;
     private bool _nvdaControllerActive;
+    private SpeechSynthesizer? _internalSynthesizer;
+    private MediaPlayer? _internalPlayer;
+    private CancellationTokenSource? _internalSpeechCts;
+
+    /// <summary>
+    /// Canal A: Voz interna de respaldo mediante Windows.Media.SpeechSynthesis
+    /// cuando no hay lector de pantalla externo activo.
+    /// </summary>
+    public bool IsInternalVoiceEnabled
+    {
+        get => _internalVoiceEnabled;
+        set
+        {
+            _internalVoiceEnabled = value;
+            if (!value)
+            {
+                StopInternalVoice();
+            }
+        }
+    }
 
     /// <summary>
     /// Canal B: Integración con el lector de pantalla del sistema (NVDA, JAWS, Narrador).
@@ -84,25 +113,61 @@ public class SpeechService : IDisposable
     }
 
     /// <summary>
+    /// Indica si hay un lector de pantalla externo activo en el sistema.
+    /// </summary>
+    public bool IsExternalScreenReaderActive()
+    {
+        try
+        {
+            if (Process.GetProcessesByName("nvda").Length > 0)
+                return true;
+            if (Process.GetProcessesByName("jfw").Length > 0)
+                return true;
+            if (Process.GetProcessesByName("Narrator").Length > 0)
+                return true;
+
+            bool screenReaderFlag = false;
+            if (SystemParametersInfo(SPI_GETSCREENREADER, 0, ref screenReaderFlag, 0) && screenReaderFlag)
+                return true;
+        }
+        catch
+        {
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// Envía el texto directamente al lector de pantalla del sistema (NVDA, JAWS o Narrador)
-    /// respetando el sintetizador y la velocidad del usuario.
+    /// respetando el sintetizador y la velocidad del usuario. Si no hay lector externo activo,
+    /// reproduce la locución mediante el sintetizador interno de Windows (Canal A).
     /// </summary>
     public void Speak(string text, bool interruptPrevious = true, bool immediateLiveRegion = false)
     {
-        if (!_enabled || string.IsNullOrWhiteSpace(text))
+        if (string.IsNullOrWhiteSpace(text))
             return;
 
-        // 1. Si NVDA Controller Client DLL está presente y NVDA responde por RPC directo:
-        if (TrySpeakViaNvdaController(text, interruptPrevious))
-            return;
+        if (_enabled)
+        {
+            // 1. Si NVDA Controller Client DLL está presente y NVDA responde por RPC directo:
+            if (TrySpeakViaNvdaController(text, interruptPrevious))
+                return;
 
-        // 2. Si JAWS está en ejecución y responde por su API COM nativa (FreedomScientific.JawsApi):
-        if (TrySpeakViaJawsCom(text, interruptPrevious))
-            return;
+            // 2. Si JAWS está en ejecución y responde por su API COM nativa (FreedomScientific.JawsApi):
+            if (TrySpeakViaJawsCom(text, interruptPrevious))
+                return;
 
-        // 3. Canal nativo universal de Windows (Microsoft UI Automation LiveRegionChanged):
-        // Soportado nativamente por NVDA, JAWS y Narrador de Windows en WinUI 3 sin requerir DLLs externas.
-        UiAutomationAnnouncer?.Invoke(text, immediateLiveRegion);
+            // 3. Canal nativo universal de Windows (Microsoft UI Automation LiveRegionChanged):
+            // Soportado nativamente por NVDA, JAWS y Narrador de Windows en WinUI 3 sin requerir DLLs externas.
+            UiAutomationAnnouncer?.Invoke(text, immediateLiveRegion);
+        }
+
+        // 4. Canal A (respaldo interno): si no se detecta lector de pantalla externo activo,
+        // sintetizar voz propia con Windows.Media.SpeechSynthesis.
+        if (_internalVoiceEnabled && !IsExternalScreenReaderActive())
+        {
+            _ = SpeakInternalAsync(text, interruptPrevious);
+        }
     }
 
     /// <summary>
@@ -146,6 +211,8 @@ public class SpeechService : IDisposable
             {
             }
         }
+
+        StopInternalVoice();
     }
 
     private bool TrySpeakViaNvdaController(string text, bool interrupt)
@@ -243,16 +310,146 @@ public class SpeechService : IDisposable
 
     public void SetRate(int rate)
     {
-        // El lector de pantalla del sistema (NVDA, JAWS o Narrador) controla directamente la velocidad del usuario.
+        _speechRate = Math.Clamp(rate, -10, 10);
+        ApplyInternalSynthesizerOptions();
     }
 
     public void SetVolume(int volume)
     {
-        // El lector de pantalla del sistema controla directamente el volumen del usuario.
+        _speechVolume = Math.Clamp(volume, 0, 100);
+        ApplyInternalSynthesizerOptions();
+    }
+
+    private void ApplyInternalSynthesizerOptions()
+    {
+        if (_internalSynthesizer == null) return;
+
+        try
+        {
+            // Mapear SpeechRate (-10..10) a SpeakingRate (0.5..2.5) y SpeechVolume (0..100) a 0.0..1.0.
+            double rate = _speechRate >= 0
+                ? 1.0 + (_speechRate * 0.15)
+                : 1.0 + (_speechRate * 0.05);
+            _internalSynthesizer.Options.SpeakingRate = Math.Clamp(rate, 0.5, 6.0);
+            _internalSynthesizer.Options.AudioVolume = Math.Clamp(_speechVolume / 100.0, 0.0, 1.0);
+        }
+        catch
+        {
+        }
+    }
+
+    private void EnsureInternalVoiceInitialized()
+    {
+        if (_internalSynthesizer == null)
+        {
+            _internalSynthesizer = new SpeechSynthesizer();
+            var spanishVoice = SpeechSynthesizer.AllVoices
+                .FirstOrDefault(v => v.Language.StartsWith("es", StringComparison.OrdinalIgnoreCase));
+            if (spanishVoice != null)
+            {
+                _internalSynthesizer.Voice = spanishVoice;
+            }
+            ApplyInternalSynthesizerOptions();
+        }
+
+        if (_internalPlayer == null)
+        {
+            _internalPlayer = new MediaPlayer();
+        }
+    }
+
+    private async Task SpeakInternalAsync(string text, bool interruptPrevious)
+    {
+        try
+        {
+            if (interruptPrevious)
+            {
+                StopInternalVoice();
+            }
+
+            EnsureInternalVoiceInitialized();
+            if (_internalSynthesizer == null || _internalPlayer == null)
+                return;
+
+            var cts = new CancellationTokenSource();
+            var previousCts = Interlocked.Exchange(ref _internalSpeechCts, cts);
+            previousCts?.Cancel();
+            previousCts?.Dispose();
+
+            var stream = await _internalSynthesizer.SynthesizeTextToStreamAsync(text).AsTask(cts.Token);
+            if (cts.IsCancellationRequested || !_internalVoiceEnabled)
+            {
+                stream.Dispose();
+                return;
+            }
+
+            _internalPlayer.Source = MediaSource.CreateFromStream(stream, stream.ContentType);
+            _internalPlayer.Play();
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch
+        {
+        }
+    }
+
+    private void StopInternalVoice()
+    {
+        var cts = Interlocked.Exchange(ref _internalSpeechCts, null);
+        if (cts != null)
+        {
+            try
+            {
+                cts.Cancel();
+                cts.Dispose();
+            }
+            catch
+            {
+            }
+        }
+
+        if (_internalPlayer != null)
+        {
+            try
+            {
+                _internalPlayer.Pause();
+                _internalPlayer.Source = null;
+            }
+            catch
+            {
+            }
+        }
     }
 
     public void Dispose()
     {
+        StopInternalVoice();
+
+        if (_internalPlayer != null)
+        {
+            try
+            {
+                _internalPlayer.Dispose();
+            }
+            catch
+            {
+            }
+            _internalPlayer = null;
+        }
+
+        if (_internalSynthesizer != null)
+        {
+            try
+            {
+                _internalSynthesizer.Dispose();
+            }
+            catch
+            {
+            }
+            _internalSynthesizer = null;
+        }
+
         if (_jawsComObject != null)
         {
             try

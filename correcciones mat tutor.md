@@ -1006,3 +1006,11 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 15. **Transición y Felicitación de Fin de Ciclo**: Detección de salto de subciclo en `MainWindow.xaml.cs` (Primaria Baja a Media, Media a Alta, etc.) con mensaje de felicitación de fin de etapa y botón de avance directo al siguiente nivel escolar.
 
 **Resultado de Pruebas**: 239 pruebas unitarias aprobadas al 100% (239 passed, 0 failed, 0 warnings).
+
+---
+
+### Correcciones Reporte v1.11.1
+
+#### Bug 1. Canal de voz interna de respaldo cuando no hay lector de pantalla externo activo
+- **Componente / Archivo:** `src/MathTutor.WinUI/Services/SpeechService.cs`, `src/MathTutor.WinUI/Services/AccessibilityManager.cs`, `src/MathTutor.WinUI/Views/ProfilePage.xaml.cs`, `tests/MathTutor.Tests/ProfileStorageTests.cs`.
+- **Corrección:** Se implementó el Canal A de voz interna usando `Windows.Media.SpeechSynthesis.SpeechSynthesizer` y `MediaPlayer` cuando no se detecta NVDA, JAWS, Narrador ni lector de sistema activo, manteniendo intacto el Canal B externo. Se implementaron `SetRate` y `SetVolume` sobre el sintetizador interno y se conectó `IsInternalVoiceEnabled` a `EnableVoiceSynthesis` y F2 (`ToggleSpeech`).

@@ -62,6 +62,7 @@ public class AccessibilityManager
         IsInternalAudioEnabled = profile.Preferences.EnableVoiceSynthesis;
         Audio.Enabled = IsInternalAudioEnabled;
         Audio.MusicEnabled = profile.Preferences.PlayAudioCues;
+        Speech.IsInternalVoiceEnabled = IsInternalAudioEnabled;
 
         Speech.SetRate(profile.Preferences.SpeechRate);
         Speech.SetVolume(profile.Preferences.SpeechVolume);
@@ -108,8 +109,8 @@ public class AccessibilityManager
             Audio.PlayHintTone();
         }
 
-        // Canal B: SIEMPRE envía al lector de pantalla externo (NVDA / JAWS / Narrador / UIA)
-        if (speak && IsScreenReaderIntegrationEnabled)
+        // Canal B / Canal A (voz interna de respaldo si no hay lector externo)
+        if (speak && (IsScreenReaderIntegrationEnabled || IsInternalAudioEnabled))
         {
             Speech.Speak(message, interruptPrevious: true, immediateLiveRegion: false);
         }
@@ -124,7 +125,7 @@ public class AccessibilityManager
 
         AnnouncementMade?.Invoke(message);
 
-        if (IsScreenReaderIntegrationEnabled)
+        if (IsScreenReaderIntegrationEnabled || IsInternalAudioEnabled)
         {
             Speech.SpeakAssertive(message);
         }
@@ -177,6 +178,7 @@ public class AccessibilityManager
         IsInternalAudioEnabled = !IsInternalAudioEnabled;
         CurrentProfile.Preferences.EnableVoiceSynthesis = IsInternalAudioEnabled;
         Audio.Enabled = IsInternalAudioEnabled;
+        Speech.IsInternalVoiceEnabled = IsInternalAudioEnabled;
 
         // Persistir como el resto de preferencias (F3/F4), solo cuando ya
         // existe un perfil guardado (guardar antes rompería el onboarding).

@@ -43,6 +43,8 @@ public class ProfileStorageTests : IDisposable
         profile.Preferences.FontSize = FontSizeLevel.ExtraLarge;
         profile.Preferences.SimplifyLanguage = true;
         profile.Preferences.EnableVoiceSynthesis = true;
+        profile.Preferences.SpeechRate = 3;
+        profile.Preferences.SpeechVolume = 80;
         profile.CompletedLessonIds.Add("kinder_counting_01");
         profile.Disabilities.Add(DisabilityType.Visual);
 
@@ -68,6 +70,8 @@ public class ProfileStorageTests : IDisposable
         Assert.Equal(FontSizeLevel.ExtraLarge, loaded.Preferences.FontSize);
         Assert.True(loaded.Preferences.SimplifyLanguage);
         Assert.True(loaded.Preferences.EnableVoiceSynthesis);
+        Assert.Equal(3, loaded.Preferences.SpeechRate);
+        Assert.Equal(80, loaded.Preferences.SpeechVolume);
         Assert.Contains("kinder_counting_01", loaded.CompletedLessonIds);
     }
 
