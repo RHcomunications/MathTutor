@@ -140,7 +140,13 @@ public class UserProfile
         get => _disability;
         set
         {
+            var previous = _disability;
             _disability = value;
+            if (previous != DisabilityType.None && previous != value)
+            {
+                Disabilities.Remove(previous);
+            }
+
             if (value != DisabilityType.None)
             {
                 if (!Disabilities.Contains(value))
@@ -148,7 +154,7 @@ public class UserProfile
                     Disabilities.Add(value);
                 }
             }
-            else if (Disabilities.Count <= 1)
+            else if (Disabilities.Count == 1 && Disabilities[0] == DisabilityType.None)
             {
                 Disabilities.Clear();
             }

@@ -547,6 +547,24 @@ public class ProfileStorageTests : IDisposable
         Assert.Contains("Fallo simulado de prueba", content);
     }
 
+    [Fact]
+    public void DisabilitySetter_RemovesPreviousPrimaryDisabilityFromList()
+    {
+        var profile = new UserProfile();
+        profile.Disability = DisabilityType.Visual;
+        profile.Disabilities.Add(DisabilityType.ADHD);
+
+        profile.Disability = DisabilityType.Motor;
+
+        Assert.False(profile.HasDisability(DisabilityType.Visual));
+        Assert.True(profile.HasDisability(DisabilityType.Motor));
+        Assert.True(profile.HasDisability(DisabilityType.ADHD));
+
+        profile.Disability = DisabilityType.None;
+        Assert.False(profile.HasDisability(DisabilityType.Motor));
+        Assert.True(profile.HasDisability(DisabilityType.ADHD));
+    }
+
     public void Dispose()
     {
         try

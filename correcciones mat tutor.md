@@ -1062,3 +1062,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 13. Lenguaje simplificado en el ejemplo guiado de la lección
 - **Componente / Archivo:** `src/MathTutor.WinUI/Views/LessonPage.xaml.cs` (`BuildGuidedExampleText`).
 - **Corrección:** Se reemplazaron `FirstHint`, `SecondHintDetailed` y `ExplanationOfSuccess` crudos por `_adaptive.GetAdaptedHint(sample, profile, false/true)` y `_adaptive.GetAdaptedSuccess(sample, profile)`.
+
+#### Bug 14. Limpieza del valor primario anterior en el setter de `Disability`
+- **Componente / Archivo:** `src/MathTutor.Core/Models/UserProfile.cs`, `tests/MathTutor.Tests/ProfileStorageTests.cs`.
+- **Corrección:** El setter de `Disability` ahora guarda el valor primario previo y lo retira de `Disabilities` cuando cambia la discapacidad primaria, evitando discapacidades fantasma sin afectar discapacidades secundarias explícitas.
