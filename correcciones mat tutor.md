@@ -1050,3 +1050,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 10. Registro y notificación de excepciones no controladas
 - **Componente / Archivo:** `src/MathTutor.Core/Services/ProfileStorageService.cs`, `src/MathTutor.WinUI/App.xaml.cs`, `tests/MathTutor.Tests/ProfileStorageTests.cs`.
 - **Corrección:** Se agregó `ProfileStorageService.LogError` para escribir tipo, mensaje y pila en `LocalApplicationData\MathTutor\errors.log`. En `App_UnhandledException` se registra la excepción, se dejan pasar excepciones fatales (`OutOfMemoryException`, `AccessViolationException`) y en las recuperables se anuncia el error al usuario.
+
+#### Bug 11. Reintento de foco en navegación vertical virtualizada
+- **Componente / Archivo:** `src/MathTutor.WinUI/Navigation/VerticalListNavigation.cs`.
+- **Corrección:** Cuando `ContainerFromIndex(index)` devuelve `null` tras `ScrollIntoView`, se reintenta en `DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low)` para enfocar el `ListViewItem` materializado y, como respaldo, se conserva el foco en la lista anunciando el elemento seleccionado.
