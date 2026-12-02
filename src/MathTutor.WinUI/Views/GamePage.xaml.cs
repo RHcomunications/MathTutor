@@ -94,7 +94,7 @@ public sealed partial class GamePage : Page
     private int _countedCountGroupB;
     private List<ExerciseOption> _currentOptions = new();
     private readonly HashSet<string> _countedItemKeys = new();
-    private readonly HashSet<ExerciseOption> _wrongOptions = new();
+    private readonly HashSet<string> _wrongOptions = new();
     private bool _answerLocked;
     private bool _successVisible;
     private List<GameItemView> _groupAViews = new();
@@ -423,7 +423,7 @@ public sealed partial class GamePage : Page
             {
                 Option = option,
                 Shortcut = shortcut,
-                IsWrong = _wrongOptions.Contains(option)
+                IsWrong = _wrongOptions.Contains(option.Id)
             });
         }
 
@@ -442,7 +442,7 @@ public sealed partial class GamePage : Page
     {
         if (_currentExercise is null || _answerLocked) return;
 
-        if (_wrongOptions.Contains(option))
+        if (_wrongOptions.Contains(option.Id))
         {
             // Mensaje dedicado breve: la pista obsoleta multilínea confunde;
             // se repite la retroalimentación propia de la opción.
@@ -476,7 +476,7 @@ public sealed partial class GamePage : Page
             return;
         }
 
-        _wrongOptions.Add(option);
+        _wrongOptions.Add(option.Id);
         _adaptive.RecordAttempt(profile, _currentExercise, isCorrect: false, _attemptsCount);
         _acc.Audio.PlayErrorChord();
 
@@ -497,7 +497,7 @@ public sealed partial class GamePage : Page
             // Conservar el foco en la opción que el alumno ya estaba probando:
             // saltar de regreso a la primera opción desorienta a lectores de pantalla
             // y a usuarios de teclado a mitad del recorrido.
-            int pressedIndex = _currentOptions.IndexOf(option);
+            int pressedIndex = _currentOptions.FindIndex(o => o.Id == option.Id);
             if (pressedIndex >= 0 && ItemsOptions.TryGetElement(pressedIndex) is Button pressedOption)
             {
                 pressedOption.Focus(FocusState.Programmatic);

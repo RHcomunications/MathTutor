@@ -1185,6 +1185,22 @@ public class ExerciseGeneratorTests
     }
 
     [Fact]
+    public void GetAdaptedOptions_PreservesStableOptionIdsAcrossRenders()
+    {
+        var profile = new UserProfile { Age = 7, Disability = DisabilityType.Intellectual };
+        var exercise = new Exercise { Id = "red_ids" };
+        exercise.Options.Add(new ExerciseOption { Id = "opt_wrong_near", Value = 9, IsCorrect = false });
+        exercise.Options.Add(new ExerciseOption { Id = "opt_correct", Value = 6, IsCorrect = true });
+        exercise.Options.Add(new ExerciseOption { Id = "opt_wrong_far", Value = 15, IsCorrect = false });
+
+        var firstRender = _adaptive.GetAdaptedOptions(exercise, profile);
+        var secondRender = _adaptive.GetAdaptedOptions(exercise, profile);
+
+        Assert.NotSame(firstRender[0], secondRender[0]);
+        Assert.Equal(firstRender.Select(o => o.Id), secondRender.Select(o => o.Id));
+    }
+
+    [Fact]
     public void AllCurriculumTopicExercises_HaveSoundOptionSets()
     {
         var profile = new UserProfile { Age = 14, CurrentLevel = AcademicLevel.HighSchoolSecondGrade };

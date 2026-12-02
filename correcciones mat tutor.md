@@ -1014,3 +1014,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 1. Canal de voz interna de respaldo cuando no hay lector de pantalla externo activo
 - **Componente / Archivo:** `src/MathTutor.WinUI/Services/SpeechService.cs`, `src/MathTutor.WinUI/Services/AccessibilityManager.cs`, `src/MathTutor.WinUI/Views/ProfilePage.xaml.cs`, `tests/MathTutor.Tests/ProfileStorageTests.cs`.
 - **Corrección:** Se implementó el Canal A de voz interna usando `Windows.Media.SpeechSynthesis.SpeechSynthesizer` y `MediaPlayer` cuando no se detecta NVDA, JAWS, Narrador ni lector de sistema activo, manteniendo intacto el Canal B externo. Se implementaron `SetRate` y `SetVolume` sobre el sintetizador interno y se conectó `IsInternalVoiceEnabled` a `EnableVoiceSynthesis` y F2 (`ToggleSpeech`).
+
+#### Bug 2. Rastreo de opciones incorrectas por Id estable en perfiles de opciones reducidas
+- **Componente / Archivo:** `src/MathTutor.WinUI/Views/GamePage.xaml.cs`, `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se cambió `_wrongOptions` de `HashSet<ExerciseOption>` (comparación por referencia) a `HashSet<string>` usando `option.Id`, y se actualizó la búsqueda del índice de foco tras error (`FindIndex(o => o.Id == option.Id)`). Así las marcas "✗", el guarda "Ya probaste esta opción" y el conteo de intentos sobreviven a los re-renderizados de `GetAdaptedOptions`.
