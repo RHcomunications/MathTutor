@@ -72,6 +72,7 @@ public sealed partial class MainWindow : Window
         }
 
         RootGrid.Loaded += MainWindow_Loaded;
+        RootGrid.GotFocus += RootGrid_GotFocus;
         Closed += MainWindow_Closed;
 
         // Publicar los atajos globales en el árbol de UIA para que lectores de
@@ -645,6 +646,59 @@ public sealed partial class MainWindow : Window
     private void BtnToggleFont_Click(object sender, RoutedEventArgs e) => _acc.CycleFontSize();
 
     private void BtnToggleSpeech_Click(object sender, RoutedEventArgs e) => _acc.ToggleSpeech();
+
+    private FrameworkElement? _lastFocusedSpeechElement;
+    private long _lastFocusedSpeechTicks;
+
+    private void RootGrid_GotFocus(object sender, RoutedEventArgs e)
+    {
+        if (!_acc.IsInternalAudioEnabled || _acc.Speech.IsExternalScreenReaderActive())
+            return;
+
+        if (e.OriginalSource is not FrameworkElement fe)
+            return;
+
+        long now = Environment.TickCount64;
+        if (ReferenceEquals(_lastFocusedSpeechElement, fe) && now - _lastFocusedSpeechTicks < 120)
+            return;
+
+        _lastFocusedSpeechElement = fe;
+        _lastFocusedSpeechTicks = now;
+
+        string spoken = ExtractAccessibleFocusLabel(fe);
+        if (!string.IsNullOrWhiteSpace(spoken))
+        {
+            _acc.Speech.SpeakInternalOnly(spoken, interruptPrevious: true);
+        }
+    }
+
+    private static string ExtractAccessibleFocusLabel(FrameworkElement fe)
+    {
+        string name = AutomationProperties.GetName(fe);
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            name = fe switch
+            {
+                CheckBox cb => cb.Content?.ToString() ?? string.Empty,
+                Button btn => btn.Content?.ToString() ?? string.Empty,
+                TextBox tb => tb.Header?.ToString() ?? tb.PlaceholderText ?? string.Empty,
+                ComboBox cmb => cmb.Header?.ToString() ?? string.Empty,
+                TextBlock txt => txt.Text,
+                _ => string.Empty
+            };
+        }
+
+        if (string.IsNullOrWhiteSpace(name))
+            return string.Empty;
+
+        return fe switch
+        {
+            CheckBox cb => $"{name}, {(cb.IsChecked == true ? "marcado" : "sin marcar")}",
+            ComboBox => $"Lista desplegable: {name}",
+            TextBox => $"Campo de texto: {name}",
+            _ => name
+        };
+    }
 
     private void BtnHelpVoice_Click(object sender, RoutedEventArgs e) => RepeatActiveViewVoice();
 }

@@ -72,7 +72,7 @@
                                                AutomationProperties.Name="Opciones de accesibilidad">
                                 <MenuFlyoutItem GotFocus="MenuItem_GotFocus" Text="Contraste (F3)" Click="BtnToggleContrast_Click" />
                                 <MenuFlyoutItem GotFocus="MenuItem_GotFocus" Text="Letra (F4)" Click="BtnToggleFont_Click" />
-                                <MenuFlyoutItem GotFocus="MenuItem_GotFocus" Text="Sonidos (F2)" Click="BtnToggleSpeech_Click" />
+                                <MenuFlyoutItem GotFocus="MenuItem_GotFocus" Text="Voz y sonidos (F2)" Click="BtnToggleSpeech_Click" />
                                 <MenuFlyoutItem GotFocus="MenuItem_GotFocus" Text="Repetir (F1)" Click="BtnHelpVoice_Click" />
                             </MenuFlyoutSubItem>
                         </MenuFlyout>

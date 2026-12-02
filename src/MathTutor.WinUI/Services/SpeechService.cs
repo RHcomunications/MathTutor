@@ -186,6 +186,21 @@ public class SpeechService : IDisposable
     }
 
     /// <summary>
+    /// Reproduce locución exclusivamente en la voz interna (Canal A) cuando no hay
+    /// lector de pantalla externo activo, sin emitir eventos UIA duplicados.
+    /// </summary>
+    public void SpeakInternalOnly(string text, bool interruptPrevious = true)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return;
+
+        if (_internalVoiceEnabled && !IsExternalScreenReaderActive())
+        {
+            _ = SpeakInternalAsync(text, interruptPrevious);
+        }
+    }
+
+    /// <summary>
     /// Emite un anuncio prioritario asertivo (Tarea 4) que interrumpe locuciones previas y notifica de inmediato.
     /// </summary>
     public void SpeakAssertive(string text)

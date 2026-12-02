@@ -313,7 +313,7 @@ public class AdaptiveEngine
     /// Construye la cadena del anuncio accesible detallando cada opción de respuesta para TTS y lector de pantalla (Mejora 3).
     /// Formato: "Opción 1: {Opcion1}. Opción 2: {Opcion2}. Opción 3: {Opcion3}. Presiona 1, 2 o 3 para responder."
     /// </summary>
-    public static string BuildOptionsAnnouncement(IReadOnlyList<ExerciseOption> options)
+    public static string BuildOptionsAnnouncement(IReadOnlyList<ExerciseOption> options, bool includeNumericShortcuts = true)
     {
         if (options == null || options.Count == 0) return string.Empty;
 
@@ -327,13 +327,15 @@ public class AdaptiveEngine
             sb.Append($"Opción {i + 1}: {optionText}. ");
         }
 
-        string instruction = options.Count switch
-        {
-            1 => "Presiona 1 para responder.",
-            2 => "Presiona 1 o 2 para responder.",
-            3 => "Presiona 1, 2 o 3 para responder.",
-            _ => $"Presiona del 1 al {options.Count} para responder."
-        };
+        string instruction = includeNumericShortcuts
+            ? options.Count switch
+            {
+                1 => "Presiona 1 para responder.",
+                2 => "Presiona 1 o 2 para responder.",
+                3 => "Presiona 1, 2 o 3 para responder.",
+                _ => $"Presiona del 1 al {options.Count} para responder."
+            }
+            : "Usa Tab o las flechas y presiona Enter para responder.";
         sb.Append(instruction);
 
         return sb.ToString().Trim();

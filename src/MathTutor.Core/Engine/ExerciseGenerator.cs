@@ -2910,6 +2910,8 @@ public class ExerciseGenerator
         var (min, max) = GetTargetRange(profile);
         int noteCount = rng.Next(Math.Max(2, min), max + 1);
 
+        bool isHearing = profile.HasDisability(DisabilityType.Hearing);
+
         var ex = new Exercise
         {
             Id = $"gen_kmusic_{Guid.NewGuid():N}",
@@ -2919,12 +2921,14 @@ public class ExerciseGenerator
             TargetAgeMax = 5,
             Level = AcademicLevel.Kindergarten,
             ExpectedResult = noteCount,
-            StandardInstruction = $"Bipo el Pájaro Cantor toca campanas doradas. Toca cada campana para escuchar su tono musical y contarla. ¿Cuántas notas hay en total?",
-            SimplifiedInstruction = $"Toca cada campana para contar. ¿Cuántas hay?",
-            ScreenReaderDescription = $"Campanas musicales afinadas en notas pentatónicas. Explora y cuenta cada una.",
-            FirstHint = "Toca la primera campana y escucha su sonido.",
-            SecondHintDetailed = "Sigue tocando cada campana hacia la derecha y cuenta en voz alta.",
-            ExplanationOfSuccess = $"¡Maravilloso! Sonaron {noteCount} notas musicales.",
+            StandardInstruction = isHearing
+                ? "Bipo el Pájaro Cantor muestra campanas doradas en fila. Toca y observa cada campana para contarla. ¿Cuántas campanas hay en total?"
+                : "Bipo el Pájaro Cantor toca campanas doradas. Toca cada campana para escuchar su tono musical y contarla. ¿Cuántas notas hay en total?",
+            SimplifiedInstruction = "Toca cada campana para contar. ¿Cuántas hay?",
+            ScreenReaderDescription = "Campanas doradas en fila. Explora y cuenta cada una.",
+            FirstHint = isHearing ? "Toca la primera campana y sigue en orden hacia la derecha." : "Toca la primera campana y escucha su sonido.",
+            SecondHintDetailed = "Sigue tocando cada campana hacia la derecha y cuenta en orden.",
+            ExplanationOfSuccess = isHearing ? $"¡Maravilloso! Contaste {noteCount} campanas doradas." : $"¡Maravilloso! Sonaron {noteCount} notas musicales.",
             SimplifiedFirstHint = "Toca la primera campana.",
             SimplifiedSecondHint = "Cuenta: una, dos... campanas.",
             SimplifiedExplanationOfSuccess = $"¡Muy bien! Hay {noteCount} campanas."

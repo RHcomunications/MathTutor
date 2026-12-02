@@ -1967,4 +1967,32 @@ public class ExerciseGeneratorTests
         Assert.DoesNotContain("= 40", statsCen[3].StandardInstruction);
     }
 
+    [Fact]
+    public void BuildOptionsAnnouncement_OmitsNumericShortcutsWhenDisabled()
+    {
+        var options = new[]
+        {
+            new ExerciseOption { Label = "4 manzanas" },
+            new ExerciseOption { Label = "5 manzanas" }
+        };
+
+        string withShortcuts = AdaptiveEngine.BuildOptionsAnnouncement(options, includeNumericShortcuts: true);
+        string withoutShortcuts = AdaptiveEngine.BuildOptionsAnnouncement(options, includeNumericShortcuts: false);
+
+        Assert.Contains("Presiona 1 o 2 para responder.", withShortcuts);
+        Assert.DoesNotContain("Presiona 1", withoutShortcuts);
+        Assert.Contains("Enter para responder", withoutShortcuts);
+    }
+
+    [Fact]
+    public void GenerateKindergartenMusicExercise_AdaptsInstructionForHearingDisability()
+    {
+        var generator = new ExerciseGenerator();
+        var deafProfile = new UserProfile { Age = 5, Disability = DisabilityType.Hearing };
+
+        var ex = generator.GenerateKindergartenMusicExercise(deafProfile, new Random(1));
+        Assert.DoesNotContain("escuchar su tono", ex.StandardInstruction, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Sonaron", ex.ExplanationOfSuccess, StringComparison.OrdinalIgnoreCase);
+    }
+
 }

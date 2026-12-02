@@ -170,15 +170,35 @@ public class AccessibilityManager
     }
 
     /// <summary>
-    /// Conmuta únicamente el audio interno del juego (Canal A - Tecla F2).
-    /// El canal del lector de pantalla (Canal B) se controla con su propia preferencia.
+    /// Conmuta toda la salida de voz y audio (lector de pantalla, voz interna y efectos - Tecla F2).
     /// </summary>
     public void ToggleSpeech()
     {
-        IsInternalAudioEnabled = !IsInternalAudioEnabled;
-        CurrentProfile.Preferences.EnableVoiceSynthesis = IsInternalAudioEnabled;
-        Audio.Enabled = IsInternalAudioEnabled;
-        Speech.IsInternalVoiceEnabled = IsInternalAudioEnabled;
+        bool enableAll = !(IsInternalAudioEnabled || IsScreenReaderIntegrationEnabled);
+
+        if (!enableAll)
+        {
+            // Anunciar antes de silenciar para que el usuario escuche la confirmación.
+            Speech.SpeakAssertive("Voz, lector de pantalla y sonidos desactivados.");
+            IsInternalAudioEnabled = false;
+            IsScreenReaderIntegrationEnabled = false;
+            CurrentProfile.Preferences.EnableVoiceSynthesis = false;
+            CurrentProfile.Preferences.ScreenReaderAnnouncements = false;
+            Audio.Enabled = false;
+            Audio.MusicEnabled = false;
+            Speech.IsInternalVoiceEnabled = false;
+            Speech.Stop();
+        }
+        else
+        {
+            IsInternalAudioEnabled = true;
+            IsScreenReaderIntegrationEnabled = true;
+            CurrentProfile.Preferences.EnableVoiceSynthesis = true;
+            CurrentProfile.Preferences.ScreenReaderAnnouncements = true;
+            Audio.Enabled = true;
+            Audio.MusicEnabled = CurrentProfile.Preferences.PlayAudioCues;
+            Speech.IsInternalVoiceEnabled = true;
+        }
 
         // Persistir como el resto de preferencias (F3/F4), solo cuando ya
         // existe un perfil guardado (guardar antes rompería el onboarding).
@@ -187,8 +207,10 @@ public class AccessibilityManager
             SaveCurrentProfile();
         }
 
-        string status = IsInternalAudioEnabled ? "activado" : "desactivado";
-        AnnounceAssertive($"Audio interno del juego {status}.");
+        if (enableAll)
+        {
+            AnnounceAssertive("Voz, lector de pantalla y sonidos activados.");
+        }
     }
 
     public void ApplySystemHighContrast(bool highContrast, bool useDarkScheme)

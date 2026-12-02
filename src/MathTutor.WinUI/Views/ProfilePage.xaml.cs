@@ -46,7 +46,9 @@ public sealed partial class ProfilePage : Page
         _snapshot = _acc.Storage.Load();
         BtnCancel.Visibility = _snapshot is not null ? Visibility.Visible : Visibility.Collapsed;
 
-        DispatcherQueue.TryEnqueue(() => TxtName.Focus(FocusState.Programmatic));
+        DispatcherQueue.TryEnqueue(
+            Microsoft.UI.Dispatching.DispatcherQueuePriority.Low,
+            () => TxtName.Focus(FocusState.Programmatic));
 
         _acc.Announce(
             "Bienvenido a MathTutor. Pantalla de caracterización del alumno. Presiona Tab para navegar por las opciones.",
@@ -67,7 +69,7 @@ public sealed partial class ProfilePage : Page
         CmbRegion.Items.Clear();
         CmbRegion.Items.Add(new ComboBoxItem { Content = "México (Pesos $ y Centavos - Tiendita / Mercado)", Tag = RegionalContext.Mexico });
         CmbRegion.Items.Add(new ComboBoxItem { Content = "Colombia (Pesos $ - Tienda de Barrio)", Tag = RegionalContext.Colombia });
-        CmbRegion.Items.Add(new ComboBoxItem { Content = "Argentina (Pesos $ y Centavos - Kiosco)", Tag = RegionalContext.Argentina });
+        CmbRegion.Items.Add(new ComboBoxItem { Content = "Argentina (Pesos $ - Kiosco)", Tag = RegionalContext.Argentina });
         CmbRegion.Items.Add(new ComboBoxItem { Content = "Perú (Soles S/ y Céntimos - Bodega)", Tag = RegionalContext.Peru });
         CmbRegion.Items.Add(new ComboBoxItem { Content = "Chile (Pesos $ - Almacén)", Tag = RegionalContext.Chile });
 

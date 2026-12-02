@@ -190,6 +190,10 @@ public sealed partial class GamePage : Page
         AutomationProperties.SetName(BarExerciseProgress, $"Progreso: reto {_exerciseIndex + 1} de {_topic.Exercises.Count}");
 
         string adaptedInstruction = _adaptive.GetAdaptedInstruction(_currentExercise, profile);
+        if (profile.HasDisability(DisabilityType.Hearing) && _topic.Id == "kinder_music_01")
+        {
+            adaptedInstruction += " (Apoyo visual: observa los símbolos e instrumentos en pantalla).";
+        }
         TxtInstruction.Text = adaptedInstruction;
         TxtReviewExplanation.Text = _adaptive.GetAdaptedConceptExplanation(_topic, profile);
 
@@ -198,7 +202,7 @@ public sealed partial class GamePage : Page
 
         DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, FocusInitialElement);
 
-        string optionsSpeech = BuildOptionsAnnouncement(_currentOptions);
+        string optionsSpeech = BuildOptionsAnnouncement(_currentOptions, profile.Preferences.SimplifiedKeyboardNavigation);
         string fullSpeech = $"{_currentExercise.Title}. {adaptedInstruction}.";
         if (!string.IsNullOrEmpty(optionsSpeech))
         {
@@ -241,11 +245,18 @@ public sealed partial class GamePage : Page
                                   _currentExercise.GameType != GamePlayType.PatternAndLoopSeed;
         bool isSymbolicAdvanced = !isCardinalCounting;
 
+        bool isHearing = _acc.CurrentProfile.HasDisability(DisabilityType.Hearing);
         TxtManipulablesPrompt.Text = IsPatternExercise()
-            ? "Escucha la secuencia y presiona R para repetirla. Recorre cada elemento con las flechas para oír su nota:"
+            ? (isHearing
+                ? "Observa los símbolos visuales en orden y recórrelos con las flechas:"
+                : "Escucha la secuencia y presiona R para repetirla. Recorre cada elemento con las flechas para oír su nota:")
             : isSymbolicAdvanced
-                ? "Selecciona el elemento interactivo para explorar sus datos y escuchar su tono:"
-                : "Toca o selecciona cada objeto para contarlo y escuchar su nota mágica:";
+                ? (isHearing
+                    ? "Selecciona el elemento interactivo para explorar sus datos en pantalla:"
+                    : "Selecciona el elemento interactivo para explorar sus datos y escuchar su tono:")
+                : (isHearing
+                    ? "Toca o selecciona cada objeto para contarlo visualmente:"
+                    : "Toca o selecciona cada objeto para contarlo y escuchar su nota mágica:");
 
         _groupAViews = BuildItemViews(groupA, 1, "A", isSymbolicAdvanced);
         _groupBViews = BuildItemViews(groupB, 1, "B", isSymbolicAdvanced);
@@ -642,7 +653,7 @@ public sealed partial class GamePage : Page
         if (_currentExercise is null) return;
 
         var profile = _acc.CurrentProfile;
-        string optionsSpeech = BuildOptionsAnnouncement(_currentOptions);
+        string optionsSpeech = BuildOptionsAnnouncement(_currentOptions, profile.Preferences.SimplifiedKeyboardNavigation);
         string msg = $"{_currentExercise.Title}. {_adaptive.GetAdaptedInstruction(_currentExercise, profile)}.";
         if (BorderHintBanner.Visibility == Visibility.Visible && !string.IsNullOrWhiteSpace(TxtHintMessage.Text))
         {
@@ -656,8 +667,8 @@ public sealed partial class GamePage : Page
         _acc.Announce(msg, speak: true);
     }
 
-    public static string BuildOptionsAnnouncement(IReadOnlyList<ExerciseOption> options) =>
-        AdaptiveEngine.BuildOptionsAnnouncement(options);
+    public static string BuildOptionsAnnouncement(IReadOnlyList<ExerciseOption> options, bool includeNumericShortcuts = true) =>
+        AdaptiveEngine.BuildOptionsAnnouncement(options, includeNumericShortcuts);
 
     private void BtnRepeatInstruction_Click(object sender, RoutedEventArgs e)
     {
