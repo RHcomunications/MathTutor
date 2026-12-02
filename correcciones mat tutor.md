@@ -1042,3 +1042,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 8. Orden estricto y enunciado sin pistas de respuesta en gráficas de barras
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`GenerateDataBarChartsExercise`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se garantizó el orden estricto `v3 < v1 < v2` al sortear los valores en ambas ramas (estándar y simplificada) y se eliminó la mención de la categoría ganadora y el valor esperado del enunciado y título del modo 0.
+
+#### Bug 9. Requisito de estrellas en el desbloqueo de insignias de tema
+- **Componente / Archivo:** `src/MathTutor.Core/Services/RewardService.cs`, `tests/MathTutor.Tests/RewardServiceTests.cs`.
+- **Corrección:** Se exigió `profile.LessonStarRatings.GetValueOrDefault(b.AssociatedTopicId, 0) >= b.RequiredStars` además de `CompletedLessonIds.Contains(b.AssociatedTopicId)` para desbloquear insignias asociadas a un tema. Se actualizó y amplió la prueba en `RewardServiceTests`.

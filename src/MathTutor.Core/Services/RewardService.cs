@@ -706,7 +706,8 @@ public class RewardService
             bool unlocked = false;
             if (!string.IsNullOrEmpty(b.AssociatedTopicId))
             {
-                unlocked = profile.CompletedLessonIds.Contains(b.AssociatedTopicId);
+                unlocked = profile.CompletedLessonIds.Contains(b.AssociatedTopicId)
+                    && profile.LessonStarRatings.GetValueOrDefault(b.AssociatedTopicId, 0) >= b.RequiredStars;
             }
             else
             {

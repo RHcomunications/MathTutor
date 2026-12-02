@@ -17,9 +17,16 @@ public class RewardServiceTests
         var initialBadges = _rewards.GetAllBadges(profile);
         Assert.All(initialBadges, b => Assert.False(b.IsUnlocked));
 
-        // Completar lección de conteo y alcanzar 15 estrellas
+        // Completar lección de conteo con 1 estrella no debe desbloquear la insignia de 3 estrellas
         profile.CompletedLessonIds.Add("kinder_counting_01");
+        profile.LessonStarRatings["kinder_counting_01"] = 1;
         profile.StarsTotal = 15;
+
+        var partialBadges = _rewards.GetAllBadges(profile);
+        Assert.False(partialBadges.First(b => b.Id == "badge_counting").IsUnlocked);
+
+        // Al alcanzar las 3 estrellas requeridas, la insignia de tema se desbloquea
+        profile.LessonStarRatings["kinder_counting_01"] = 3;
 
         var updatedBadges = _rewards.GetAllBadges(profile);
         var countingBadge = updatedBadges.First(b => b.Id == "badge_counting");
