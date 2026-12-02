@@ -1943,4 +1943,28 @@ public class ExerciseGeneratorTests
         Assert.DoesNotContain("314", circleExercises[3].ItemsGroupA[0].AccessibleDescription);
     }
 
+    [Fact]
+    public void PriorityCuratedExercises_DoNotLeakIntermediateCalculationsInPrompt()
+    {
+        var curriculum = new CurriculumService();
+        var topics = curriculum.GetAllTopics();
+
+        var allExercises = topics.SelectMany(t => t.Exercises).ToList();
+
+        var pemdas = allExercises.First(e => e.Id == "pemdas_ex_01");
+        Assert.DoesNotContain("3 × 2 = 6", pemdas.SimplifiedInstruction);
+
+        var pyth = allExercises.First(e => e.Id == "pyth_ex_01");
+        Assert.DoesNotContain("= 25", pyth.StandardInstruction);
+        Assert.DoesNotContain("= 25", pyth.SimplifiedInstruction);
+
+        var stats = allExercises.First(e => e.Id == "stats_ex_01");
+        Assert.DoesNotContain("(= 24)", stats.SimplifiedInstruction);
+        Assert.DoesNotContain("x̄ = 8", stats.ItemsGroupA[0].Name);
+
+        var statsCen = topics.First(t => t.Id == "elem_stats_central_tendency_01").Exercises;
+        Assert.DoesNotContain("= 24", statsCen[0].StandardInstruction);
+        Assert.DoesNotContain("= 40", statsCen[3].StandardInstruction);
+    }
+
 }

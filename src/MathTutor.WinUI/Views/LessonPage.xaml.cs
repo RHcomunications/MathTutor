@@ -15,6 +15,7 @@ public sealed partial class LessonPage : Page
 {
     private readonly AccessibilityManager _acc = AccessibilityManager.Instance;
     private readonly AdaptiveEngine _adaptive = new();
+    private readonly ExerciseGenerator _generator = new();
     private PedagogicalTopic? _topic;
     private int _currentStep = 1;
     private const int TotalSteps = 3;
@@ -151,7 +152,23 @@ public sealed partial class LessonPage : Page
             return "Explora los objetos interactivos y aplica el principio de la misión para encontrar la respuesta.";
         }
 
-        var sample = topic.Exercises[0];
+        var firstChallenge = topic.Exercises[0];
+        Exercise sample = firstChallenge;
+        for (int attempt = 0; attempt < 4; attempt++)
+        {
+            var generated = _generator.GenerateExercisesForTopic(
+                topic.Id,
+                profile,
+                count: 1,
+                rng: new Random(unchecked(Environment.TickCount + (attempt * 997))));
+            if (generated.Count > 0 &&
+                !string.Equals(generated[0].StandardInstruction, firstChallenge.StandardInstruction, StringComparison.Ordinal))
+            {
+                sample = generated[0];
+                break;
+            }
+        }
+
         string problem = _adaptive.GetAdaptedInstruction(sample, profile);
         string step1 = _adaptive.GetAdaptedHint(sample, profile, false);
         string step2 = _adaptive.GetAdaptedHint(sample, profile, true);

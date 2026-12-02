@@ -1722,7 +1722,7 @@ public class CurriculumService
             Level = AcademicLevel.SecondaryFirstGrade,
             ExpectedResult = 10,
             StandardInstruction = "Calcula el valor de la expresión: 4 + 3 × 2. Recuerda que la multiplicación se resuelve antes que la suma. ¿Cuál es el resultado correcto?",
-            SimplifiedInstruction = "Primero haz 3 × 2 = 6. Luego suma 4 + 6. ¿Cuánto da?",
+            SimplifiedInstruction = "Calcula 4 + 3 × 2. Haz primero la multiplicación y después suma el 4.",
             ScreenReaderDescription = "Expresión: 4 más 3 por 2. Por jerarquía de operaciones, resuelve primero la multiplicación y después la suma.",
             FirstHint = "Resuelve primero 3 × 2. Luego suma 4.",
             SecondHintDetailed = "3 × 2 = 6, y 4 + 6 = 10.",
@@ -2026,15 +2026,15 @@ public class CurriculumService
             TargetAgeMax = 15,
             Level = AcademicLevel.SecondarySecondGrade,
             ExpectedResult = 5,
-            StandardInstruction = "Una rampa accesible tiene una altura vertical de 3 metros (cateto a) y una base horizontal de 4 metros (cateto b). Si c² = 3² + 4² = 9 + 16 = 25, ¿cuánto mide la longitud de la rampa inclinada c (√25)?",
-            SimplifiedInstruction = "La rampa mide: 3² + 4² = 9 + 16 = 25. La raíz de 25 es la respuesta. ¿Cuánto mide?",
-            ScreenReaderDescription = "Teorema de Pitágoras: cateto 3 y cateto 4. Cuadrados: 9 más 16 igual a 25. Raíz cuadrada de 25.",
-            FirstHint = "Calcula la raíz cuadrada de 25: ¿qué número multiplicado por sí mismo da 25?",
-            SecondHintDetailed = "5 × 5 = 25, por lo tanto c = √25 = 5 metros.",
+            StandardInstruction = "Una rampa accesible tiene una altura vertical de 3 metros (cateto a) y una base horizontal de 4 metros (cateto b). Usando el Teorema de Pitágoras (c² = a² + b²), ¿cuánto mide la longitud de la rampa inclinada c?",
+            SimplifiedInstruction = "La rampa mide 3 metros de alto y 4 de base. Calcula c² = 3² + 4² y saca la raíz cuadrada. ¿Cuánto mide?",
+            ScreenReaderDescription = "Teorema de Pitágoras: cateto a de 3 metros y cateto b de 4 metros.",
+            FirstHint = "Eleva al cuadrado ambos catetos y súmalos: 3² + 4² = 9 + 16 = 25.",
+            SecondHintDetailed = "Calcula la raíz cuadrada de 25: 5 × 5 = 25, por lo tanto c = √25 = 5 metros.",
             ExplanationOfSuccess = "¡Espectacular! c = √(3² + 4²) = √(9 + 16) = √25 = 5 metros. ¡Es la terna pitagórica más famosa de la historia!"
         };
 
-        ex1.ItemsGroupA.Add(new ManipulableItem { Id = "ramp_icon", Name = "Rampa accesible", EmojiSymbol = "📐", AccessibleDescription = "Rampa de hipotenusa 5 metros", OrderIndex = 1, MusicalPitchHz = Frequencies[3] });
+        ex1.ItemsGroupA.Add(new ManipulableItem { Id = "ramp_icon", Name = "Rampa accesible", EmojiSymbol = "📐", AccessibleDescription = "Rampa con altura de 3 metros y base de 4 metros", OrderIndex = 1, MusicalPitchHz = Frequencies[3] });
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 metros de rampa", Value = 5, IsCorrect = true, SpeechFeedback = "¡Exacto! c = 5 metros. 3² + 4² = 5².", AccessibleKeyShortcut = "1" });
         ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "7 metros", Value = 7, IsCorrect = false, SpeechFeedback = "¡Cuidado! No se suman directamente 3 + 4; se suman sus cuadrados y se saca raíz.", AccessibleKeyShortcut = "2" });
@@ -2690,15 +2690,15 @@ public class CurriculumService
             TargetAgeMax = 18,
             Level = AcademicLevel.HighSchoolThirdGrade,
             ExpectedResult = 8,
-            StandardInstruction = "En un laboratorio de tecnología asistiva se evaluó la velocidad de respuesta de un lector de pantalla en 3 pruebas, obteniendo calificaciones de 7, 8 y 9 puntos. ¿Cuál es la media aritmética o promedio x̄ = (7 + 8 + 9) / 3?",
-            SimplifiedInstruction = "Suma 7 + 8 + 9 (= 24) y divide entre 3 para conocer el promedio. ¿Cuánto es 24 ÷ 3?",
+            StandardInstruction = "En un laboratorio de tecnología asistiva se evaluó la velocidad de respuesta de un lector de pantalla en 3 pruebas, obteniendo calificaciones de 7, 8 y 9 puntos. ¿Cuál es la media aritmética o promedio de estas 3 pruebas?",
+            SimplifiedInstruction = "Tienes los puntajes 7, 8 y 9. Súmalos y divide entre 3 para conocer el promedio. ¿Cuánto da?",
             ScreenReaderDescription = "Estadística descriptiva: datos 7, 8 y 9. Suma todos los datos y divide entre la cantidad de observaciones.",
             FirstHint = "Suma los tres valores: 7 + 8 + 9 = 24. Ahora divide 24 entre 3.",
             SecondHintDetailed = "x̄ = 24 ÷ 3 = 8 puntos.",
             ExplanationOfSuccess = "¡Excelente! La media aritmética es x̄ = 8 puntos. ¡Con este dominio de la estadística y el cálculo estás listo para programar el futuro!"
         };
 
-        ex1.ItemsGroupA.Add(new ManipulableItem { Id = "stats_chart_item", Name = "Muestra (7, 8, 9) -> x̄ = 8", EmojiSymbol = "📊", AccessibleDescription = "Gráfica estadística con media igual a 8", OrderIndex = 1, MusicalPitchHz = Frequencies[7] });
+        ex1.ItemsGroupA.Add(new ManipulableItem { Id = "stats_chart_item", Name = "Muestra estadística (7, 8, 9)", EmojiSymbol = "📊", AccessibleDescription = "Gráfica estadística con 3 pruebas: 7, 8 y 9 puntos", OrderIndex = 1, MusicalPitchHz = Frequencies[7] });
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "7 puntos", Value = 7, IsCorrect = false, SpeechFeedback = "7 es el valor mínimo de la muestra, pero el promedio está en el centro.", AccessibleKeyShortcut = "1" });
         ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "8 puntos de media", Value = 8, IsCorrect = true, SpeechFeedback = "¡Magnífico! 24 ÷ 3 = 8 puntos.", AccessibleKeyShortcut = "2" });
@@ -4201,9 +4201,9 @@ public class CurriculumService
             TargetAgeMax = 11,
             Level = AcademicLevel.MiddleElementary,
             ExpectedResult = 2,
-            StandardInstruction = "Cosmo tiene 14 galletas y las reparte en partes iguales entre 3 amigos. A cada amigo le tocan 4 galletas (3 × 4 = 12). ¿Cuántas galletas sobran de residuo?",
-            SimplifiedInstruction = "Tienes 14 galletas y das 4 a cada uno de 3 amigos (12 galletas). Resta 14 menos 12. ¿Cuántas sobran?",
-            ScreenReaderDescription = "14 galletas en una bandeja para repartir a 3 amigos; 12 se entregan (4 a cada uno) y quedan galletas sobrantes.",
+            StandardInstruction = "Cosmo tiene 14 galletas y las reparte en partes iguales entre 3 amigos. ¿Cuántas galletas sobran sin repartir (residuo)?",
+            SimplifiedInstruction = "Tienes 14 galletas para repartir en partes iguales entre 3 amigos. ¿Cuántas sobran?",
+            ScreenReaderDescription = "14 galletas en una bandeja para repartir equitativamente entre 3 amigos.",
             FirstHint = "Multiplica lo que diste: 3 amigos × 4 galletas = 12.",
             SecondHintDetailed = "Resta 12 del total de 14: 14 - 12 = 2 galletas sobran de residuo.",
             ExplanationOfSuccess = "¡Correcto! A cada uno le tocan 4 galletas y sobran 2 galletas (residuo).",
@@ -4227,9 +4227,9 @@ public class CurriculumService
             TargetAgeMax = 11,
             Level = AcademicLevel.MiddleElementary,
             ExpectedResult = 1,
-            StandardInstruction = "En el huerto hay 17 manzanas y se colocan equitativamente en 4 cestas. Caben 4 manzanas en cada cesta (4 × 4 = 16). ¿Cuántas manzanas quedan sueltas (residuo)?",
-            SimplifiedInstruction = "17 manzanas repartidas en 4 cestas (4 en cada una = 16). Resta 17 menos 16.",
-            ScreenReaderDescription = "4 cestas con 4 manzanas cada una (16 manzanas) y manzanas sueltas de un total de 17.",
+            StandardInstruction = "En el huerto hay 17 manzanas y se colocan en partes iguales en 4 cestas. ¿Cuántas manzanas quedan sueltas (residuo)?",
+            SimplifiedInstruction = "Reparte 17 manzanas en partes iguales en 4 cestas. ¿Cuántas manzanas quedan fuera?",
+            ScreenReaderDescription = "17 manzanas para repartir equitativamente en 4 cestas.",
             FirstHint = "4 cestas × 4 manzanas = 16 manzanas guardadas.",
             SecondHintDetailed = "Resta 16 de 17: 17 - 16 = 1 manzana sobrante.",
             ExplanationOfSuccess = "¡Exacto! 17 dividido entre 4 da 4 por cesta con residuo de 1 manzana.",
@@ -4253,9 +4253,9 @@ public class CurriculumService
             TargetAgeMax = 11,
             Level = AcademicLevel.MiddleElementary,
             ExpectedResult = 4,
-            StandardInstruction = "Repartes 23 monedas de oro entre 5 exploradores espaciales de forma justa. ¿Cuántas monedas completas le tocan a cada explorador (cociente) sabiendo que 5 × 4 = 20 y sobran 3?",
-            SimplifiedInstruction = "23 monedas entre 5 amigos. ¿Cuántas le tocan a cada uno? (5 por 4 es 20).",
-            ScreenReaderDescription = "23 monedas repartidas entre 5 exploradores; sobran 3 monedas.",
+            StandardInstruction = "Repartes 23 monedas de oro entre 5 exploradores espaciales de forma justa. ¿Cuántas monedas completas le tocan a cada explorador (cociente)?",
+            SimplifiedInstruction = "Reparte 23 monedas en partes iguales entre 5 amigos. ¿Cuántas le tocan a cada uno?",
+            ScreenReaderDescription = "23 monedas de oro para repartir entre 5 exploradores.",
             FirstHint = "Busca el número que multiplicado por 5 se acerque a 23 sin pasarse: 5 × 4 = 20.",
             SecondHintDetailed = "A cada uno le tocan 4 monedas completas y sobran 3 monedas.",
             ExplanationOfSuccess = "¡Brillante! El cociente es 4 (a cada uno le tocan 4 monedas).",
@@ -4280,7 +4280,7 @@ public class CurriculumService
             Level = AcademicLevel.MiddleElementary,
             ExpectedResult = 26,
             StandardInstruction = "Al dividir cierto número entre 6, el cociente fue 4 y sobraron 2 de residuo. Usando la fórmula Dividendo = (Divisor × Cociente) + Residuo: (6 × 4) + 2, ¿cuál era el número original?",
-            SimplifiedInstruction = "Multiplica 6 × 4 = 24, y súmale el sobrante (+2). ¿Cuánto da?",
+            SimplifiedInstruction = "Divisor 6, cociente 4 y sobran 2. Calcula (6 × 4) + 2. ¿Cuánto da?",
             ScreenReaderDescription = "Una comprobación de división: divisor 6, cociente 4, residuo 2.",
             FirstHint = "Primero multiplica el divisor por el cociente: 6 × 4 = 24.",
             SecondHintDetailed = "Luego suma el residuo: 24 + 2 = 26. El número original era 26.",
@@ -4585,9 +4585,9 @@ public class CurriculumService
             TargetAgeMax = 13,
             Level = AcademicLevel.UpperElementary,
             ExpectedResult = 8,
-            StandardInstruction = "En 3 tareas espaciales obtuviste las calificaciones: 7, 8 y 9. Para calcular la Media (promedio), suma las 3 calificaciones (7 + 8 + 9 = 24) y divide entre 3. ¿Cuál es el promedio?",
-            SimplifiedInstruction = "Suma 7 + 8 + 9 = 24. Luego divide 24 entre 3. ¿Cuánto da el promedio?",
-            ScreenReaderDescription = "Tres calificaciones: 7, 8 y 9. La suma es 24 y se divide entre 3.",
+            StandardInstruction = "En 3 tareas espaciales obtuviste las calificaciones: 7, 8 y 9. ¿Cuál es la Media (promedio) de estas calificaciones?",
+            SimplifiedInstruction = "Tienes 7, 8 y 9. Súmalos y divide entre 3. ¿Cuánto da el promedio?",
+            ScreenReaderDescription = "Tres calificaciones: 7, 8 y 9. Suma los tres valores y divide entre 3.",
             FirstHint = "Suma las tres notas: 7 + 8 + 9 = 24.",
             SecondHintDetailed = "Divide 24 entre 3: 24 / 3 = 8. El promedio es 8.",
             ExplanationOfSuccess = "¡Excelente! (7 + 8 + 9) / 3 = 24 / 3 = 8 de promedio.",
@@ -4674,9 +4674,9 @@ public class CurriculumService
             TargetAgeMax = 13,
             Level = AcademicLevel.UpperElementary,
             ExpectedResult = 10,
-            StandardInstruction = "Las temperaturas de 4 módulos espaciales son: 10°, 12°, 8° y 10°. Sumamos todas las temperaturas (10 + 12 + 8 + 10 = 40) y dividimos entre 4 módulos. ¿Cuál es la temperatura media?",
-            SimplifiedInstruction = "Suma 10 + 12 + 8 + 10 = 40. Luego divide 40 entre 4. ¿Cuánto da?",
-            ScreenReaderDescription = "Cuatro temperaturas sumando 40 grados para repartir entre 4 módulos.",
+            StandardInstruction = "Las temperaturas de 4 módulos espaciales son: 10°, 12°, 8° y 10°. ¿Cuál es la temperatura media (promedio)?",
+            SimplifiedInstruction = "Tienes 10°, 12°, 8° y 10°. Suma los 4 números y divide entre 4. ¿Cuánto da?",
+            ScreenReaderDescription = "Cuatro temperaturas registradas en los módulos: 10, 12, 8 y 10 grados.",
             FirstHint = "Divide la suma total (40) entre los 4 módulos: 40 / 4.",
             SecondHintDetailed = "40 dividido entre 4 es igual a 10 grados.",
             ExplanationOfSuccess = "¡Extraordinario! 40 / 4 = 10 grados de temperatura media.",
