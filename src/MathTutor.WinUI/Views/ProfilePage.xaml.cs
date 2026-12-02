@@ -481,6 +481,21 @@ public sealed partial class ProfilePage : Page
         }
     }
 
+    private void BtnNewProfile_Click(object sender, RoutedEventArgs e)
+    {
+        _acc.ApplyProfile(new UserProfile { Name = string.Empty });
+        _isInitializing = true;
+        PopulateDropdowns();
+        LoadCurrentProfileData();
+        _isInitializing = false;
+
+        TxtPrivacyStatus.Text = "Formulario listo para crear un perfil nuevo.";
+        DispatcherQueue.TryEnqueue(
+            Microsoft.UI.Dispatching.DispatcherQueuePriority.Low,
+            () => TxtName.Focus(FocusState.Programmatic));
+        _acc.Announce("Formulario listo para crear un perfil nuevo. Presiona Guardar para aplicarlo.", speak: true);
+    }
+
     private async void BtnDeleteProfile_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new ContentDialog

@@ -2028,4 +2028,16 @@ public class ExerciseGeneratorTests
         Assert.All(replayExercises, e => Assert.StartsWith("gen_kinder_counting_01_", e.Id));
     }
 
+    [Fact]
+    public void GenerateAdaptiveExercises_DoesNotReturnDuplicateExerciseIds()
+    {
+        var curriculum = new CurriculumService();
+        var profile = new UserProfile { Age = 7 };
+        foreach (var topic in curriculum.GetAllTopics().Take(15))
+        {
+            var exercises = curriculum.GenerateAdaptiveExercises(topic, profile, 3);
+            Assert.Equal(exercises.Count, exercises.Select(e => e.Id).Distinct().Count());
+        }
+    }
+
 }

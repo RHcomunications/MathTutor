@@ -778,7 +778,6 @@ public class PedagogyAndAccessibilityTests
 
         Assert.Equal(HighContrastTheme.LowSensory, adhd.Preferences.Theme);
         Assert.True(adhd.Preferences.ReduceOptionsCount);
-        Assert.True(adhd.Preferences.UnlimitedTime);
     }
 
     [Fact]
@@ -792,7 +791,6 @@ public class PedagogyAndAccessibilityTests
         profile.ApplyRecommendedAccessibilityDefaults();
 
         Assert.Equal(HighContrastTheme.LowSensory, profile.Preferences.Theme);
-        Assert.True(profile.Preferences.UnlimitedTime);
     }
 
     [Fact]
@@ -964,7 +962,6 @@ public class PedagogyAndAccessibilityTests
 
         // Adaptaciones de TEA / neurodivergencia:
         Assert.Equal(-1, profile.Preferences.SpeechRate);
-        Assert.True(profile.Preferences.UnlimitedTime);
 
         // Caso de comorbilidad Intelectual + Motriz
         var profile2 = new UserProfile

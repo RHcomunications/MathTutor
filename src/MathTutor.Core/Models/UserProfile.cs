@@ -17,7 +17,6 @@ public class AccessibilityPreferences
     public const string SimplifyLanguagePreference = nameof(SimplifyLanguage);
     public const string ReduceOptionsPreference = nameof(ReduceOptionsCount);
     public const string KeyboardNavigationPreference = nameof(SimplifiedKeyboardNavigation);
-    public const string UnlimitedTimePreference = nameof(UnlimitedTime);
     public const string SpeechRatePreference = nameof(SpeechRate);
 
     /// <summary>Estado expandido o contraído de cada grupo de trofeos.</summary>
@@ -91,11 +90,6 @@ public class AccessibilityPreferences
     /// Modo de entrada por teclado simplificado (selección directa con números 1, 2, 3 o Espacio/Enter).
     /// </summary>
     public bool SimplifiedKeyboardNavigation { get; set; } = true;
-
-    /// <summary>
-    /// Sin límite de tiempo para responder (WCAG Pauta 2.2 Tiempo Suficiente).
-    /// </summary>
-    public bool UnlimitedTime { get; set; } = true;
 }
 
 /// <summary>
@@ -320,8 +314,6 @@ public class UserProfile
                         () => Preferences.SimplifiedKeyboardNavigation = true);
                     Suggest(Preferences, AccessibilityPreferences.FontSizePreference,
                         () => Preferences.FontSize = FontSizeLevel.Large);
-                    Suggest(Preferences, AccessibilityPreferences.UnlimitedTimePreference,
-                        () => Preferences.UnlimitedTime = true);
                     break;
 
                 case DisabilityType.Intellectual:
@@ -343,8 +335,6 @@ public class UserProfile
                         Suggest(Preferences, AccessibilityPreferences.FontSizePreference,
                             () => Preferences.FontSize = FontSizeLevel.Large);
                     }
-                    Suggest(Preferences, AccessibilityPreferences.UnlimitedTimePreference,
-                        () => Preferences.UnlimitedTime = true);
                     break;
 
                 case DisabilityType.Autism:
@@ -353,8 +343,6 @@ public class UserProfile
                         Suggest(Preferences, AccessibilityPreferences.ThemePreference,
                             () => Preferences.Theme = HighContrastTheme.LowSensory);
                     }
-                    Suggest(Preferences, AccessibilityPreferences.UnlimitedTimePreference,
-                        () => Preferences.UnlimitedTime = true);
                     Suggest(Preferences, AccessibilityPreferences.AudioCuesPreference,
                         () => Preferences.PlayAudioCues = true);
                     Suggest(Preferences, AccessibilityPreferences.SpeechRatePreference,
@@ -373,8 +361,6 @@ public class UserProfile
                         Suggest(Preferences, AccessibilityPreferences.ThemePreference,
                             () => Preferences.Theme = HighContrastTheme.LowSensory);
                     }
-                    Suggest(Preferences, AccessibilityPreferences.UnlimitedTimePreference,
-                        () => Preferences.UnlimitedTime = true);
                     Suggest(Preferences, AccessibilityPreferences.AudioCuesPreference,
                         () => Preferences.PlayAudioCues = true);
                     Suggest(Preferences, AccessibilityPreferences.SpeechRatePreference,
@@ -390,8 +376,6 @@ public class UserProfile
                         Suggest(Preferences, AccessibilityPreferences.ThemePreference,
                             () => Preferences.Theme = HighContrastTheme.LowSensory);
                     }
-                    Suggest(Preferences, AccessibilityPreferences.UnlimitedTimePreference,
-                        () => Preferences.UnlimitedTime = true);
                     Suggest(Preferences, AccessibilityPreferences.AudioCuesPreference,
                         () => Preferences.PlayAudioCues = true);
                     Suggest(Preferences, AccessibilityPreferences.SpeechRatePreference,

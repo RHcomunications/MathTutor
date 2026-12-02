@@ -354,6 +354,16 @@
                                    Foreground="{ThemeResource AppTextSecondaryBrush}"
                                    TextWrapping="Wrap" />
                         <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Button x:Name="BtnNewProfile"
+                                    Content="🆕 Crear perfil nuevo"
+                                    Style="{StaticResource AccessibleActionButton}"
+                                    Background="{ThemeResource AppSurfaceBrush}"
+                                    Foreground="{ThemeResource AppTextPrimaryBrush}"
+                                    FontSize="{ThemeResource AppBaseFontSize}"
+                                    MinHeight="48"
+                                    AutomationProperties.Name="Crear un perfil nuevo sin borrar el actual"
+                                    Click="BtnNewProfile_Click"
+                                    GotFocus="Control_GotFocus" />
                             <Button x:Name="BtnExportProfile"
                                     Content="Exportar perfil y progreso"
                                     Style="{StaticResource AccessibleActionButton}"

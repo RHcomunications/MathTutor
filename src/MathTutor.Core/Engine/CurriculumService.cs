@@ -316,14 +316,24 @@ public class CurriculumService
         int remaining = count - result.Count;
         if (remaining > 0)
         {
-            var more = _generator.GenerateExercisesForTopic(topic.Id, profile, remaining);
-            if (more.Count > 0)
+            var more = _generator.GenerateExercisesForTopic(topic.Id, profile, count);
+            foreach (var candidate in more)
             {
-                result.AddRange(more);
+                if (result.Count >= count) break;
+                if (result.Any(r => r.Id == candidate.Id))
+                    continue;
+                result.Add(candidate);
             }
-            else if (templateTopic != null)
+
+            if (result.Count < count && templateTopic != null)
             {
-                result.AddRange(templateTopic.Exercises.Except(result).Take(remaining));
+                foreach (var fallback in templateTopic.Exercises)
+                {
+                    if (result.Count >= count) break;
+                    if (result.Any(r => r.Id == fallback.Id))
+                        continue;
+                    result.Add(fallback);
+                }
             }
         }
 
