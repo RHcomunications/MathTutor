@@ -177,19 +177,21 @@ public class ExerciseGenerator
         int sum = a + b;
 
         var visual = ItemVisualTypes[rng.Next(ItemVisualTypes.Length)];
+        string visualPlural = PluralizeVisual(visual.Name);
+        string visualPluralLower = visualPlural.ToLower();
 
         var ex = new Exercise
         {
             Id = $"gen_add_{Guid.NewGuid():N}",
-            Title = $"La Gran Cesta de {visual.Name}s",
+            Title = $"La Gran Cesta de {visualPlural}",
             GameType = GamePlayType.AdditionCombine,
             TargetAgeMin = 5,
             TargetAgeMax = 8,
             Level = AcademicLevel.EarlyElementary,
             ExpectedResult = sum,
-            StandardInstruction = $"En una cesta pusimos {a} {visual.Name.ToLower()}s. Luego trajimos {b} más y las juntamos todas. ¿Cuántas hay en total? ¡Calcula {a} + {b}!",
+            StandardInstruction = $"En una cesta pusimos {a} {visualPluralLower}. Luego trajimos {b} más y las juntamos todas. ¿Cuántas hay en total? ¡Calcula {a} + {b}!",
             SimplifiedInstruction = $"Tienes {a} y te dan {b} más. Júntalas todas. ¿Cuántas son?",
-            ScreenReaderDescription = $"Grupo 1 con {a} {visual.Name.ToLower()}s y Grupo 2 con {b} {visual.Name.ToLower()}s que se juntan.",
+            ScreenReaderDescription = $"Grupo 1 con {a} {visualPluralLower} y Grupo 2 con {b} {visualPluralLower} que se juntan.",
             FirstHint = $"Empieza en el número {a} y avanza {b} pasitos hacia adelante.",
             SecondHintDetailed = $"{a} más {b} es igual a {sum}.",
             ExplanationOfSuccess = $"¡Excelente! {a} + {b} = {sum}. Cuando juntamos dos grupos para saber el total, ¡estamos sumando!"
@@ -221,7 +223,7 @@ public class ExerciseGenerator
             });
         }
 
-        BuildOptions(ex, sum, min: Math.Max(1, sum - 2), max: sum + 2, unitLabel: visual.Name.ToLower() + "s", rng);
+        BuildOptions(ex, sum, min: Math.Max(1, sum - 2), max: sum + 2, unitLabel: visualPluralLower, rng);
         return ex;
     }
 
@@ -303,25 +305,27 @@ public class ExerciseGenerator
         int remaining = total - remove;
 
         var visual = ItemVisualTypes[rng.Next(ItemVisualTypes.Length)];
+        string visualPlural = PluralizeVisual(visual.Name);
+        string visualPluralLower = visualPlural.ToLower();
 
         var ex = new Exercise
         {
             Id = $"gen_sub_{Guid.NewGuid():N}",
-            Title = $"La Despedida de las {visual.Name}s",
+            Title = $"La Despedida de las {visualPlural}",
             GameType = GamePlayType.SubtractionTakeAway,
             TargetAgeMin = 6,
             TargetAgeMax = 8,
             Level = AcademicLevel.EarlyElementary,
             ExpectedResult = remaining,
-            StandardInstruction = $"Había {total} {visual.Name.ToLower()}s en la rama. El viento sopló y se llevó {remove} de ellas. ¿Cuántas quedaron en la rama? ¡Calcula {total} - {remove}!",
-            SimplifiedInstruction = $"Había {total} {visual.Name.ToLower()}s y se fueron {remove}. ¿Cuántas quedaron?",
-            ScreenReaderDescription = $"Había {total} {visual.Name.ToLower()}s y se restan {remove}.",
+            StandardInstruction = $"Había {total} {visualPluralLower} en la rama. El viento sopló y se llevó {remove} de ellas. ¿Cuántas quedaron en la rama? ¡Calcula {total} - {remove}!",
+            SimplifiedInstruction = $"Había {total} {visualPluralLower} y se fueron {remove}. ¿Cuántas quedaron?",
+            ScreenReaderDescription = $"Había {total} {visualPluralLower} y se restan {remove}.",
             FirstHint = $"Teníamos {total}. Cuenta hacia atrás {remove} pasitos.",
             SecondHintDetailed = $"{total} menos {remove} es igual a {remaining}.",
             ExplanationOfSuccess = $"¡Sensacional! {total} - {remove} = {remaining}. Restar es quitar o separar elementos para saber los que quedan."
         };
 
-        BuildOptions(ex, remaining, min: Math.Max(1, remaining - 2), max: remaining + 2, unitLabel: visual.Name.ToLower() + "s", rng);
+        BuildOptions(ex, remaining, min: Math.Max(1, remaining - 2), max: remaining + 2, unitLabel: visualPluralLower, rng);
         return ex;
     }
 
@@ -338,19 +342,21 @@ public class ExerciseGenerator
         int total = rows * cols;
 
         var visual = ItemVisualTypes[rng.Next(ItemVisualTypes.Length)];
+        string visualPlural = PluralizeVisual(visual.Name);
+        string visualPluralLower = visualPlural.ToLower();
 
         var ex = new Exercise
         {
             Id = $"gen_mult_{Guid.NewGuid():N}",
-            Title = $"El Huerto Mágico: Filas de {visual.Name}s",
+            Title = $"El Huerto Mágico: Filas de {visualPlural}",
             GameType = GamePlayType.MultiplicationArray,
             TargetAgeMin = 6,
             TargetAgeMax = 9,
             Level = AcademicLevel.EarlyElementary,
             ExpectedResult = total,
-            StandardInstruction = $"En el huerto de Cosmo plantamos {rows} filas con {cols} {visual.Name.ToLower()}s en cada fila. ¿Cuántas hay en total? ¡Calcula {rows} × {cols}!",
-            SimplifiedInstruction = $"Hay {rows} grupitos. Cada grupito tiene {cols} {visual.Name.ToLower()}s. ¿Cuántas hay en total?",
-            ScreenReaderDescription = $"Una cuadrícula de {rows} filas por {cols} columnas con {visual.Name.ToLower()}s. Cuenta las filas iguales para descubrir el total.",
+            StandardInstruction = $"En el huerto de Cosmo plantamos {rows} filas con {cols} {visualPluralLower} en cada fila. ¿Cuántas hay en total? ¡Calcula {rows} × {cols}!",
+            SimplifiedInstruction = $"Hay {rows} grupitos. Cada grupito tiene {cols} {visualPluralLower}. ¿Cuántas hay en total?",
+            ScreenReaderDescription = $"Una cuadrícula de {rows} filas por {cols} columnas con {visualPluralLower}. Cuenta las filas iguales para descubrir el total.",
             FirstHint = $"Suma cada fila: {string.Join(" + ", Enumerable.Repeat(cols.ToString(), rows))}...",
             SecondHintDetailed = $"{rows} veces {cols} es igual a {total}.",
             ExplanationOfSuccess = $"¡Espectacular! {rows} × {cols} = {total}. Multiplicar es una forma rápida de sumar grupos iguales: ¡{rows} veces {cols} da {total}!"
@@ -374,7 +380,7 @@ public class ExerciseGenerator
             }
         }
 
-        BuildOptions(ex, total, min: Math.Max(1, total - 3), max: total + 3, unitLabel: visual.Name.ToLower() + "s", rng);
+        BuildOptions(ex, total, min: Math.Max(1, total - 3), max: total + 3, unitLabel: visualPluralLower, rng);
         return ex;
     }
 
@@ -391,6 +397,7 @@ public class ExerciseGenerator
         int total = friends * sharePerFriend;
 
         var visual = ItemVisualTypes[rng.Next(ItemVisualTypes.Length)];
+        string visualPluralLower = PluralizeVisual(visual.Name).ToLower();
 
         var ex = new Exercise
         {
@@ -401,9 +408,9 @@ public class ExerciseGenerator
             TargetAgeMax = 9,
             Level = AcademicLevel.EarlyElementary,
             ExpectedResult = sharePerFriend,
-            StandardInstruction = $"Tenemos {total} {visual.Name.ToLower()}s deliciosas para repartir en partes exactamente iguales entre {friends} amiguitos. ¿Cuántas le tocan a cada amiguito? ¡Calcula {total} ÷ {friends}!",
-            SimplifiedInstruction = $"Reparte {total} {visual.Name.ToLower()}s entre {friends} amiguitos. A todos les toca lo mismo. ¿Cuántas le tocan a cada uno?",
-            ScreenReaderDescription = $"Hay {total} {visual.Name.ToLower()}s en la mesa y {friends} amigos esperando su porción equitativa.",
+            StandardInstruction = $"Tenemos {total} {visualPluralLower} deliciosas para repartir en partes exactamente iguales entre {friends} amiguitos. ¿Cuántas le tocan a cada amiguito? ¡Calcula {total} ÷ {friends}!",
+            SimplifiedInstruction = $"Reparte {total} {visualPluralLower} entre {friends} amiguitos. A todos les toca lo mismo. ¿Cuántas le tocan a cada uno?",
+            ScreenReaderDescription = $"Hay {total} {visualPluralLower} en la mesa y {friends} amigos esperando su porción equitativa.",
             FirstHint = $"Si le das una a cada amigo, gastas {friends}. Si repites hasta que no quede ninguna, ¿cuántas tendrá cada uno?",
             SecondHintDetailed = $"{total} repartido entre {friends} es igual a {sharePerFriend} para cada uno.",
             ExplanationOfSuccess = $"¡Brillante y equitativo! {total} ÷ {friends} = {sharePerFriend}. Dividir consiste en repartir en partes exactamente iguales sin que nadie quede triste."
@@ -422,7 +429,7 @@ public class ExerciseGenerator
             });
         }
 
-        BuildOptions(ex, sharePerFriend, min: 1, max: sharePerFriend + 3, unitLabel: $"{visual.Name.ToLower()}s a cada uno", rng);
+        BuildOptions(ex, sharePerFriend, min: 1, max: sharePerFriend + 3, unitLabel: $"{visualPluralLower} a cada uno", rng);
         return ex;
     }
 

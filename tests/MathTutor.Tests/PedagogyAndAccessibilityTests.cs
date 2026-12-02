@@ -1386,19 +1386,42 @@ public class PedagogyAndAccessibilityTests
     }
 
     [Fact]
-    public void ExerciseGenerator_CountingExercises_UseCorrectSpanishPlurals()
+    public void ExerciseGenerator_VisualExercises_UseCorrectSpanishPlurals()
     {
         var generator = new ExerciseGenerator();
-        var profile = new UserProfile { Age = 5, CurrentLevel = AcademicLevel.Kindergarten };
+        var profile = new UserProfile { Age = 7, CurrentLevel = AcademicLevel.EarlyElementary };
         var rng = new System.Random(12345);
+
+        static void AssertValidPlurals(Exercise ex)
+        {
+            var texts = new System.Collections.Generic.List<string>
+            {
+                ex.Title,
+                ex.StandardInstruction,
+                ex.SimplifiedInstruction,
+                ex.ScreenReaderDescription,
+                ex.ExplanationOfSuccess,
+                ex.SimplifiedExplanationOfSuccess
+            };
+            foreach (var opt in ex.Options)
+            {
+                texts.Add(opt.Label);
+            }
+
+            foreach (string text in texts)
+            {
+                Assert.DoesNotContain("flors", text, System.StringComparison.OrdinalIgnoreCase);
+                Assert.DoesNotContain("corazóns", text, System.StringComparison.OrdinalIgnoreCase);
+            }
+        }
 
         for (int i = 0; i < 40; i++)
         {
-            var ex = generator.GenerateCountingExercise(profile, rng);
-            Assert.DoesNotContain("flors", ex.ExplanationOfSuccess, System.StringComparison.OrdinalIgnoreCase);
-            Assert.DoesNotContain("corazóns", ex.ExplanationOfSuccess, System.StringComparison.OrdinalIgnoreCase);
-            Assert.DoesNotContain("flors", ex.SimplifiedExplanationOfSuccess, System.StringComparison.OrdinalIgnoreCase);
-            Assert.DoesNotContain("corazóns", ex.SimplifiedExplanationOfSuccess, System.StringComparison.OrdinalIgnoreCase);
+            AssertValidPlurals(generator.GenerateCountingExercise(profile, rng));
+            AssertValidPlurals(generator.GenerateAdditionCombineExercise(profile, rng));
+            AssertValidPlurals(generator.GenerateSubtractionExercise(profile, rng));
+            AssertValidPlurals(generator.GenerateMultiplicationArrayExercise(profile, rng));
+            AssertValidPlurals(generator.GenerateDivisionFairSharingExercise(profile, rng));
         }
     }
 }
