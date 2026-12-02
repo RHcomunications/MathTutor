@@ -1914,4 +1914,33 @@ public class ExerciseGeneratorTests
         }
     }
 
+    [Fact]
+    public void InteractiveItems_DoNotRevealAnswers_AndStatsHaveTraversableDataItems()
+    {
+        var curriculum = new CurriculumService();
+        var topics = curriculum.GetAllTopics();
+
+        var clockExercises = topics.First(t => t.Id == "elem_time_clock_01").Exercises;
+        Assert.DoesNotContain("3:00", clockExercises[0].ItemsGroupA[0].Name);
+        Assert.DoesNotContain("4:30", clockExercises[1].ItemsGroupA[0].Name);
+
+        var statsExercises = topics.First(t => t.Id == "elem_stats_central_tendency_01").Exercises;
+        Assert.Equal(3, statsExercises[0].ItemsGroupA.Count);
+        Assert.Equal(6, statsExercises[1].ItemsGroupA.Count);
+        Assert.Equal(5, statsExercises[2].ItemsGroupA.Count);
+        Assert.Equal(4, statsExercises[3].ItemsGroupA.Count);
+        Assert.All(statsExercises.SelectMany(e => e.ItemsGroupA), item =>
+        {
+            Assert.StartsWith("Dato ", item.Name);
+            Assert.DoesNotContain("Promedio", item.Name, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("Moda", item.Name, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("Mediana", item.Name, StringComparison.OrdinalIgnoreCase);
+        });
+
+        var circleExercises = topics.First(t => t.Id == "sec_circle_geometry_01").Exercises;
+        Assert.DoesNotContain("314", circleExercises[1].ItemsGroupA[0].Name);
+        Assert.DoesNotContain("314", circleExercises[1].ItemsGroupA[0].AccessibleDescription);
+        Assert.DoesNotContain("314", circleExercises[3].ItemsGroupA[0].AccessibleDescription);
+    }
+
 }

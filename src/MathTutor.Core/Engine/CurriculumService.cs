@@ -3954,7 +3954,7 @@ public class CurriculumService
             SimplifiedSecondHint = "Apunta al 3.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! Son las 3 en punto."
         };
-        ex1.ItemsGroupA.Add(new ManipulableItem { Id = "clock_3pm", Name = "Reloj 3:00", EmojiSymbol = "🕒", AccessibleDescription = "Reloj marcando las 3 en punto", OrderIndex = 1, MusicalPitchHz = 262 });
+        ex1.ItemsGroupA.Add(new ManipulableItem { Id = "clock_3pm", Name = "Reloj analógico", EmojiSymbol = "🕒", AccessibleDescription = "Reloj con la aguja corta en el 3 y la aguja larga en el 12", OrderIndex = 1, MusicalPitchHz = 262 });
         ex1.Options.Add(new ExerciseOption { Id = "opt_clk1", Label = "Las 12 en punto", Value = 12, IsCorrect = false, SpeechFeedback = "El 12 lo marca el minutero, pero la aguja corta dice la hora.", AccessibleKeyShortcut = "1" });
         ex1.Options.Add(new ExerciseOption { Id = "opt_clk2", Label = "Las 3 en punto", Value = 3, IsCorrect = true, SpeechFeedback = "¡Correcto! Son las 3 en punto.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt_clk3", Label = "Las 6 en punto", Value = 6, IsCorrect = false, SpeechFeedback = "Las 6 sería abajo.", AccessibleKeyShortcut = "3" });
@@ -3980,7 +3980,7 @@ public class CurriculumService
             SimplifiedSecondHint = "Son 30 minutos.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! Son 30 minutos."
         };
-        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "clock_430", Name = "Reloj 4:30", EmojiSymbol = "🕟", AccessibleDescription = "Reloj marcando las 4 y media", OrderIndex = 1, MusicalPitchHz = 330 });
+        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "clock_430", Name = "Reloj analógico", EmojiSymbol = "🕟", AccessibleDescription = "Reloj con la aguja corta entre el 4 y el 5 y la aguja larga en el 6", OrderIndex = 1, MusicalPitchHz = 330 });
         ex2.Options.Add(new ExerciseOption { Id = "opt_m30_1", Label = "15 minutos", Value = 15, IsCorrect = false, SpeechFeedback = "15 minutos es apuntar al 3.", AccessibleKeyShortcut = "1" });
         ex2.Options.Add(new ExerciseOption { Id = "opt_m30_2", Label = "30 minutos", Value = 30, IsCorrect = true, SpeechFeedback = "¡Correcto! Apuntar al 6 son 30 minutos.", AccessibleKeyShortcut = "2" });
         ex2.Options.Add(new ExerciseOption { Id = "opt_m30_3", Label = "45 minutos", Value = 45, IsCorrect = false, SpeechFeedback = "45 minutos es apuntar al 9.", AccessibleKeyShortcut = "3" });
@@ -4006,7 +4006,7 @@ public class CurriculumService
             SimplifiedSecondHint = "Son 60 minutos.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! 1 hora = 60 minutos."
         };
-        ex3.ItemsGroupA.Add(new ManipulableItem { Id = "clock_full", Name = "1 Hora = 60 min", EmojiSymbol = "⏰", AccessibleDescription = "Reloj de una hora completa", OrderIndex = 1, MusicalPitchHz = 392 });
+        ex3.ItemsGroupA.Add(new ManipulableItem { Id = "clock_full", Name = "Reloj de vuelta completa", EmojiSymbol = "⏰", AccessibleDescription = "Reloj cuya aguja larga da una vuelta completa a los 12 números", OrderIndex = 1, MusicalPitchHz = 392 });
         ex3.Options.Add(new ExerciseOption { Id = "opt_h60_1", Label = "24 minutos", Value = 24, IsCorrect = false, SpeechFeedback = "24 son las horas de un día, no los minutos de una hora.", AccessibleKeyShortcut = "1" });
         ex3.Options.Add(new ExerciseOption { Id = "opt_h60_2", Label = "30 minutos", Value = 30, IsCorrect = false, SpeechFeedback = "30 minutos es solo media hora.", AccessibleKeyShortcut = "2" });
         ex3.Options.Add(new ExerciseOption { Id = "opt_h60_3", Label = "60 minutos", Value = 60, IsCorrect = true, SpeechFeedback = "¡Correcto! Una hora tiene 60 minutos.", AccessibleKeyShortcut = "3" });
@@ -4032,7 +4032,7 @@ public class CurriculumService
             SimplifiedSecondHint = "Son 15 minutos.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! Son 15 minutos."
         };
-        ex4.ItemsGroupA.Add(new ManipulableItem { Id = "clock_15min", Name = "15 minutos", EmojiSymbol = "🕐", AccessibleDescription = "Reloj marcando 15 minutos", OrderIndex = 1, MusicalPitchHz = 440 });
+        ex4.ItemsGroupA.Add(new ManipulableItem { Id = "clock_15min", Name = "Reloj analógico", EmojiSymbol = "🕐", AccessibleDescription = "Reloj con la aguja larga apuntando al número 3", OrderIndex = 1, MusicalPitchHz = 440 });
         ex4.Options.Add(new ExerciseOption { Id = "opt_q15_1", Label = "5 minutos", Value = 5, IsCorrect = false, SpeechFeedback = "5 minutos es apuntar al 1.", AccessibleKeyShortcut = "1" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_q15_2", Label = "10 minutos", Value = 10, IsCorrect = false, SpeechFeedback = "10 minutos es apuntar al 2.", AccessibleKeyShortcut = "2" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_q15_3", Label = "15 minutos", Value = 15, IsCorrect = true, SpeechFeedback = "¡Correcto! Apuntar al 3 son 15 minutos.", AccessibleKeyShortcut = "3" });
@@ -4595,7 +4595,9 @@ public class CurriculumService
             SimplifiedSecondHint = "24 entre 3 da 8.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! El promedio es 8."
         };
-        ex1.ItemsGroupA.Add(new ManipulableItem { Id = "mean_calc_item", Name = "Promedio de 8", EmojiSymbol = "🎯", AccessibleDescription = "Diana centrada en el promedio 8", OrderIndex = 1, MusicalPitchHz = 262 });
+        ex1.ItemsGroupA.Add(new ManipulableItem { Id = "stat_1_d1", Name = "Dato 1: 7", EmojiSymbol = "📊", AccessibleDescription = "Calificación 1 igual a 7", OrderIndex = 1, MusicalPitchHz = 262 });
+        ex1.ItemsGroupA.Add(new ManipulableItem { Id = "stat_1_d2", Name = "Dato 2: 8", EmojiSymbol = "📊", AccessibleDescription = "Calificación 2 igual a 8", OrderIndex = 2, MusicalPitchHz = 294 });
+        ex1.ItemsGroupA.Add(new ManipulableItem { Id = "stat_1_d3", Name = "Dato 3: 9", EmojiSymbol = "📊", AccessibleDescription = "Calificación 3 igual a 9", OrderIndex = 3, MusicalPitchHz = 330 });
         ex1.Options.Add(new ExerciseOption { Id = "opt_sc1", Label = "7", Value = 7, IsCorrect = false, SpeechFeedback = "7 es la calificación más baja.", AccessibleKeyShortcut = "1" });
         ex1.Options.Add(new ExerciseOption { Id = "opt_sc2", Label = "8", Value = 8, IsCorrect = true, SpeechFeedback = "¡Correcto! 24 entre 3 da un promedio de 8.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt_sc3", Label = "9", Value = 9, IsCorrect = false, SpeechFeedback = "9 es la calificación más alta.", AccessibleKeyShortcut = "3" });
@@ -4621,7 +4623,12 @@ public class CurriculumService
             SimplifiedSecondHint = "El 5 está 3 veces.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! La moda es 5."
         };
-        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "mode_item", Name = "Moda 5", EmojiSymbol = "⭐", AccessibleDescription = "Estrella destacando la moda 5", OrderIndex = 1, MusicalPitchHz = 330 });
+        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "stat_2_d1", Name = "Dato 1: 3", EmojiSymbol = "⏱️", AccessibleDescription = "Tiempo 1 igual a 3", OrderIndex = 1, MusicalPitchHz = 262 });
+        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "stat_2_d2", Name = "Dato 2: 5", EmojiSymbol = "⏱️", AccessibleDescription = "Tiempo 2 igual a 5", OrderIndex = 2, MusicalPitchHz = 294 });
+        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "stat_2_d3", Name = "Dato 3: 5", EmojiSymbol = "⏱️", AccessibleDescription = "Tiempo 3 igual a 5", OrderIndex = 3, MusicalPitchHz = 294 });
+        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "stat_2_d4", Name = "Dato 4: 5", EmojiSymbol = "⏱️", AccessibleDescription = "Tiempo 4 igual a 5", OrderIndex = 4, MusicalPitchHz = 294 });
+        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "stat_2_d5", Name = "Dato 5: 8", EmojiSymbol = "⏱️", AccessibleDescription = "Tiempo 5 igual a 8", OrderIndex = 5, MusicalPitchHz = 330 });
+        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "stat_2_d6", Name = "Dato 6: 9", EmojiSymbol = "⏱️", AccessibleDescription = "Tiempo 6 igual a 9", OrderIndex = 6, MusicalPitchHz = 392 });
         ex2.Options.Add(new ExerciseOption { Id = "opt_sc2_1", Label = "3", Value = 3, IsCorrect = false, SpeechFeedback = "El 3 solo aparece una vez.", AccessibleKeyShortcut = "1" });
         ex2.Options.Add(new ExerciseOption { Id = "opt_sc2_2", Label = "5", Value = 5, IsCorrect = true, SpeechFeedback = "¡Correcto! El 5 es la moda porque es el más repetido.", AccessibleKeyShortcut = "2" });
         ex2.Options.Add(new ExerciseOption { Id = "opt_sc2_3", Label = "8", Value = 8, IsCorrect = false, SpeechFeedback = "El 8 solo aparece una vez.", AccessibleKeyShortcut = "3" });
@@ -4647,7 +4654,11 @@ public class CurriculumService
             SimplifiedSecondHint = "En medio está el 6.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! La mediana es 6."
         };
-        ex3.ItemsGroupA.Add(new ManipulableItem { Id = "median_item", Name = "Mediana 6", EmojiSymbol = "⚖️", AccessibleDescription = "Balanza equilibrada en el valor central 6", OrderIndex = 1, MusicalPitchHz = 392 });
+        ex3.ItemsGroupA.Add(new ManipulableItem { Id = "stat_3_d1", Name = "Dato 1: 2", EmojiSymbol = "⚖️", AccessibleDescription = "Posición 1 igual a 2", OrderIndex = 1, MusicalPitchHz = 262 });
+        ex3.ItemsGroupA.Add(new ManipulableItem { Id = "stat_3_d2", Name = "Dato 2: 4", EmojiSymbol = "⚖️", AccessibleDescription = "Posición 2 igual a 4", OrderIndex = 2, MusicalPitchHz = 294 });
+        ex3.ItemsGroupA.Add(new ManipulableItem { Id = "stat_3_d3", Name = "Dato 3: 6", EmojiSymbol = "⚖️", AccessibleDescription = "Posición 3 igual a 6", OrderIndex = 3, MusicalPitchHz = 330 });
+        ex3.ItemsGroupA.Add(new ManipulableItem { Id = "stat_3_d4", Name = "Dato 4: 8", EmojiSymbol = "⚖️", AccessibleDescription = "Posición 4 igual a 8", OrderIndex = 4, MusicalPitchHz = 392 });
+        ex3.ItemsGroupA.Add(new ManipulableItem { Id = "stat_3_d5", Name = "Dato 5: 10", EmojiSymbol = "⚖️", AccessibleDescription = "Posición 5 igual a 10", OrderIndex = 5, MusicalPitchHz = 440 });
         ex3.Options.Add(new ExerciseOption { Id = "opt_sc3_1", Label = "2", Value = 2, IsCorrect = false, SpeechFeedback = "2 es el primer número, el extremo izquierdo.", AccessibleKeyShortcut = "1" });
         ex3.Options.Add(new ExerciseOption { Id = "opt_sc3_2", Label = "4", Value = 4, IsCorrect = false, SpeechFeedback = "4 no está en el centro.", AccessibleKeyShortcut = "2" });
         ex3.Options.Add(new ExerciseOption { Id = "opt_sc3_3", Label = "6", Value = 6, IsCorrect = true, SpeechFeedback = "¡Correcto! El 6 es la mediana central.", AccessibleKeyShortcut = "3" });
@@ -4673,7 +4684,10 @@ public class CurriculumService
             SimplifiedSecondHint = "40 entre 4 da 10.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! Da 10 grados."
         };
-        ex4.ItemsGroupA.Add(new ManipulableItem { Id = "temp_mean_item", Name = "Media 10°", EmojiSymbol = "🌡️", AccessibleDescription = "Termómetro marcando la media de 10 grados", OrderIndex = 1, MusicalPitchHz = 523 });
+        ex4.ItemsGroupA.Add(new ManipulableItem { Id = "stat_4_d1", Name = "Dato 1: 10°", EmojiSymbol = "🌡️", AccessibleDescription = "Módulo 1 con 10 grados", OrderIndex = 1, MusicalPitchHz = 262 });
+        ex4.ItemsGroupA.Add(new ManipulableItem { Id = "stat_4_d2", Name = "Dato 2: 12°", EmojiSymbol = "🌡️", AccessibleDescription = "Módulo 2 con 12 grados", OrderIndex = 2, MusicalPitchHz = 294 });
+        ex4.ItemsGroupA.Add(new ManipulableItem { Id = "stat_4_d3", Name = "Dato 3: 8°", EmojiSymbol = "🌡️", AccessibleDescription = "Módulo 3 con 8 grados", OrderIndex = 3, MusicalPitchHz = 330 });
+        ex4.ItemsGroupA.Add(new ManipulableItem { Id = "stat_4_d4", Name = "Dato 4: 10°", EmojiSymbol = "🌡️", AccessibleDescription = "Módulo 4 con 10 grados", OrderIndex = 4, MusicalPitchHz = 392 });
         ex4.Options.Add(new ExerciseOption { Id = "opt_sc4_1", Label = "8 grados", Value = 8, IsCorrect = false, SpeechFeedback = "8 es la temperatura más baja registrada.", AccessibleKeyShortcut = "1" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_sc4_2", Label = "10 grados", Value = 10, IsCorrect = true, SpeechFeedback = "¡Correcto! 40 entre 4 son 10 grados de media.", AccessibleKeyShortcut = "2" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_sc4_3", Label = "12 grados", Value = 12, IsCorrect = false, SpeechFeedback = "12 es la temperatura más alta.", AccessibleKeyShortcut = "3" });
@@ -4750,7 +4764,7 @@ public class CurriculumService
             SimplifiedSecondHint = "Da 314.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! Mide 314 centímetros."
         };
-        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "circle_circ_item", Name = "Circunferencia de 314 cm", EmojiSymbol = "🌀", AccessibleDescription = "Contorno del círculo de 314 cm", OrderIndex = 1, MusicalPitchHz = 330 });
+        ex2.ItemsGroupA.Add(new ManipulableItem { Id = "circle_circ_item", Name = "Rueda de precisión", EmojiSymbol = "🌀", AccessibleDescription = "Rueda con diámetro de 100 cm y contorno iluminado", OrderIndex = 1, MusicalPitchHz = 330 });
         ex2.Options.Add(new ExerciseOption { Id = "opt_c2_1", Label = "200 cm", Value = 200, IsCorrect = false, SpeechFeedback = "200 cm es solo 2 por 100.", AccessibleKeyShortcut = "1" });
         ex2.Options.Add(new ExerciseOption { Id = "opt_c2_2", Label = "314 cm", Value = 314, IsCorrect = true, SpeechFeedback = "¡Correcto! 3.14 por 100 son 314 centímetros.", AccessibleKeyShortcut = "2" });
         ex2.Options.Add(new ExerciseOption { Id = "opt_c2_3", Label = "400 cm", Value = 400, IsCorrect = false, SpeechFeedback = "400 cm es demasiado grande.", AccessibleKeyShortcut = "3" });
@@ -4776,7 +4790,7 @@ public class CurriculumService
             SimplifiedSecondHint = "16 entre 2 da 8.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! El radio mide 8 metros."
         };
-        ex3.ItemsGroupA.Add(new ManipulableItem { Id = "circle_half_item", Name = "Mitad del Domo", EmojiSymbol = "🪐", AccessibleDescription = "Radio de 8 metros", OrderIndex = 1, MusicalPitchHz = 392 });
+        ex3.ItemsGroupA.Add(new ManipulableItem { Id = "circle_half_item", Name = "Domo lunar", EmojiSymbol = "🪐", AccessibleDescription = "Domo circular con diámetro de 16 metros", OrderIndex = 1, MusicalPitchHz = 392 });
         ex3.Options.Add(new ExerciseOption { Id = "opt_c3_1", Label = "4 m", Value = 4, IsCorrect = false, SpeechFeedback = "4 m es la cuarta parte.", AccessibleKeyShortcut = "1" });
         ex3.Options.Add(new ExerciseOption { Id = "opt_c3_2", Label = "8 m", Value = 8, IsCorrect = true, SpeechFeedback = "¡Correcto! La mitad de 16 metros son 8 metros.", AccessibleKeyShortcut = "2" });
         ex3.Options.Add(new ExerciseOption { Id = "opt_c3_3", Label = "14 m", Value = 14, IsCorrect = false, SpeechFeedback = "14 m no es la mitad.", AccessibleKeyShortcut = "3" });
@@ -4802,7 +4816,7 @@ public class CurriculumService
             SimplifiedSecondHint = "Da 314.",
             SimplifiedExplanationOfSuccess = "¡Muy bien! Son 314 m²."
         };
-        ex4.ItemsGroupA.Add(new ManipulableItem { Id = "circle_area_item", Name = "Área Circular", EmojiSymbol = "🟡", AccessibleDescription = "Superficie de 314 m²", OrderIndex = 1, MusicalPitchHz = 523 });
+        ex4.ItemsGroupA.Add(new ManipulableItem { Id = "circle_area_item", Name = "Compuerta circular", EmojiSymbol = "🟡", AccessibleDescription = "Compuerta circular con radio de 10 metros", OrderIndex = 1, MusicalPitchHz = 523 });
         ex4.Options.Add(new ExerciseOption { Id = "opt_c4_1", Label = "200 m²", Value = 200, IsCorrect = false, SpeechFeedback = "200 no es 3.14 por 100.", AccessibleKeyShortcut = "1" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_c4_2", Label = "314 m²", Value = 314, IsCorrect = true, SpeechFeedback = "¡Correcto! 3.14 por 100 = 314 metros cuadrados.", AccessibleKeyShortcut = "2" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_c4_3", Label = "500 m²", Value = 500, IsCorrect = false, SpeechFeedback = "500 es demasiado grande.", AccessibleKeyShortcut = "3" });

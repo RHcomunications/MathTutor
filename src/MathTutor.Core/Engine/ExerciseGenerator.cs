@@ -2184,9 +2184,9 @@ public class ExerciseGenerator
         ex.ItemsGroupA.Add(new ManipulableItem
         {
             Id = "var_box_state",
-            Name = $"Variable saldo ({initial} → {afterDeposit} → {finalValue})",
+            Name = $"Variable saldo (inicio: {initial}, +{deposit}, -{expense})",
             EmojiSymbol = "📦",
-            AccessibleDescription = $"Caja de memoria de la variable saldo: inicia en {initial}, suma {deposit} dando {afterDeposit} y resta {expense} dando {finalValue}",
+            AccessibleDescription = $"Caja de memoria de la variable saldo: inicia en {initial}, suma {deposit} y luego resta {expense}",
             OrderIndex = 1,
             MusicalPitchHz = PentatonicScaleHz[2]
         });
@@ -2331,9 +2331,9 @@ public class ExerciseGenerator
         ex.ItemsGroupA.Add(new ManipulableItem
         {
             Id = "loop_accumulator_item",
-            Name = $"Ciclo for ({initial} + {iterations}×{stepValue} = {finalTotal})",
+            Name = $"Ciclo for ({iterations} vueltas, +{stepValue} desde {initial})",
             EmojiSymbol = "🔄",
-            AccessibleDescription = $"Ciclo repetitivo for de {iterations} vueltas sumando {stepValue} al valor inicial {initial} para dar {finalTotal}",
+            AccessibleDescription = $"Ciclo repetitivo for de {iterations} vueltas sumando {stepValue} al valor inicial {initial}",
             OrderIndex = 1,
             MusicalPitchHz = PentatonicScaleHz[3]
         });
