@@ -236,7 +236,7 @@ public class RewardService
             {
                 Id = "badge_decimals",
                 Title = "Tesorero Decimal",
-                Description = "Manejaste monedas de centavos y el valor de los números decimales.",
+                Description = "Manejaste el valor del dinero cotidiano y los números decimales.",
                 IconEmoji = "🪙",
                 AssociatedTopicId = "elem_decimals_01",
                 RequiredStars = 3

@@ -81,9 +81,9 @@ public static class SimplifiedHintCatalog
             "Divide cada entero en las mismas partes que indica el número de abajo de la fracción y cuenta todas las partes iguales: enteros por el número de abajo, más las partes extra.",
             "¡Excelente! El número mixto significa un entero más un pedacito: junta todas las partes iguales en una sola fracción."),
         [GamePlayType.DecimalsMoney] = new(
-            "Piensa en monedas: la de peso entero vale 100 centavos y la de medio vale 50 centavos.",
-            "Empieza por los pesos enteros y luego suma las monedas pequeñas.",
-            "¡Muy bien! El punto decimal separa los pesos completos de los centavos."),
+            "Cuenta primero las monedas o billetes de mayor valor y luego suma los menores.",
+            "Agrupa primero los valores grandes y luego añade las monedas o billetes pequeños.",
+            "¡Muy bien! Sumaste correctamente el valor de todo tu dinero."),
         [GamePlayType.PowersAndExponentGrowth] = new(
             "El número pequeño dice cuántas veces multiplicas la base por sí misma.",
             "2² significa 2 por 2. Se multiplica la base el número de veces que marca el exponente.",

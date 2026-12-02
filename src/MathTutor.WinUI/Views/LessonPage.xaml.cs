@@ -110,9 +110,9 @@ public sealed partial class LessonPage : Page
 
         string speechMessage = _currentStep switch
         {
-            1 => $"Paso 1 de 3. Etapa: {_topic.StageLabel}. Historia de la misión: {_topic.Title}. Cosmo dice: {TxtNarrativeStory.Text}. Usa Tab para ir al botón Continuar.",
-            2 => $"Paso 2 de 3. El Secreto Matemático: {TxtCoreConcept.Text}. Usa Tab para ir al botón Continuar o Flecha arriba para volver.",
-            3 => $"Paso 3 de 3. Ejemplo guiado con Cosmo: {TxtGuidedExample.Text}. ¡Ejemplo guiado completado! Usa Tab para ir al botón Jugar o Flecha arriba para repasar.",
+            1 => $"Paso 1 de 3. Etapa: {_topic.StageLabel}. Historia de la misión: {_topic.Title}. Cosmo dice: {TxtNarrativeStory.Text}. Presiona Enter o Espacio en el botón Continuar para avanzar.",
+            2 => $"Paso 2 de 3. El Secreto Matemático: {TxtCoreConcept.Text}. Presiona Enter o Espacio en el botón Continuar para ver el ejemplo guiado, o Flecha arriba para volver.",
+            3 => $"Paso 3 de 3. Ejemplo guiado con Cosmo: {TxtGuidedExample.Text}. ¡Ejemplo guiado completado! Presiona Enter o Espacio en el botón Jugar para comenzar, o Flecha arriba para repasar.",
             _ => string.Empty
         };
 

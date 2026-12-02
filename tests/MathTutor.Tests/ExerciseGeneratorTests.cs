@@ -480,7 +480,7 @@ public class ExerciseGeneratorTests
         {
             var ex = _generator.GenerateLinearSystem2x2Exercise(profile, rng);
             Assert.Equal(GamePlayType.LinearSystem2x2, ex.GameType);
-            Assert.True(ex.ExpectedResult >= 12 && ex.ExpectedResult <= 18);
+            Assert.True(ex.ExpectedResult >= 25 && ex.ExpectedResult <= 45);
             Assert.Contains(ex.Options, o => o.IsCorrect && o.Value == ex.ExpectedResult);
         }
     }
@@ -1781,11 +1781,11 @@ public class ExerciseGeneratorTests
         var youngTeen = new UserProfile { Age = 12, CurrentLevel = AcademicLevel.SecondarySecondGrade };
         var olderHighSchool = new UserProfile { Age = 15, CurrentLevel = AcademicLevel.HighSchoolSecondGrade };
 
-        // Con edad 12 en secundaria 2º, el umbral Age <= 12 activa el caso simplificado fijo (tacoPrice = 12).
+        // Con edad 12 en secundaria 2º, el umbral Age <= 12 activa el caso simplificado fijo (tacoPrice = 25).
         for (int i = 0; i < 20; i++)
         {
             var sys = generator.GenerateLinearSystem2x2Exercise(youngTeen, new Random(i));
-            Assert.Equal(12, sys.ExpectedResult);
+            Assert.Equal(25, sys.ExpectedResult);
         }
 
         // Con edad 15 en preparatoria 2º, el umbral Age <= 15 activa valores base simplificados.
@@ -2010,6 +2010,8 @@ public class ExerciseGeneratorTests
         var toReview = curriculum.GetFailedExercisesForReview(profile);
         Assert.Single(toReview);
         Assert.Equal(exercises[0].Id, toReview[0].Id);
+        Assert.Equal(exercises[0].ExpectedResult, toReview[0].ExpectedResult);
+        Assert.Equal(exercises[0].StandardInstruction, toReview[0].StandardInstruction);
 
         adaptive.RecordAttempt(profile, exercises[0], isCorrect: true, attemptCount: 1);
         Assert.Empty(profile.FailedExerciseIds);
@@ -2038,6 +2040,29 @@ public class ExerciseGeneratorTests
             var exercises = curriculum.GenerateAdaptiveExercises(topic, profile, 3);
             Assert.Equal(exercises.Count, exercises.Select(e => e.Id).Distinct().Count());
         }
+    }
+
+    [Fact]
+    public void ArgentinaUsesBillsOnly_AndLessonsAdaptCurrencyNarratives()
+    {
+        var curriculum = new CurriculumService();
+        var adaptive = new AdaptiveEngine();
+        var generator = new ExerciseGenerator();
+
+        var argentina = new UserProfile { Age = 9, Region = RegionalContext.Argentina };
+        Assert.Empty(argentina.CurrencyProfile.CoinDenominations);
+        var argMoney = generator.GenerateMoneyCurrencyExercise(argentina, new Random(0));
+        Assert.DoesNotContain("moneda", argMoney.StandardInstruction, StringComparison.OrdinalIgnoreCase);
+
+        var colombia = new UserProfile { Age = 10, Region = RegionalContext.Colombia };
+        var decTopic = curriculum.GetAllTopics().First(t => t.Id == "elem_decimals_01");
+        Assert.DoesNotContain("centavos", adaptive.GetAdaptedTopicIntro(decTopic, colombia), StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("centavos", adaptive.GetAdaptedConceptExplanation(decTopic, colombia), StringComparison.OrdinalIgnoreCase);
+
+        var tacoCol = generator.GenerateLinearSystem2x2Exercise(colombia, new Random(1));
+        Assert.InRange(tacoCol.ExpectedResult, 3000, 6000);
+        var tacoMex = generator.GenerateLinearSystem2x2Exercise(new UserProfile { Age = 13, Region = RegionalContext.Mexico }, new Random(1));
+        Assert.InRange(tacoMex.ExpectedResult, 25, 45);
     }
 
 }

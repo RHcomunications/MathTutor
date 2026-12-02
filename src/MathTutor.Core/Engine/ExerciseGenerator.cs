@@ -675,12 +675,16 @@ public class ExerciseGenerator
         if (!cp.HasFraction)
         {
             // Países sin centavos en circulación (Colombia, Chile, Argentina):
-            // trabajar con monedas y billetes reales en escala local.
-            int coinHigh = cp.CoinDenominations[^1];
-            int coinLow = cp.CoinDenominations[Math.Max(0, cp.CoinDenominations.Length - 2)];
+            // trabajar con monedas o billetes reales en escala local.
+            var denoms = cp.PrimaryDenominations;
+            int coinHigh = denoms[Math.Min(denoms.Length - 1, 2)];
+            int coinLow = denoms[0];
             int countHigh = isSimplified ? 1 : rng.Next(1, 4);
             int countLow = isSimplified ? 1 : rng.Next(1, 3);
             int total = (countHigh * coinHigh) + (countLow * coinLow);
+            string unitSingular = cp.PrimaryDenominationSingular;
+            string unitPlural = cp.PrimaryDenominationPlural;
+            string unitSingularCap = char.ToUpper(unitSingular[0]) + unitSingular[1..];
 
             var regionalEx = new Exercise
             {
@@ -691,9 +695,9 @@ public class ExerciseGenerator
                 TargetAgeMax = 12,
                 Level = AcademicLevel.UpperElementary,
                 ExpectedResult = total,
-                StandardInstruction = $"En el mercado compras frutas. Tienes {countHigh} moneda(s) de {cp.FormatAmount(coinHigh)} {cp.CurrencyName} y {countLow} moneda(s) de {cp.FormatAmount(coinLow)} {cp.CurrencyName}. ¿Cuánto dinero tienes en total?",
+                StandardInstruction = $"En el mercado compras frutas. Tienes {countHigh} {unitSingular}(s) de {cp.FormatAmount(coinHigh)} {cp.CurrencyName} y {countLow} {unitSingular}(s) de {cp.FormatAmount(coinLow)} {cp.CurrencyName}. ¿Cuánto dinero tienes en total?",
                 SimplifiedInstruction = $"Tienes {countHigh} de {cp.FormatAmount(coinHigh)} y {countLow} de {cp.FormatAmount(coinLow)}. ¿Cuánto suma en total?",
-                ScreenReaderDescription = $"{countHigh} monedas de {cp.FormatSpokenAmount(coinHigh)} y {countLow} monedas de {cp.FormatSpokenAmount(coinLow)}. Suma el valor de todas las monedas.",
+                ScreenReaderDescription = $"{countHigh} {unitPlural} de {cp.FormatSpokenAmount(coinHigh)} y {countLow} {unitPlural} de {cp.FormatSpokenAmount(coinLow)}. Suma el valor de todo el dinero.",
                 FirstHint = $"Calcula el valor de cada grupo: ({countHigh} × {coinHigh}) + ({countLow} × {coinLow}).",
                 SecondHintDetailed = $"{countHigh * coinHigh} + {countLow * coinLow} = {cp.FormatSpokenAmount(total)}.",
                 ExplanationOfSuccess = $"¡Excelente! Tienes en total {cp.FormatSpokenAmount(total)}."
@@ -704,9 +708,9 @@ public class ExerciseGenerator
                 regionalEx.ItemsGroupA.Add(new ManipulableItem
                 {
                     Id = $"coin_d_{i}",
-                    Name = $"Moneda de {cp.FormatAmount(coinHigh)} #{i}",
-                    EmojiSymbol = "🪙",
-                    AccessibleDescription = $"Moneda de {cp.FormatSpokenAmount(coinHigh)}",
+                    Name = $"{unitSingularCap} de {cp.FormatAmount(coinHigh)} #{i}",
+                    EmojiSymbol = cp.CoinDenominations.Length > 0 ? "🪙" : "💵",
+                    AccessibleDescription = $"{unitSingularCap} de {cp.FormatSpokenAmount(coinHigh)}",
                     OrderIndex = i,
                     MusicalPitchHz = PentatonicScaleHz[0]
                 });
@@ -717,9 +721,9 @@ public class ExerciseGenerator
                 regionalEx.ItemsGroupB.Add(new ManipulableItem
                 {
                     Id = $"coin_c_{i}",
-                    Name = $"Moneda de {cp.FormatAmount(coinLow)} #{i}",
-                    EmojiSymbol = "🥈",
-                    AccessibleDescription = $"Moneda de {cp.FormatSpokenAmount(coinLow)}",
+                    Name = $"{unitSingularCap} de {cp.FormatAmount(coinLow)} #{i}",
+                    EmojiSymbol = cp.CoinDenominations.Length > 0 ? "🥈" : "💵",
+                    AccessibleDescription = $"{unitSingularCap} de {cp.FormatSpokenAmount(coinLow)}",
                     OrderIndex = countHigh + i,
                     MusicalPitchHz = PentatonicScaleHz[2]
                 });
@@ -1384,9 +1388,13 @@ public class ExerciseGenerator
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         var cp = profile.CurrencyProfile;
-        int step = cp.SecondaryStep >= 100 ? cp.SecondaryStep : 1;
-        int tacoPrice = (isSimplified ? 12 : rng.Next(12, 19)) * step;
-        int drinkPrice = (isSimplified ? 15 : rng.Next(14, 22)) * step;
+        int step = cp.FoodStep;
+        int minTaco = cp.TacoRange.Min / step;
+        int maxTaco = Math.Max(minTaco + 1, cp.TacoRange.Max / step);
+        int minDrink = cp.DrinkRange.Min / step;
+        int maxDrink = Math.Max(minDrink + 1, cp.DrinkRange.Max / step);
+        int tacoPrice = (isSimplified ? minTaco : rng.Next(minTaco, maxTaco + 1)) * step;
+        int drinkPrice = (isSimplified ? minDrink : rng.Next(minDrink, maxDrink + 1)) * step;
         int p2 = tacoPrice + drinkPrice;
         int p1 = (2 * tacoPrice) + drinkPrice;
         string currency = cp.CurrencyName;
@@ -3203,7 +3211,8 @@ public class ExerciseGenerator
     /// </summary>
     public List<Exercise> GenerateExercisesForTopic(string topicId, UserProfile profile, int count = 3, Random? rng = null)
     {
-        rng ??= Random.Shared;
+        int? batchSeed = rng == null ? Random.Shared.Next(1, int.MaxValue) : null;
+        rng ??= new Random(batchSeed!.Value);
         var list = new List<Exercise>();
 
         for (int i = 0; i < count; i++)
@@ -3363,6 +3372,7 @@ public class ExerciseGenerator
             };
 
             ex.Id = $"gen_{topicId}_{ex.GameType}_{i + 1}";
+            ex.GenerationSeed = batchSeed;
             ShuffleOptions(ex, rng);
             list.Add(ex);
         }
@@ -3957,19 +3967,23 @@ public class ExerciseGenerator
         string hint2;
         string success;
 
-        if (mode == 0) // Suma de monedas reales del país
+        if (mode == 0) // Suma de monedas o billetes reales del país
         {
-            int coinHigh = cp.CoinDenominations.Length >= 3 ? cp.CoinDenominations[2] : cp.CoinDenominations[^1];
-            int coinLow = cp.CoinDenominations[0];
+            var denoms = cp.PrimaryDenominations;
+            int coinHigh = denoms.Length >= 3 ? denoms[2] : denoms[^1];
+            int coinLow = denoms[0];
             int cHigh = rng.Next(1, isSimplified ? 3 : 4);
             int cLow = rng.Next(1, isSimplified ? 4 : 6);
             expected = (cHigh * coinHigh) + (cLow * coinLow);
-            title = $"Contando Monedas: {cHigh} de {cp.FormatAmount(coinHigh)} y {cLow} de {cp.FormatAmount(coinLow)}";
-            stdDesc = $"En el monedero hay {cHigh} moneda(s) de {cp.FormatAmount(coinHigh)} {currency} y {cLow} moneda(s) de {cp.FormatAmount(coinLow)} {currency}. ¿Cuánto dinero hay en total en {currency}?";
-            simDesc = $"Tienes {cHigh} moneda(s) de {cp.FormatAmount(coinHigh)} y {cLow} de {cp.FormatAmount(coinLow)}. ¿Cuánto dinero suma en total?";
-            scrDesc = $"{cHigh} monedas de {cp.FormatSpokenAmount(coinHigh)} y {cLow} monedas de {cp.FormatSpokenAmount(coinLow)} sobre el mostrador.";
-            hint1 = $"Primero multiplica las de {cp.FormatAmount(coinHigh)}: {cHigh} × {coinHigh} = {cHigh * coinHigh}.";
-            hint2 = $"Luego suma las de {cp.FormatAmount(coinLow)}: {cHigh * coinHigh} + {cLow * coinLow} = {cp.FormatSpokenAmount(expected)}.";
+            string unitSing = cp.PrimaryDenominationSingular;
+            string unitPlur = cp.PrimaryDenominationPlural;
+            string unitCap = char.ToUpper(unitPlur[0]) + unitPlur[1..];
+            title = $"Contando {unitCap}: {cHigh} de {cp.FormatAmount(coinHigh)} y {cLow} de {cp.FormatAmount(coinLow)}";
+            stdDesc = $"En la cartera hay {cHigh} {unitSing}(s) de {cp.FormatAmount(coinHigh)} {currency} y {cLow} {unitSing}(s) de {cp.FormatAmount(coinLow)} {currency}. ¿Cuánto dinero hay en total en {currency}?";
+            simDesc = $"Tienes {cHigh} {unitSing}(s) de {cp.FormatAmount(coinHigh)} y {cLow} de {cp.FormatAmount(coinLow)}. ¿Cuánto dinero suma en total?";
+            scrDesc = $"{cHigh} {unitPlur} de {cp.FormatSpokenAmount(coinHigh)} y {cLow} {unitPlur} de {cp.FormatSpokenAmount(coinLow)} sobre el mostrador.";
+            hint1 = $"Primero multiplica los de {cp.FormatAmount(coinHigh)}: {cHigh} × {coinHigh} = {cHigh * coinHigh}.";
+            hint2 = $"Luego suma los de {cp.FormatAmount(coinLow)}: {cHigh * coinHigh} + {cLow * coinLow} = {cp.FormatSpokenAmount(expected)}.";
             success = $"¡Excelente! Tienes exactamente {cp.FormatSpokenAmount(expected)}.";
         }
         else if (mode == 1) // Cambio con denominaciones reales
@@ -4039,7 +4053,7 @@ public class ExerciseGenerator
             MusicalPitchHz = PentatonicScaleHz[mode % PentatonicScaleHz.Length]
         });
 
-        int optionStep = Math.Max(step, cp.CoinDenominations[0]);
+        int optionStep = Math.Max(step, cp.PrimaryDenominations[0]);
         BuildSteppedOptions(ex, expected, min: Math.Max(optionStep, expected - (4 * optionStep)), max: expected + (4 * optionStep), unitLabel: currency, rng, optionStep);
         return ex;
     }

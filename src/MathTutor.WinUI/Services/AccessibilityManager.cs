@@ -170,7 +170,9 @@ public class AccessibilityManager
     }
 
     /// <summary>
-    /// Conmuta toda la salida de voz y audio (lector de pantalla, voz interna y efectos - Tecla F2).
+    /// Conmuta temporalmente en la sesión toda la salida de voz y audio
+    /// (lector de pantalla, voz interna y efectos - Tecla F2) sin borrar las
+    /// preferencias guardadas del perfil.
     /// </summary>
     public void ToggleSpeech()
     {
@@ -179,38 +181,22 @@ public class AccessibilityManager
         if (!enableAll)
         {
             // Anunciar antes de silenciar para que el usuario escuche la confirmación.
-            Speech.SpeakAssertive("Voz, lector de pantalla y sonidos desactivados.");
+            Speech.SpeakAssertive("Voz, lector de pantalla y sonidos silenciados en esta sesión.");
             IsInternalAudioEnabled = false;
             IsScreenReaderIntegrationEnabled = false;
-            CurrentProfile.Preferences.EnableVoiceSynthesis = false;
-            CurrentProfile.Preferences.ScreenReaderAnnouncements = false;
             Audio.Enabled = false;
             Audio.MusicEnabled = false;
             Speech.IsInternalVoiceEnabled = false;
             Speech.Stop();
-        }
-        else
-        {
-            IsInternalAudioEnabled = true;
-            IsScreenReaderIntegrationEnabled = true;
-            CurrentProfile.Preferences.EnableVoiceSynthesis = true;
-            CurrentProfile.Preferences.ScreenReaderAnnouncements = true;
-            Audio.Enabled = true;
-            Audio.MusicEnabled = CurrentProfile.Preferences.PlayAudioCues;
-            Speech.IsInternalVoiceEnabled = true;
+            return;
         }
 
-        // Persistir como el resto de preferencias (F3/F4), solo cuando ya
-        // existe un perfil guardado (guardar antes rompería el onboarding).
-        if (Storage.Exists())
-        {
-            SaveCurrentProfile();
-        }
-
-        if (enableAll)
-        {
-            AnnounceAssertive("Voz, lector de pantalla y sonidos activados.");
-        }
+        IsInternalAudioEnabled = true;
+        IsScreenReaderIntegrationEnabled = true;
+        Audio.Enabled = true;
+        Audio.MusicEnabled = CurrentProfile.Preferences.PlayAudioCues;
+        Speech.IsInternalVoiceEnabled = true;
+        AnnounceAssertive("Voz, lector de pantalla y sonidos activados.");
     }
 
     public void ApplySystemHighContrast(bool highContrast, bool useDarkScheme)

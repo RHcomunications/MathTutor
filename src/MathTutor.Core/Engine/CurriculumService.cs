@@ -377,10 +377,22 @@ public class CurriculumService
                     failedId.StartsWith($"gen_{t.Id}_", StringComparison.Ordinal));
                 if (matchingTopic != null)
                 {
-                    if (!generatedByTopic.TryGetValue(matchingTopic.Id, out var generated))
+                    Random? seededRng = profile.FailedExerciseSeeds.TryGetValue(failedId, out int savedSeed)
+                        ? new Random(savedSeed)
+                        : null;
+
+                    List<Exercise> generated;
+                    if (seededRng != null)
                     {
-                        generated = _generator.GenerateExercisesForTopic(matchingTopic.Id, profile, 6);
-                        generatedByTopic[matchingTopic.Id] = generated;
+                        generated = _generator.GenerateExercisesForTopic(matchingTopic.Id, profile, 6, seededRng);
+                    }
+                    else
+                    {
+                        if (!generatedByTopic.TryGetValue(matchingTopic.Id, out generated!))
+                        {
+                            generated = _generator.GenerateExercisesForTopic(matchingTopic.Id, profile, 6);
+                            generatedByTopic[matchingTopic.Id] = generated;
+                        }
                     }
 
                     var match = generated.FirstOrDefault(e => e.Id == failedId);

@@ -152,6 +152,30 @@ public class AdaptiveEngine
     /// </summary>
     public string GetAdaptedTopicIntro(PedagogicalTopic topic, UserProfile profile)
     {
+        if (profile.Region != RegionalContext.Mexico &&
+            topic.Id is "elem_decimals_01" or "elem_money_currency_01")
+        {
+            var cp = profile.CurrencyProfile;
+            string denoms = string.Join(", ", cp.PrimaryDenominations.Select(d => cp.FormatAmount(d)));
+            if (topic.Id == "elem_decimals_01")
+            {
+                if (!cp.HasFraction)
+                {
+                    return PrefersSimpleLanguage(profile)
+                        ? $"En {profile.StoreName} contamos {cp.CurrencyName} usando {cp.PrimaryDenominationPlural} como {denoms}."
+                        : $"¡Bienvenidos al mercado! En este recorrido usamos {cp.PrimaryDenominationPlural} reales ({denoms}) en {cp.CurrencyName} para sumar cantidades exactas.";
+                }
+
+                return PrefersSimpleLanguage(profile)
+                    ? $"Los números decimales nos sirven para contar {cp.CurrencyName} y {cp.CurrencyFractionName}."
+                    : $"¡Bienvenidos al Mercado! Cuando compramos en la {profile.StoreName}, usamos {cp.CurrencyName} y {cp.CurrencyFractionName} ({cp.CurrencySymbol}1.00 y {cp.CurrencySymbol}0.50). El punto decimal separa los {cp.CurrencyName} enteros de los {cp.CurrencyFractionName}.";
+            }
+
+            return PrefersSimpleLanguage(profile)
+                ? $"¡Vamos a comprar en la {profile.StoreName}! Juntamos {cp.PrimaryDenominationPlural} en {cp.CurrencyName} para pagar y calcular el cambio."
+                : $"¡Bienvenidos al Mercado! En la {profile.StoreName} usamos {cp.PrimaryDenominationPlural} reales ({denoms}) en {cp.CurrencyName} para pagar y calcular cuánto nos devuelven de cambio.";
+        }
+
         if (PrefersSimpleLanguage(profile))
         {
             return !string.IsNullOrWhiteSpace(topic.NarrativeIntroSimplified)
@@ -167,6 +191,30 @@ public class AdaptiveEngine
     /// </summary>
     public string GetAdaptedConceptExplanation(PedagogicalTopic topic, UserProfile profile)
     {
+        if (profile.Region != RegionalContext.Mexico &&
+            topic.Id is "elem_decimals_01" or "elem_money_currency_01")
+        {
+            var cp = profile.CurrencyProfile;
+            string denoms = string.Join(", ", cp.PrimaryDenominations.Select(d => cp.FormatAmount(d)));
+            if (topic.Id == "elem_decimals_01")
+            {
+                if (!cp.HasFraction)
+                {
+                    return PrefersSimpleLanguage(profile)
+                        ? $"Sumamos {cp.PrimaryDenominationPlural} de {cp.CurrencyName} ({denoms}) agrupando primero los de mayor valor."
+                        : $"En tu país trabajamos con {cp.PrimaryDenominationPlural} reales ({denoms}) en {cp.CurrencyName}. Agrupamos primero las denominaciones mayores y luego las menores.";
+                }
+
+                return PrefersSimpleLanguage(profile)
+                    ? $"El punto decimal separa los {cp.CurrencyName} enteros de los {cp.CurrencyFractionName} sueltos."
+                    : $"El sistema decimal divide la unidad en partes: 1 {cp.CurrencySingularName} ({cp.CurrencySymbol}1.00) equivale a 100 {cp.CurrencyFractionName}, y la mitad son 50 {cp.CurrencyFractionName} ({cp.CurrencySymbol}0.50).";
+            }
+
+            return PrefersSimpleLanguage(profile)
+                ? $"Para comprar sumamos {cp.PrimaryDenominationPlural} ({denoms}). Para saber el cambio, restamos el precio al pago."
+                : $"Usamos {cp.PrimaryDenominationPlural} reales en {cp.CurrencyName} ({denoms}). Al pagar con más dinero del necesario, calculamos el cambio restando: Pago - Precio.";
+        }
+
         if (PrefersSimpleLanguage(profile))
         {
             return !string.IsNullOrWhiteSpace(topic.CoreConceptSimplified)
@@ -285,6 +333,7 @@ public class AdaptiveEngine
             if (attemptCount == 1 && !string.IsNullOrEmpty(exercise.Id))
             {
                 profile.FailedExerciseIds.Remove(exercise.Id);
+                profile.FailedExerciseSeeds.Remove(exercise.Id);
             }
 
             // Las estrellas y puntos se otorgan una sola vez por ejercicio:
@@ -306,9 +355,16 @@ public class AdaptiveEngine
         }
         else
         {
-            if (!string.IsNullOrEmpty(exercise.Id) && !profile.FailedExerciseIds.Contains(exercise.Id))
+            if (!string.IsNullOrEmpty(exercise.Id))
             {
-                profile.FailedExerciseIds.Add(exercise.Id);
+                if (!profile.FailedExerciseIds.Contains(exercise.Id))
+                {
+                    profile.FailedExerciseIds.Add(exercise.Id);
+                }
+                if (exercise.GenerationSeed.HasValue)
+                {
+                    profile.FailedExerciseSeeds[exercise.Id] = exercise.GenerationSeed.Value;
+                }
             }
 
             // No reiniciamos la racha de forma punitiva para no desmotivar a los niños
