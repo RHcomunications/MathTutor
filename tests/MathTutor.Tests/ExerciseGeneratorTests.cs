@@ -174,8 +174,8 @@ public class ExerciseGeneratorTests
         {
             var ex = _generator.GenerateFractionEquivalenceExercise(profile, rng);
             Assert.Equal(GamePlayType.FractionEquivalence, ex.GameType);
-            Assert.Equal(1, ex.ExpectedResult);
-            Assert.Contains(ex.Options, o => o.IsCorrect && o.Value == 1);
+            Assert.Contains(ex.ExpectedResult, new[] { 1, 2 });
+            Assert.Contains(ex.Options, o => o.IsCorrect && o.Value == ex.ExpectedResult);
         }
     }
 
@@ -1724,6 +1724,20 @@ public class ExerciseGeneratorTests
             var ex = generator.GenerateSubtractionExercise(profile, new Random(i));
             Assert.True(ex.ExpectedResult >= 1 && ex.ExpectedResult < 10);
         }
+    }
+
+    [Fact]
+    public void GenerateFractionEquivalenceExercise_GeneratesBothYesAndNoAnswers()
+    {
+        var generator = new ExerciseGenerator();
+        var profile = new UserProfile { Age = 9, CurrentLevel = AcademicLevel.MiddleElementary };
+
+        var results = Enumerable.Range(0, 40)
+            .Select(i => generator.GenerateFractionEquivalenceExercise(profile, new Random(i)))
+            .ToList();
+
+        Assert.Contains(results, ex => ex.ExpectedResult == 1 && ex.Options.Single(o => o.Id == "opt_yes").IsCorrect);
+        Assert.Contains(results, ex => ex.ExpectedResult == 2 && ex.Options.Single(o => o.Id == "opt_no").IsCorrect);
     }
 
 }

@@ -1086,3 +1086,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 19. Reinicio de la última misión seleccionada al cambiar de perfil en el menú
 - **Componente / Archivo:** `src/MathTutor.WinUI/Views/MenuPage.xaml.cs`.
 - **Corrección:** En `OnNavigatedTo` se compara el perfil activo contra `_lastSelectedProfile` y `_lastSelectedProfileName`, limpiando `_lastSelectedTopicId` cuando cambia el perfil para evitar restaurar la selección de otro usuario.
+
+#### Bug 20. Alternancia de casos equivalentes y no equivalentes en fracciones
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`GenerateFractionEquivalenceExercise`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se agregaron pares de fracciones no equivalentes con respuesta correcta `"No"` (`ExpectedResult = 2`) y pistas/retroalimentación específicas mediante comparación en cruz.

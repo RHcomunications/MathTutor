@@ -475,17 +475,38 @@ public class ExerciseGenerator
     public Exercise GenerateFractionEquivalenceExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        // 1/2 = 2/4 o 1/3 = 2/6 o 2/4 = 4/8
-        var equivalences = new (int n1, int d1, int n2, int d2)[]
+        var pairs = new (int n1, int d1, int n2, int d2, bool isEquivalent)[]
         {
-            (1, 2, 2, 4),
-            (1, 2, 3, 6),
-            (2, 4, 4, 8),
-            (1, 3, 2, 6)
+            (1, 2, 2, 4, true),
+            (1, 2, 3, 6, true),
+            (2, 4, 4, 8, true),
+            (1, 3, 2, 6, true),
+            (1, 2, 2, 5, false),
+            (1, 3, 2, 5, false),
+            (2, 3, 3, 6, false),
+            (1, 4, 2, 6, false)
         };
-        var eq = equivalences[rng.Next(equivalences.Length)];
-        int scaleFactor = eq.n2 / eq.n1;
-        string factorWord = scaleFactor == 2 ? "el doble" : "el triple";
+        var eq = pairs[rng.Next(pairs.Length)];
+        int cross1 = eq.n1 * eq.d2;
+        int cross2 = eq.n2 * eq.d1;
+
+        string hint1;
+        string hint2;
+        string success;
+        if (eq.isEquivalent)
+        {
+            int scaleFactor = eq.n2 / eq.n1;
+            string factorWord = scaleFactor == 2 ? "el doble" : "el triple";
+            hint1 = $"Observa que {eq.n2} es {factorWord} de {eq.n1}, y {eq.d2} es {factorWord} de {eq.d1}. ¡Ocupan el mismo espacio!";
+            hint2 = $"{eq.n1}/{eq.d1} y {eq.n2}/{eq.d2} son fracciones equivalentes: al multiplicar numerador y denominador por {scaleFactor}, representan la misma porción.";
+            success = $"¡Exacto! {eq.n1}/{eq.d1} es equivalente a {eq.n2}/{eq.d2}. Aunque usemos números distintos, ¡representan exactamente la misma cantidad!";
+        }
+        else
+        {
+            hint1 = $"Multiplica en cruz para comparar: {eq.n1} × {eq.d2} = {cross1}, mientras que {eq.n2} × {eq.d1} = {cross2}.";
+            hint2 = $"{eq.n1}/{eq.d1} y {eq.n2}/{eq.d2} no son equivalentes porque {cross1} es distinto de {cross2}.";
+            success = $"¡Exacto! {eq.n1}/{eq.d1} y {eq.n2}/{eq.d2} no son equivalentes porque representan cantidades distintas.";
+        }
 
         var ex = new Exercise
         {
@@ -495,13 +516,13 @@ public class ExerciseGenerator
             TargetAgeMin = 8,
             TargetAgeMax = 11,
             Level = AcademicLevel.MiddleElementary,
-            ExpectedResult = 1, // 1 = "Sí, representan exactamente la misma cantidad"
+            ExpectedResult = eq.isEquivalent ? 1 : 2, // 1 = Sí, 2 = No
             StandardInstruction = $"Ada comió {eq.n1}/{eq.d1} de su barra de chocolate. Tito comió {eq.n2}/{eq.d2} de una barra idéntica. ¿Ambos comieron la misma cantidad total de chocolate?",
             SimplifiedInstruction = $"¿La fracción {eq.n1}/{eq.d1} es igual en tamaño que {eq.n2}/{eq.d2}?",
             ScreenReaderDescription = $"Dos barras iguales. La primera dividida en {eq.d1} partes con {eq.n1} tomadas. La segunda dividida en {eq.d2} partes con {eq.n2} tomadas.",
-            FirstHint = $"Observa que {eq.n2} es {factorWord} de {eq.n1}, y {eq.d2} es {factorWord} de {eq.d1}. ¡Ocupan el mismo espacio!",
-            SecondHintDetailed = $"{eq.n1}/{eq.d1} y {eq.n2}/{eq.d2} son fracciones equivalentes: al multiplicar numerador y denominador por {scaleFactor}, representan la misma porción.",
-            ExplanationOfSuccess = $"¡Exacto! {eq.n1}/{eq.d1} es equivalente a {eq.n2}/{eq.d2}. Aunque usemos números distintos, ¡representan exactamente la misma cantidad!"
+            FirstHint = hint1,
+            SecondHintDetailed = hint2,
+            ExplanationOfSuccess = success
         };
 
         ex.ItemsGroupA.Add(new ManipulableItem
@@ -519,7 +540,9 @@ public class ExerciseGenerator
             Id = "equiv_bar_b",
             Name = $"Barra de Tito ({eq.n2}/{eq.d2})",
             EmojiSymbol = "🍫",
-            AccessibleDescription = $"Barra de chocolate de Tito mostrando {eq.n2} de {eq.d2} partes iguales (equivalente a {eq.n1}/{eq.d1})",
+            AccessibleDescription = eq.isEquivalent
+                ? $"Barra de chocolate de Tito mostrando {eq.n2} de {eq.d2} partes iguales (equivalente a {eq.n1}/{eq.d1})"
+                : $"Barra de chocolate de Tito mostrando {eq.n2} de {eq.d2} partes iguales (porción distinta a {eq.n1}/{eq.d1})",
             OrderIndex = 2,
             MusicalPitchHz = PentatonicScaleHz[2]
         });
@@ -529,9 +552,11 @@ public class ExerciseGenerator
             Id = "opt_yes",
             Value = 1,
             Label = $"¡Sí! Son equivalentes ({eq.n1}/{eq.d1} = {eq.n2}/{eq.d2})",
-            IsCorrect = true,
+            IsCorrect = eq.isEquivalent,
             AccessibleKeyShortcut = "1",
-            SpeechFeedback = $"¡Maravilloso! Son equivalentes porque representan la misma porción del chocolate."
+            SpeechFeedback = eq.isEquivalent
+                ? "¡Maravilloso! Son equivalentes porque representan la misma porción del chocolate."
+                : $"En realidad no representan la misma porción: al comparar en cruz, {cross1} ≠ {cross2}."
         });
 
         ex.Options.Add(new ExerciseOption
@@ -539,9 +564,11 @@ public class ExerciseGenerator
             Id = "opt_no",
             Value = 2,
             Label = "No, uno comió más que el otro",
-            IsCorrect = false,
+            IsCorrect = !eq.isEquivalent,
             AccessibleKeyShortcut = "2",
-            SpeechFeedback = $"Aunque {eq.d2} pedazos son más pequeños que {eq.d1}, tomar {eq.n2} de ellos cubre exactamente el mismo tamaño que {eq.n1}/{eq.d1}."
+            SpeechFeedback = !eq.isEquivalent
+                ? $"¡Muy bien! {eq.n1}/{eq.d1} y {eq.n2}/{eq.d2} representan cantidades diferentes."
+                : $"Aunque {eq.d2} pedazos son más pequeños que {eq.d1}, tomar {eq.n2} de ellos cubre exactamente el mismo tamaño que {eq.n1}/{eq.d1}."
         });
 
         ShuffleOptions(ex, rng);
