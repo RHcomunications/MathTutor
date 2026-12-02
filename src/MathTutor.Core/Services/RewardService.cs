@@ -1447,6 +1447,9 @@ new()
         return stations;
     }
 
+    public static bool IsStationUnlocked(RealmStation station) =>
+        station.IsCompleted || station.IsCurrentStation;
+
     public static string FormatStarsCount(int stars) =>
         stars == 1 ? "1 Estrella" : $"{stars} Estrellas";
 

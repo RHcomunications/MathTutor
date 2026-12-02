@@ -1026,3 +1026,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 4. Anuncio de estrellas reales en el mapa y el menú
 - **Componente / Archivo:** `src/MathTutor.Core/Services/RewardService.cs`, `src/MathTutor.WinUI/Views/MapPage.xaml.cs`, `src/MathTutor.WinUI/Views/MenuPage.xaml.cs`, `tests/MathTutor.Tests/RewardServiceTests.cs`.
 - **Corrección:** Se agregaron `FormatStarsCount` y `FormatStationCompletedStatus` en `RewardService` y se usaron `s.StarsEarned` en `MapPage` y `LessonStarRatings` en `MenuPage` para mostrar `(1 Estrella)`, `(2 Estrellas)`, etc., en lugar del texto fijo `(3 Estrellas)` / `(⭐)`.
+
+#### Bug 5. Bloqueo efectivo de estaciones no desbloqueadas en el mapa
+- **Componente / Archivo:** `src/MathTutor.Core/Services/RewardService.cs`, `src/MathTutor.WinUI/Views/MapPage.xaml.cs`, `tests/MathTutor.Tests/RewardServiceTests.cs`.
+- **Corrección:** Se agregó `RewardService.IsStationUnlocked` y la propiedad `IsUnlocked` en `StationDisplayItem`. Tanto `ItemsStations_KeyDown` como `BtnStation_Click` bloquean la navegación cuando `!IsUnlocked` y anuncian `"Estación bloqueada. Completa la estación anterior para desbloquearla."`.

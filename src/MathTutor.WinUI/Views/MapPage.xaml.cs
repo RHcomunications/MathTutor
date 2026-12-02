@@ -29,6 +29,7 @@ public sealed class StationDisplayItem
     public string AccessibleActionName { get; init; } = string.Empty;
     public string ActionButtonAccessibleName { get; init; } = string.Empty;
     public string ActionHelpText { get; init; } = "Presiona Enter o Espacio para comenzar.";
+    public bool IsUnlocked { get; init; }
 }
 
 public sealed class BadgeDisplayItem
@@ -157,9 +158,10 @@ public sealed partial class MapPage : Page
                 StatusBrush = statusBrush,
                 AccessibleActionName = $"{cleanState}: {s.Name}",
                 ActionButtonAccessibleName = $"Explorar la estación: {s.Name}",
-                ActionHelpText = s.IsCompleted || s.IsCurrentStation
+                ActionHelpText = RewardService.IsStationUnlocked(s)
                     ? "Presiona Enter o Espacio para comenzar."
-                    : "Completa la estación anterior para desbloquear este sendero."
+                    : "Completa la estación anterior para desbloquear este sendero.",
+                IsUnlocked = RewardService.IsStationUnlocked(s)
             });
         }
 
@@ -351,6 +353,13 @@ public sealed partial class MapPage : Page
             !string.IsNullOrEmpty(selected.TopicId))
         {
             e.Handled = true;
+            if (!selected.IsUnlocked)
+            {
+                _acc.Audio.PlayErrorChord();
+                _acc.AnnounceAssertive("Estación bloqueada. Completa la estación anterior para desbloquearla.");
+                return;
+            }
+
             _acc.Audio.PlayNavigationClick();
             App.Navigation.RequestTopic(selected.TopicId);
         }
@@ -376,6 +385,13 @@ public sealed partial class MapPage : Page
     {
         if (sender is Button btn && btn.Tag is string topicId && !string.IsNullOrEmpty(topicId))
         {
+            if (btn.DataContext is StationDisplayItem stationItem && !stationItem.IsUnlocked)
+            {
+                _acc.Audio.PlayErrorChord();
+                _acc.AnnounceAssertive("Estación bloqueada. Completa la estación anterior para desbloquearla.");
+                return;
+            }
+
             _acc.Audio.PlayNavigationClick();
             App.Navigation.RequestTopic(topicId);
         }

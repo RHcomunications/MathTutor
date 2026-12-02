@@ -124,4 +124,15 @@ public class RewardServiceTests
         Assert.DoesNotContain("3 Estrellas", status);
         Assert.Contains("(2 Estrellas)", RewardService.FormatStationCompletedStatus(2));
     }
+
+    [Fact]
+    public void IsStationUnlocked_ReturnsFalseForLockedStations()
+    {
+        var profile = new UserProfile();
+        var stations = _rewards.GetRealmStations(profile);
+
+        Assert.True(RewardService.IsStationUnlocked(stations[0]));
+        Assert.False(RewardService.IsStationUnlocked(stations[1]));
+        Assert.False(RewardService.IsStationUnlocked(stations[2]));
+    }
 }
