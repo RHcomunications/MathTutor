@@ -328,4 +328,7 @@ public class AdaptiveEngine
 
         return sb.ToString().Trim();
     }
+
+    public static string FormatStreakLabel(int streak) =>
+        streak == 1 ? "1 acierto seguido" : $"{streak} aciertos seguidos";
 }

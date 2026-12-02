@@ -1030,3 +1030,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 5. Bloqueo efectivo de estaciones no desbloqueadas en el mapa
 - **Componente / Archivo:** `src/MathTutor.Core/Services/RewardService.cs`, `src/MathTutor.WinUI/Views/MapPage.xaml.cs`, `tests/MathTutor.Tests/RewardServiceTests.cs`.
 - **Corrección:** Se agregó `RewardService.IsStationUnlocked` y la propiedad `IsUnlocked` en `StationDisplayItem`. Tanto `ItemsStations_KeyDown` como `BtnStation_Click` bloquean la navegación cuando `!IsUnlocked` y anuncian `"Estación bloqueada. Completa la estación anterior para desbloquearla."`.
+
+#### Bug 6. Etiqueta precisa de racha como aciertos seguidos
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/AdaptiveEngine.cs`, `src/MathTutor.WinUI/Views/MenuPage.xaml`, `src/MathTutor.WinUI/Views/MenuPage.xaml.cs`, `tests/MathTutor.Tests/RewardServiceTests.cs`.
+- **Corrección:** Se agregó `AdaptiveEngine.FormatStreakLabel` y se actualizó la etiqueta accesible de racha en `MenuPage.xaml` y `MenuPage.xaml.cs` a `"N aciertos seguidos"` / `"1 acierto seguido"` en lugar de `"días de racha"`.

@@ -135,4 +135,12 @@ public class RewardServiceTests
         Assert.False(RewardService.IsStationUnlocked(stations[1]));
         Assert.False(RewardService.IsStationUnlocked(stations[2]));
     }
+
+    [Fact]
+    public void FormatStreakLabel_ReflectsConsecutiveCorrectAnswers()
+    {
+        Assert.Equal("0 aciertos seguidos", AdaptiveEngine.FormatStreakLabel(0));
+        Assert.Equal("1 acierto seguido", AdaptiveEngine.FormatStreakLabel(1));
+        Assert.Equal("5 aciertos seguidos", AdaptiveEngine.FormatStreakLabel(5));
+    }
 }

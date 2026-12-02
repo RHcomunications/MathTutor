@@ -77,7 +77,7 @@
                                                FontWeight="Bold"
                                                Foreground="{ThemeResource AppTextPrimaryBrush}"
                                                VerticalAlignment="Center"
-                                               AutomationProperties.Name="0 días de racha" />
+                                               AutomationProperties.Name="0 aciertos seguidos" />
                                 </StackPanel>
                             </Border>
 

@@ -75,7 +75,7 @@ public sealed partial class MenuPage : Page
             profile.StarsTotal == 1 ? "1 estrella" : $"{profile.StarsTotal} estrellas");
         AutomationProperties.SetName(
             TxtStreakCount,
-            profile.CurrentStreak == 1 ? "1 día de racha" : $"{profile.CurrentStreak} días de racha");
+            AdaptiveEngine.FormatStreakLabel(profile.CurrentStreak));
 
         var allowedTopics = profile.Disabilities.Count > 0
             ? _curriculum.GetTopicsForAge(profile.Age, profile.Disabilities, profile.CompletedLessonIds)
