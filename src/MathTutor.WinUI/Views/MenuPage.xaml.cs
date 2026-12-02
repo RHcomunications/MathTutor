@@ -28,6 +28,8 @@ public class TopicDisplayItem
 public sealed partial class MenuPage : Page
 {
     private static string? _lastSelectedTopicId;
+    private static UserProfile? _lastSelectedProfile;
+    private static string? _lastSelectedProfileName;
 
     private readonly AccessibilityManager _acc = AccessibilityManager.Instance;
     private readonly CurriculumService _curriculum = new();
@@ -51,6 +53,14 @@ public sealed partial class MenuPage : Page
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        var activeProfile = _acc.CurrentProfile;
+        if (!ReferenceEquals(_lastSelectedProfile, activeProfile) ||
+            !string.Equals(_lastSelectedProfileName, activeProfile.Name, StringComparison.Ordinal))
+        {
+            _lastSelectedTopicId = null;
+            _lastSelectedProfile = activeProfile;
+            _lastSelectedProfileName = activeProfile.Name;
+        }
         RefreshData(announceWelcome: true);
     }
 

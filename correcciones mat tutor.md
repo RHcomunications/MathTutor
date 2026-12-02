@@ -1082,3 +1082,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 18. Consistencia de `RecalculateStars` sin historial de calificaciones
 - **Componente / Archivo:** `src/MathTutor.Core/Models/UserProfile.cs`, `tests/MathTutor.Tests/ProfileStorageTests.cs`.
 - **Corrección:** Se eliminó la condición `LessonStarRatings.Count > 0` en `RecalculateStars()` para que `StarsTotal` sea siempre `LessonStarRatings.Values.Sum()` (0 cuando no hay calificaciones).
+
+#### Bug 19. Reinicio de la última misión seleccionada al cambiar de perfil en el menú
+- **Componente / Archivo:** `src/MathTutor.WinUI/Views/MenuPage.xaml.cs`.
+- **Corrección:** En `OnNavigatedTo` se compara el perfil activo contra `_lastSelectedProfile` y `_lastSelectedProfileName`, limpiando `_lastSelectedTopicId` cuando cambia el perfil para evitar restaurar la selección de otro usuario.
