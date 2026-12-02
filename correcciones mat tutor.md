@@ -1094,3 +1094,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 21. Enunciados de ángulos agudos y obtusos sin revelar la respuesta
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`GenerateAnglesExercise`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se re-redactaron los modos 1 (agudo) y 2 (obtuso) para plantear el cálculo respecto a 90° o 180° sin incluir la medida esperada en el enunciado ni en la descripción accesible.
+
+#### Bug 22. Prueba de cobertura completa en `SimplifiedHintCatalog`
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/SimplifiedHintCatalog.cs`, `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se verificó que los 72 valores del enum `GamePlayType` cuentan con entradas en `SimplifiedHintCatalog` y se agregó la prueba unitaria `SimplifiedHintCatalog_CoversAllGamePlayTypes` para garantizar que no falte ningún tipo en el futuro.

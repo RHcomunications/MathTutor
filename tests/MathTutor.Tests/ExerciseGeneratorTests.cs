@@ -1755,4 +1755,15 @@ public class ExerciseGeneratorTests
         }
     }
 
+    [Fact]
+    public void SimplifiedHintCatalog_CoversAllGamePlayTypes()
+    {
+        foreach (var gameType in Enum.GetValues<GamePlayType>())
+        {
+            Assert.False(string.IsNullOrWhiteSpace(SimplifiedHintCatalog.GetSimpleHint(gameType, detailed: false)));
+            Assert.False(string.IsNullOrWhiteSpace(SimplifiedHintCatalog.GetSimpleHint(gameType, detailed: true)));
+            Assert.False(string.IsNullOrWhiteSpace(SimplifiedHintCatalog.GetSimpleSuccess(gameType)));
+        }
+    }
+
 }
