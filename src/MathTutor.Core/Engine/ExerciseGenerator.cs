@@ -3350,7 +3350,7 @@ public class ExerciseGenerator
         ShuffleOptions(ex, rng);
     }
 
-    private static string BuildDiagnosticWrongFeedback(Exercise ex, int selectedValue, int correctValue, string label)
+    public static string BuildDiagnosticWrongFeedback(Exercise ex, int selectedValue, int correctValue, string label)
     {
         string directionHint = selectedValue < correctValue
             ? $"Elegiste {label}, que es menor que el resultado correcto."
@@ -3370,6 +3370,7 @@ public class ExerciseGenerator
             GamePlayType.MultiplicationArray => "Suma los elementos de todas las filas iguales o multiplica filas por columnas.",
             GamePlayType.DivisionFairSharing => "Reparte el total en partes iguales dividiendo entre el número de grupos.",
             GamePlayType.FractionParts => "Cuenta únicamente las partes seleccionadas (numerador) del entero dividido.",
+            GamePlayType.FractionEquivalence => "Compara ambas fracciones multiplicando en cruz o buscando un mismo denominador común.",
             GamePlayType.MultiplicationDistributive => "Multiplica por separado las decenas y las unidades, y al final suma ambos productos.",
             GamePlayType.MixedFractions => "Convierte el entero en partes iguales al denominador y súmale las partes adicionales.",
             GamePlayType.DecimalsMoney => "Suma primero las monedas enteras y luego agrega el valor de las monedas fraccionarias.",
@@ -3377,6 +3378,26 @@ public class ExerciseGenerator
             GamePlayType.DirectProportion => "Halla primero el valor de 1 unidad y luego multiplícalo por la cantidad pedida.",
             GamePlayType.AlgebraicBalance => "Para mantener la balanza en equilibrio, resta el peso conocido a ambos lados.",
             GamePlayType.SquareRootPerfect => "Busca el número que multiplicado por sí mismo (al cuadrado) dé el área total.",
+            GamePlayType.GeometryAnglesClassification => "Compara la abertura del ángulo con 90° (recto) y 180° (llano): menor a 90° es agudo y entre 90° y 180° es obtuso.",
+            GamePlayType.GeometryArea2D => "Para el área de rectángulos multiplica base por altura, y para triángulos divide ese producto entre 2.",
+            GamePlayType.GeometryVolume3D => "El volumen de un prisma rectangular se calcula multiplicando largo por ancho por alto.",
+            GamePlayType.GeometryPerimeter => "El perímetro es la suma de las longitudes de todos los lados exteriores de la figura.",
+            GamePlayType.TimeClockReading => "Recuerda que la manecilla corta marca la hora y la larga marca los minutos en múltiplos de 5.",
+            GamePlayType.MoneyCurrencyCounting => "Suma primero las denominaciones mayores y luego agrega las menores, o resta el precio del pago.",
+            GamePlayType.MeasurementRulerLength => "Alinea el extremo del objeto en el 0 de la regla o resta la marca inicial de la marca final.",
+            GamePlayType.DivisionWithRemainder => "Busca cuántas veces cabe el divisor sin pasarse y calcula lo que sobra como residuo.",
+            GamePlayType.FractionsNumberLine => "Divide el tramo entre 0 y 1 en las partes del denominador y avanza según el numerador.",
+            GamePlayType.DataBarChartsAndTables => "Lee con cuidado la altura o frecuencia de cada categoría en la tabla o gráfica antes de comparar o sumar.",
+            GamePlayType.StatisticsCentralTendency => "Para la media suma todos los datos y divide entre el total; para la mediana ordena primero los valores.",
+            GamePlayType.CircleGeometryPi => "Usa π ≈ 3.14 según corresponda: diámetro por π para circunferencia, o π por radio al cuadrado para el área.",
+            GamePlayType.FactorsMcmMcd => "Descompón ambos números en factores primos para encontrar su mínimo común múltiplo o máximo común divisor.",
+            GamePlayType.NegativeRationalNumbers => "Al operar con fracciones o decimales con signo, aplica la regla de signos y usa denominador común si hace falta.",
+            GamePlayType.AlgebraFactoring => "Busca dos números cuya suma sea el coeficiente lineal y cuyo producto sea el término independiente.",
+            GamePlayType.ParallelLinesAngles => "Entre paralelas y secante, identifica si los ángulos son iguales (alternos/correspondientes) o suplementarios (suman 180°).",
+            GamePlayType.ProbabilityCompoundEvents => "Multiplica las probabilidades de los eventos independientes o cuenta los casos favorables sobre el total.",
+            GamePlayType.ConicsParabolaEllipse => "Identifica los parámetros de la ecuación canónica para hallar el foco, vértice o semiejes de la cónica.",
+            GamePlayType.CalculusLimits => "Simplifica algebraicamente o evalúa la tendencia de la función al acercarse al valor indicado.",
+            GamePlayType.CalculusDerivativeRules => "Aplica la regla de la potencia: baja el exponente como factor y réstale 1 al exponente original.",
             GamePlayType.CartesianCoordinates => "En el par ordenado (X, Y), el primer número siempre indica el avance horizontal X y el segundo el vertical Y.",
             GamePlayType.SignedNumbersAddition => "Compara tu dinero a favor (+) con la deuda (-): resta los valores y conserva el signo del mayor.",
             GamePlayType.OrderOfOperationsPEMDAS => "Por jerarquía de operaciones (PEMDAS), resuelve primero paréntesis y multiplicaciones antes de sumar.",

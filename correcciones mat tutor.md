@@ -1054,3 +1054,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 11. Reintento de foco en navegación vertical virtualizada
 - **Componente / Archivo:** `src/MathTutor.WinUI/Navigation/VerticalListNavigation.cs`.
 - **Corrección:** Cuando `ContainerFromIndex(index)` devuelve `null` tras `ScrollIntoView`, se reintenta en `DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low)` para enfocar el `ListViewItem` materializado y, como respaldo, se conserva el foco en la lista anunciando el elemento seleccionado.
+
+#### Bug 12. Cobertura completa de retroalimentación diagnóstica por `GamePlayType`
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`BuildDiagnosticWrongFeedback`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se agregaron los 21 casos faltantes de `GamePlayType` al `switch` de `BuildDiagnosticWrongFeedback` para cubrir todos los valores del enum sin caer en el mensaje genérico por defecto, y se añadió una prueba de cobertura completa.

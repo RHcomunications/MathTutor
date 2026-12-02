@@ -1668,4 +1668,15 @@ public class ExerciseGeneratorTests
         }
     }
 
+    [Fact]
+    public void BuildDiagnosticWrongFeedback_CoversAllGamePlayTypes()
+    {
+        foreach (var gameType in Enum.GetValues<GamePlayType>())
+        {
+            var ex = new Exercise { GameType = gameType };
+            string feedback = ExerciseGenerator.BuildDiagnosticWrongFeedback(ex, 2, 5, "2");
+            Assert.DoesNotContain("Revisa paso a paso los datos del problema.", feedback);
+        }
+    }
+
 }
