@@ -1766,4 +1766,26 @@ public class ExerciseGeneratorTests
         }
     }
 
+    [Fact]
+    public void SecondaryAndHighSchoolGenerators_ApplyCoherentAgeSimplificationThresholds()
+    {
+        var generator = new ExerciseGenerator();
+        var youngTeen = new UserProfile { Age = 12, CurrentLevel = AcademicLevel.SecondarySecondGrade };
+        var olderHighSchool = new UserProfile { Age = 15, CurrentLevel = AcademicLevel.HighSchoolSecondGrade };
+
+        // Con edad 12 en secundaria 2º, el umbral Age <= 12 activa el caso simplificado fijo (tacoPrice = 12).
+        for (int i = 0; i < 20; i++)
+        {
+            var sys = generator.GenerateLinearSystem2x2Exercise(youngTeen, new Random(i));
+            Assert.Equal(12, sys.ExpectedResult);
+        }
+
+        // Con edad 15 en preparatoria 2º, el umbral Age <= 15 activa valores base simplificados.
+        for (int i = 0; i < 20; i++)
+        {
+            var logEx = generator.GenerateLogarithmBinaryExercise(olderHighSchool, new Random(i));
+            Assert.InRange(logEx.ExpectedResult, 2, 4);
+        }
+    }
+
 }

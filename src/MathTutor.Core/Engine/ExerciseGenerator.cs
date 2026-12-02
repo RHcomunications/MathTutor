@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using MathTutor.Core.Models;
@@ -984,7 +984,7 @@ public class ExerciseGenerator
     public Exercise GenerateSignedNumbersExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 11);
 
         int initialBalance = isSimplified ? 4 : rng.Next(3, 8);
         int debt = initialBalance + (isSimplified ? 2 : rng.Next(2, 6));
@@ -1040,7 +1040,7 @@ public class ExerciseGenerator
     public Exercise GenerateOrderOfOperationsExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 11);
 
         int a = isSimplified ? 2 : rng.Next(2, 6);
         int b = isSimplified ? 3 : rng.Next(2, 5);
@@ -1090,7 +1090,7 @@ public class ExerciseGenerator
     public Exercise GenerateLinearEquationAXBExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 11);
 
         int a = isSimplified ? 2 : rng.Next(2, 4);
         int x = isSimplified ? 3 : rng.Next(2, 6);
@@ -1139,7 +1139,7 @@ public class ExerciseGenerator
     public Exercise GeneratePercentageExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 11);
 
         int basePrice = isSimplified ? 100 : (rng.Next(1, 4) * 100);
         int[] allowedPercents = isSimplified ? new[] { 10, 50 } : new[] { 10, 20, 25, 50 };
@@ -1187,7 +1187,7 @@ public class ExerciseGenerator
     public Exercise GenerateExponentLawsExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int baseNum = isSimplified ? 2 : rng.Next(2, 4);
         int m = isSimplified ? 1 : rng.Next(2, 4);
@@ -1241,7 +1241,7 @@ public class ExerciseGenerator
     public Exercise GeneratePolynomialLikeTermsExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int a = isSimplified ? 2 : rng.Next(2, 6);
         int c = isSimplified ? 3 : rng.Next(2, 6);
@@ -1303,7 +1303,7 @@ public class ExerciseGenerator
     public Exercise GenerateLinearSystem2x2Exercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int tacoPrice = isSimplified ? 12 : rng.Next(12, 19);
         int drinkPrice = isSimplified ? 15 : rng.Next(14, 22);
@@ -1359,7 +1359,7 @@ public class ExerciseGenerator
     public Exercise GeneratePythagoreanTheoremExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         var triplets = isSimplified
             ? new (int a, int b, int c)[] { (3, 4, 5) }
@@ -1409,7 +1409,7 @@ public class ExerciseGenerator
     public Exercise GenerateQuadraticEquationExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 13);
 
         // Raíz x elegida entre 3 y 9 (o 4 para simplificado)
         int xRoot = isSimplified ? 4 : rng.Next(3, 10);
@@ -1453,7 +1453,7 @@ public class ExerciseGenerator
     public Exercise GenerateTriangleSimilarityThalesExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 13);
 
         // Estudiante de altura 1 o 2 metros, sombra proporcional
         // ratio: factor de sombra (ej. sombra = altura * 2)
@@ -1502,7 +1502,7 @@ public class ExerciseGenerator
     public Exercise GenerateTrigonometricRatiosExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 13);
 
         // Triángulo rectángulo clásico: opuesto, adyacente, hipotenusa (3, 4, 5) o (6, 8, 10)
         int multiplier = isSimplified ? 1 : rng.Next(1, 4);
@@ -1551,7 +1551,7 @@ public class ExerciseGenerator
     public Exercise GenerateQuadraticFunctionCurveExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 13);
 
         int a = isSimplified ? 2 : rng.Next(2, 4);
         int x = isSimplified ? 3 : rng.Next(2, 5);
@@ -1595,7 +1595,7 @@ public class ExerciseGenerator
     public Exercise GenerateAnalyticDistanceExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 14);
 
         // Generamos un segmento con catetos dx y dy que formen terna pitagórica exacta
         var triplets = isSimplified
@@ -1660,7 +1660,7 @@ public class ExerciseGenerator
     public Exercise GenerateLineSlopeExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 14);
 
         int m = isSimplified ? 2 : rng.Next(2, 5); // pendiente entera positiva
         int x1 = rng.Next(1, 4);
@@ -1708,7 +1708,7 @@ public class ExerciseGenerator
     public Exercise GenerateLinearEquationYMXBExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 14);
 
         int m = isSimplified ? 3 : rng.Next(2, 5);
         int b = isSimplified ? 5 : rng.Next(2, 8);
@@ -1755,7 +1755,7 @@ public class ExerciseGenerator
     public Exercise GenerateConicCircleExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 15);
 
         int radius = isSimplified ? 5 : rng.Next(3, 9);
         int rSquared = radius * radius;
@@ -1798,7 +1798,7 @@ public class ExerciseGenerator
     public Exercise GenerateSineWaveContinuousExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 15);
 
         int amplitude = isSimplified ? 4 : rng.Next(3, 8); // amplitud A
         int peakValue = amplitude; // sen(90°) = 1 => y_max = A
@@ -1840,7 +1840,7 @@ public class ExerciseGenerator
     public Exercise GenerateLogarithmBinaryExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 15);
 
         // Potencias de 2: 2^3=8, 2^4=16, 2^5=32, 2^6=64, 2^7=128
         int exponent = isSimplified ? 4 : rng.Next(3, 7);
@@ -1884,7 +1884,7 @@ public class ExerciseGenerator
     public Exercise GenerateCalculusDerivativeExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 15);
 
         int a = isSimplified ? 3 : rng.Next(2, 6);
         int t = isSimplified ? 2 : rng.Next(2, 5);
@@ -1931,7 +1931,7 @@ public class ExerciseGenerator
     public Exercise GenerateCalculusIntegralExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 15);
 
         int rate = isSimplified ? 4 : rng.Next(3, 8); // litros por minuto o m/s
         int timeB = isSimplified ? 3 : rng.Next(3, 7); // intervalo [0, b]
@@ -1974,7 +1974,7 @@ public class ExerciseGenerator
     public Exercise GenerateProbabilityAndStatsExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 15);
 
         int mean = isSimplified ? 8 : rng.Next(6, 10);
         int delta = isSimplified ? 1 : rng.Next(1, 3);
@@ -2069,7 +2069,7 @@ public class ExerciseGenerator
     public Exercise GenerateProgrammingVariablesExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int initial = isSimplified ? rng.Next(5, 10) : rng.Next(10, 21);
         int deposit = isSimplified ? rng.Next(2, 6) : rng.Next(4, 10);
@@ -2117,7 +2117,7 @@ public class ExerciseGenerator
     public Exercise GenerateProgrammingConditionalsExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int threshold = 10;
         bool conditionMet = rng.Next(0, 2) == 0;
@@ -2169,7 +2169,7 @@ public class ExerciseGenerator
     public Exercise GenerateProgrammingBooleanLogicExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int baseEnergy = isSimplified ? 10 : rng.Next(10, 16);
         int turboBoost = isSimplified ? 5 : rng.Next(6, 10);
@@ -2219,7 +2219,7 @@ public class ExerciseGenerator
     public Exercise GenerateProgrammingLoopsExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int initial = isSimplified ? rng.Next(2, 6) : rng.Next(3, 9);
         int iterations = isSimplified ? rng.Next(2, 4) : rng.Next(3, 6);
@@ -2264,7 +2264,7 @@ public class ExerciseGenerator
     public Exercise GenerateProgrammingArraysExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
         string currency = profile.CurrencyName;
         string store = profile.StoreName;
 
@@ -2315,7 +2315,7 @@ public class ExerciseGenerator
     public Exercise GenerateProgrammingFunctionsExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int factor = isSimplified ? 2 : rng.Next(2, 5);
         int baseOffset = isSimplified ? rng.Next(1, 4) : rng.Next(2, 6);
@@ -2359,7 +2359,7 @@ public class ExerciseGenerator
     public Exercise GenerateProgrammingAlgorithmsSearchExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int a = isSimplified ? rng.Next(3, 6) : rng.Next(4, 9);
         int b = a + rng.Next(4, 8); // valor máximo en medio
@@ -2404,7 +2404,7 @@ public class ExerciseGenerator
     public Exercise GenerateProgrammingGameCoordinatesExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int x0 = isSimplified ? rng.Next(2, 5) : rng.Next(3, 8);
         int velocity = isSimplified ? rng.Next(2, 4) : rng.Next(3, 6);
@@ -2449,7 +2449,7 @@ public class ExerciseGenerator
     public Exercise GenerateProgrammingAssistiveAIExercise(UserProfile profile, Random? rng = null)
     {
         rng ??= Random.Shared;
-        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 8);
+        bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 12);
 
         int mean = isSimplified ? rng.Next(4, 8) : rng.Next(6, 12);
         int delta = isSimplified ? 1 : rng.Next(2, 4);
