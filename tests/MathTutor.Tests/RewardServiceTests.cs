@@ -155,7 +155,7 @@ public class RewardServiceTests
     public void FormatMissionStarsSummary_DistinguishesFirstCompletionFromReplay()
     {
         Assert.Equal("Ganaste 2 de 3 estrellas", RewardService.FormatMissionStarsSummary(true, 2, 2, forSpeech: true));
-        Assert.Equal("Tu mejor calificación es 3 de 3 estrellas", RewardService.FormatMissionStarsSummary(false, 1, 3, forSpeech: true));
-        Assert.Equal("Mejor calificación en esta misión: 3 de 3 estrellas", RewardService.FormatMissionStarsSummary(false, 1, 3, forSpeech: false));
+        Assert.Equal("Ganaste 1 de 3 estrellas con 2 errores. Tu mejor calificación es 3 de 3 estrellas", RewardService.FormatMissionStarsSummary(false, 1, 3, forSpeech: true, errorCount: 2));
+        Assert.Equal("Ganaste 1 de 3 estrellas sin errores. Mejor calificación: 3 de 3 estrellas", RewardService.FormatMissionStarsSummary(false, 1, 3, forSpeech: false, errorCount: 0));
     }
 }

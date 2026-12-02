@@ -110,9 +110,9 @@ public sealed partial class LessonPage : Page
 
         string speechMessage = _currentStep switch
         {
-            1 => $"Paso 1 de 3. Historia de la misión: {_topic.Title}. Cosmo dice: {TxtNarrativeStory.Text}. Presiona Enter o Espacio para continuar al Secreto Matemático.",
-            2 => $"Paso 2 de 3. El Secreto Matemático: {TxtCoreConcept.Text}. Presiona Enter o Espacio para ver el ejemplo guiado, o Flecha arriba o Backspace para volver a la historia.",
-            3 => $"Paso 3 de 3. Ejemplo guiado con Cosmo: {TxtGuidedExample.Text}. ¡Ejemplo guiado completado! Presiona Enter para comenzar el reto lúdico, o Flecha arriba o Backspace para repasar.",
+            1 => $"Paso 1 de 3. Etapa: {_topic.StageLabel}. Historia de la misión: {_topic.Title}. Cosmo dice: {TxtNarrativeStory.Text}. Usa Tab para ir al botón Continuar.",
+            2 => $"Paso 2 de 3. El Secreto Matemático: {TxtCoreConcept.Text}. Usa Tab para ir al botón Continuar o Flecha arriba para volver.",
+            3 => $"Paso 3 de 3. Ejemplo guiado con Cosmo: {TxtGuidedExample.Text}. ¡Ejemplo guiado completado! Usa Tab para ir al botón Jugar o Flecha arriba para repasar.",
             _ => string.Empty
         };
 
@@ -213,17 +213,6 @@ public sealed partial class LessonPage : Page
                 AdvanceStepOrStartGame();
             }
             return;
-        }
-
-        if (e.Key is VirtualKey.Enter or VirtualKey.Space)
-        {
-            if (FocusManager.GetFocusedElement(XamlRoot) is Button)
-            {
-                return;
-            }
-
-            e.Handled = true;
-            AdvanceStepOrStartGame();
         }
     }
 

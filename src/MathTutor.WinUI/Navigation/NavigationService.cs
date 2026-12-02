@@ -25,6 +25,9 @@ public sealed class NavigationService
     public event Action? BackToMenuRequested;
     public event Action? BackToLessonRequested;
     public event Action<PedagogicalTopic, int>? MissionCompleted;
+    public event Action? ReviewFailedRequested;
+
+    public int LastMissionErrorCount { get; private set; }
 
     public Type? CurrentPageType => _frame.CurrentSourcePageType;
 
@@ -61,6 +64,11 @@ public sealed class NavigationService
     public void RequestStartGame(PedagogicalTopic topic) => StartGameRequested?.Invoke(topic);
     public void RequestBackToMenu() => BackToMenuRequested?.Invoke();
     public void RequestBackToLesson() => BackToLessonRequested?.Invoke();
-    public void RequestMissionCompleted(PedagogicalTopic topic, int earnedStars) =>
+    public void RequestMissionCompleted(PedagogicalTopic topic, int earnedStars, int errorCount = 0)
+    {
+        LastMissionErrorCount = Math.Max(0, errorCount);
         MissionCompleted?.Invoke(topic, earnedStars);
+    }
+
+    public void RequestReviewFailed() => ReviewFailedRequested?.Invoke();
 }

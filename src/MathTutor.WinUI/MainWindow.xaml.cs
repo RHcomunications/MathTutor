@@ -52,6 +52,7 @@ public sealed partial class MainWindow : Window
         Navigation.BackToMenuRequested += OpenMenu;
         Navigation.BackToLessonRequested += BackToLesson;
         Navigation.MissionCompleted += OnMissionCompleted;
+        Navigation.ReviewFailedRequested += OpenReviewFailed;
 
         // Al cambiar de pantalla, las secuencias de audio pendientes de la
         // pantalla anterior no deben seguir sonando sobre la nueva.
@@ -251,6 +252,29 @@ public sealed partial class MainWindow : Window
         return Math.Max(3, topic.Exercises.Count);
     }
 
+    private void OpenReviewFailed()
+    {
+        var failed = _curriculum.GetFailedExercisesForReview(_acc.CurrentProfile);
+        if (failed.Count == 0)
+        {
+            _acc.AnnounceAssertive("No tienes ejercicios fallados pendientes por repasar.");
+            return;
+        }
+
+        var reviewTopic = new PedagogicalTopic
+        {
+            Id = "review_failed",
+            Title = "Repaso de Ejercicios Fallados",
+            Level = _acc.CurrentProfile.CurrentLevel,
+            CoreConceptExplanation = "Repasamos únicamente los retos donde tuviste errores para dominarlos.",
+            CoreConceptSimplified = "Repasamos los ejercicios que fallaste.",
+            Exercises = failed
+        };
+
+        _currentTopic = reviewTopic;
+        Navigation.Navigate(typeof(GamePage), reviewTopic);
+    }
+
     private void OpenGame(PedagogicalTopic topic)
     {
         _currentTopic = topic;
@@ -361,8 +385,9 @@ public sealed partial class MainWindow : Window
             FontSize = baseFontSize
         });
         int bestStars = _acc.CurrentProfile.LessonStarRatings.GetValueOrDefault(topic.Id);
-        string visualStarsSummary = RewardService.FormatMissionStarsSummary(firstCompletion, earnedStars, bestStars, forSpeech: false);
-        string spokenStarsSummary = RewardService.FormatMissionStarsSummary(firstCompletion, earnedStars, bestStars, forSpeech: true);
+        int errorCount = Navigation.LastMissionErrorCount;
+        string visualStarsSummary = RewardService.FormatMissionStarsSummary(firstCompletion, earnedStars, bestStars, forSpeech: false, errorCount: errorCount);
+        string spokenStarsSummary = RewardService.FormatMissionStarsSummary(firstCompletion, earnedStars, bestStars, forSpeech: true, errorCount: errorCount);
 
         content.Children.Add(new TextBlock
         {
@@ -426,8 +451,9 @@ public sealed partial class MainWindow : Window
             PrimaryButtonText = nextTopic is not null
                 ? (isCycleTransition ? $"Avanzar a {nextLevelName}" : $"Siguiente: {nextTopic.Title}")
                 : "Ver mapa",
+            SecondaryButtonText = earnedStars < 3 && topic.Id != "review_failed" ? "Repetir misión" : string.Empty,
             CloseButtonText = nextTopic is not null ? "Ver mapa" : "Cerrar",
-            DefaultButton = ContentDialogButton.Primary
+            DefaultButton = ContentDialogButton.Close
         };
         AutomationProperties.SetName(dialog, "Diálogo de Misión Completada");
 
@@ -459,7 +485,11 @@ public sealed partial class MainWindow : Window
         _missionDialogOpen = false;
         _missionDialogMessage = null;
 
-        if (result == ContentDialogResult.Primary && nextTopic is not null)
+        if (result == ContentDialogResult.Secondary && topic.Id != "review_failed")
+        {
+            OpenTopicLesson(topic.Id);
+        }
+        else if (result == ContentDialogResult.Primary && nextTopic is not null)
         {
             OpenTopicLesson(nextTopic.Id);
         }

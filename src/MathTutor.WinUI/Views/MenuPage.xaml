@@ -81,6 +81,18 @@
                                 </StackPanel>
                             </Border>
 
+                            <Button x:Name="BtnReviewFailed"
+                                    Content="🔁 Repasar fallados"
+                                    Style="{StaticResource AccessibleActionButton}"
+                                    Background="{ThemeResource AppSurfaceBrush}"
+                                    Foreground="{ThemeResource AppTextPrimaryBrush}"
+                                    MinHeight="48"
+                                    Padding="12,6"
+                                    Margin="0,0,10,0"
+                                    Visibility="Collapsed"
+                                    AutomationProperties.Name="Repasar únicamente los ejercicios fallados"
+                                    Click="BtnReviewFailed_Click" />
+
                             <Button x:Name="BtnOpenRealmMap"
                                     Content="🗺️ Ver Mapa"
                                     Style="{StaticResource AccessibleActionButton}"

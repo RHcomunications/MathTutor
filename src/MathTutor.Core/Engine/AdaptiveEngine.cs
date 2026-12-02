@@ -282,6 +282,11 @@ public class AdaptiveEngine
         {
             profile.CurrentStreak++;
 
+            if (attemptCount == 1 && !string.IsNullOrEmpty(exercise.Id))
+            {
+                profile.FailedExerciseIds.Remove(exercise.Id);
+            }
+
             // Las estrellas y puntos se otorgan una sola vez por ejercicio:
             // re-jugar la misma misión ya no infla el total acumulado,
             // la mejor calificación histórica vive en LessonStarRatings.
@@ -301,6 +306,11 @@ public class AdaptiveEngine
         }
         else
         {
+            if (!string.IsNullOrEmpty(exercise.Id) && !profile.FailedExerciseIds.Contains(exercise.Id))
+            {
+                profile.FailedExerciseIds.Add(exercise.Id);
+            }
+
             // No reiniciamos la racha de forma punitiva para no desmotivar a los niños
             if (profile.CurrentStreak > 0)
             {

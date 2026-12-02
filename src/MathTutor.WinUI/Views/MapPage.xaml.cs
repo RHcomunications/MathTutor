@@ -117,6 +117,7 @@ public sealed partial class MapPage : Page
             TxtBadgesUnlockedCount,
             $"{unlockedCount} de {badges.Count} insignias desbloqueadas");
 
+        var stageByTopicId = _curriculum.GetAllTopics().ToDictionary(t => t.Id, t => t.StageLabel);
         var stationDisplayList = new List<StationDisplayItem>();
         int recommendedIndex = 0;
 
@@ -147,6 +148,9 @@ public sealed partial class MapPage : Page
                 statusBrush = ResourceBrush("AppTextSecondaryBrush");
             }
 
+            string stageLabel = stageByTopicId.TryGetValue(s.TopicId, out string? foundStage)
+                ? foundStage
+                : PedagogicalTopic.GetStageLabel(profile.CurrentLevel);
             stationDisplayList.Add(new StationDisplayItem
             {
                 Name = s.Name,
@@ -156,7 +160,7 @@ public sealed partial class MapPage : Page
                 StationNumberPrefix = $"Paso {i + 1}:",
                 StatusText = status,
                 StatusBrush = statusBrush,
-                AccessibleActionName = $"{cleanState}: {s.Name}",
+                AccessibleActionName = $"{cleanState}: {s.Name}. Etapa: {stageLabel}",
                 ActionButtonAccessibleName = $"Explorar la estación: {s.Name}",
                 ActionHelpText = RewardService.IsStationUnlocked(s)
                     ? "Presiona Enter o Espacio para comenzar."

@@ -1995,4 +1995,37 @@ public class ExerciseGeneratorTests
         Assert.DoesNotContain("Sonaron", ex.ExplanationOfSuccess, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact]
+    public void FailedExercises_CanBeTrackedReviewedAndClearedOnFirstTrySuccess()
+    {
+        var curriculum = new CurriculumService();
+        var adaptive = new AdaptiveEngine();
+        var profile = new UserProfile { Age = 7 };
+        var topic = curriculum.GetAllTopics().First(t => t.Id == "elem_addition_01");
+        var exercises = curriculum.GenerateAdaptiveExercises(topic, profile, 3);
+
+        adaptive.RecordAttempt(profile, exercises[0], isCorrect: false, attemptCount: 1);
+        Assert.Contains(exercises[0].Id, profile.FailedExerciseIds);
+
+        var toReview = curriculum.GetFailedExercisesForReview(profile);
+        Assert.Single(toReview);
+        Assert.Equal(exercises[0].Id, toReview[0].Id);
+
+        adaptive.RecordAttempt(profile, exercises[0], isCorrect: true, attemptCount: 1);
+        Assert.Empty(profile.FailedExerciseIds);
+    }
+
+    [Fact]
+    public void KindergartenReplay_GeneratesFreshProceduralExercises()
+    {
+        var curriculum = new CurriculumService();
+        var topic = curriculum.GetAllTopics().First(t => t.Id == "kinder_counting_01");
+        var profile = new UserProfile { Age = 4, CurrentLevel = AcademicLevel.Kindergarten };
+        profile.CompletedLessonIds.Add("kinder_counting_01");
+
+        var replayExercises = curriculum.GenerateAdaptiveExercises(topic, profile, 3);
+        Assert.Equal(3, replayExercises.Count);
+        Assert.All(replayExercises, e => Assert.StartsWith("gen_kinder_counting_01_", e.Id));
+    }
+
 }

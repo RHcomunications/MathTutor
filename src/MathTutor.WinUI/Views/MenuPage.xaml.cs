@@ -138,10 +138,10 @@ public sealed partial class MenuPage : Page
                 PrinciplesSnippet = principles,
                 StatusBadgeText = statusBadge,
                 ActionButtonLabel = btnLabel,
-                AccessibleButtonName = $"{cleanState}: {t.Title}",
+                AccessibleButtonName = $"{cleanState}: {t.Title}. Etapa: {t.StageLabel}",
                 AccessibleActionName = isCompleted
-                    ? $"Volver a jugar: {t.Title}"
-                    : $"Comenzar la misión: {t.Title}"
+                    ? $"Volver a jugar: {t.Title}. Etapa: {t.StageLabel}"
+                    : $"Comenzar la misión: {t.Title}. Etapa: {t.StageLabel}"
             });
         }
 
@@ -157,6 +157,14 @@ public sealed partial class MenuPage : Page
         }
 
         DispatcherQueue.TryEnqueue(FocusFirstMissionItem);
+
+        int failedCount = profile.FailedExerciseIds.Count;
+        BtnReviewFailed.Visibility = failedCount > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (failedCount > 0)
+        {
+            BtnReviewFailed.Content = $"🔁 Repasar fallados ({failedCount})";
+            AutomationProperties.SetName(BtnReviewFailed, $"Repasar {failedCount} ejercicios fallados");
+        }
 
         int completedCount = allowedTopics.Count(t => profile.CompletedLessonIds.Contains(t.Id));
         if (!announceWelcome)
@@ -245,6 +253,12 @@ public sealed partial class MenuPage : Page
     {
         _acc.Audio.PlayNavigationClick();
         App.Navigation.RequestMap();
+    }
+
+    private void BtnReviewFailed_Click(object sender, RoutedEventArgs e)
+    {
+        _acc.Audio.PlayNavigationClick();
+        App.Navigation.RequestReviewFailed();
     }
 
     internal static string GetAcademicLevelName(AcademicLevel level) =>

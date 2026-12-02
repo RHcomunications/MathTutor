@@ -224,6 +224,7 @@ public class UserProfile
     public int CurrentStreak { get; set; } = 0;
     public List<string> CompletedLessonIds { get; set; } = new();
     public List<string> CompletedExerciseIds { get; set; } = new();
+    public List<string> FailedExerciseIds { get; set; } = new();
 
     /// <summary>
     /// Mejor calificación de estrellas alcanzada por lección (0-3 por id de tema),

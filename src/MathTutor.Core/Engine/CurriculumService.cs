@@ -276,9 +276,9 @@ public class CurriculumService
             bool isReplay = profile.CompletedLessonIds.Contains(topic.Id);
             IEnumerable<Exercise> curated = templateTopic.Exercises;
 
-            // En jardín de niños, el tema contiene retos por banda de edad:
-            // se eligen los que corresponden a la edad real del alumno.
-            if (topic.Level == AcademicLevel.Kindergarten)
+            // En jardín de niños, en el primer intento se eligen retos curados por banda de edad;
+            // al repetir la misión se generan retos nuevos respetando la edad del alumno.
+            if (topic.Level == AcademicLevel.Kindergarten && !isReplay)
             {
                 curated = curated
                     .Where(e => profile.Age >= e.TargetAgeMin && profile.Age <= e.TargetAgeMax)
@@ -334,6 +334,55 @@ public class CurriculumService
         }
 
         return result;
+    }
+
+    /// <summary>
+    /// Recupera los ejercicios fallados por el alumno para una sesión de repaso dirigida.
+    /// </summary>
+    public List<Exercise> GetFailedExercisesForReview(UserProfile profile)
+    {
+        if (profile.FailedExerciseIds.Count == 0)
+            return new List<Exercise>();
+
+        var allTopics = GetAllTopics();
+        var byId = allTopics
+            .SelectMany(t => t.Exercises)
+            .GroupBy(e => e.Id)
+            .ToDictionary(g => g.Key, g => g.First());
+
+        var review = new List<Exercise>();
+        var generatedByTopic = new Dictionary<string, List<Exercise>>();
+
+        foreach (string failedId in profile.FailedExerciseIds)
+        {
+            if (byId.TryGetValue(failedId, out var curated))
+            {
+                review.Add(curated);
+                continue;
+            }
+
+            if (failedId.StartsWith("gen_", StringComparison.Ordinal))
+            {
+                var matchingTopic = allTopics.FirstOrDefault(t =>
+                    failedId.StartsWith($"gen_{t.Id}_", StringComparison.Ordinal));
+                if (matchingTopic != null)
+                {
+                    if (!generatedByTopic.TryGetValue(matchingTopic.Id, out var generated))
+                    {
+                        generated = _generator.GenerateExercisesForTopic(matchingTopic.Id, profile, 6);
+                        generatedByTopic[matchingTopic.Id] = generated;
+                    }
+
+                    var match = generated.FirstOrDefault(e => e.Id == failedId);
+                    if (match != null)
+                    {
+                        review.Add(match);
+                    }
+                }
+            }
+        }
+
+        return review;
     }
 
     /// <summary>

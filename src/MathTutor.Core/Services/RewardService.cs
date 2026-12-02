@@ -1457,10 +1457,21 @@ new()
     public static string FormatStationCompletedStatus(int starsEarned) =>
         $"⭐ ¡Estación Completada con Éxito! ({FormatStarsCount(starsEarned)})";
 
-    public static string FormatMissionStarsSummary(bool firstCompletion, int earnedStars, int bestStars, bool forSpeech = false) =>
-        firstCompletion
-            ? $"Ganaste {earnedStars} de 3 estrellas"
-            : forSpeech
-                ? $"Tu mejor calificación es {bestStars} de 3 estrellas"
-                : $"Mejor calificación en esta misión: {bestStars} de 3 estrellas";
+    public static string FormatMissionStarsSummary(bool firstCompletion, int earnedStars, int bestStars, bool forSpeech = false, int errorCount = -1)
+    {
+        string errorText = errorCount switch
+        {
+            < 0 => string.Empty,
+            0 => " sin errores",
+            1 => " con 1 error",
+            _ => $" con {errorCount} errores"
+        };
+
+        if (firstCompletion)
+            return $"Ganaste {earnedStars} de 3 estrellas{errorText}";
+
+        return forSpeech
+            ? $"Ganaste {earnedStars} de 3 estrellas{errorText}. Tu mejor calificación es {bestStars} de 3 estrellas"
+            : $"Ganaste {earnedStars} de 3 estrellas{errorText}. Mejor calificación: {bestStars} de 3 estrellas";
+    }
 }

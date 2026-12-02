@@ -160,7 +160,8 @@ public sealed partial class GamePage : Page
             int earnedStars = _exercisesStarted == 0 || _attemptSum <= _exercisesStarted
                 ? 3
                 : _attemptSum <= _exercisesStarted * 2 ? 2 : 1;
-            App.Navigation.RequestMissionCompleted(_topic, earnedStars);
+            int errorCount = Math.Max(0, _attemptSum - _exercisesStarted);
+            App.Navigation.RequestMissionCompleted(_topic, earnedStars, errorCount);
             return;
         }
 
@@ -585,12 +586,6 @@ public sealed partial class GamePage : Page
 
         if (_successVisible)
         {
-            if (e.Key is VirtualKey.Enter or VirtualKey.Space &&
-                FocusManager.GetFocusedElement(XamlRoot) is not Button)
-            {
-                e.Handled = true;
-                BtnNextExercise_Click(this, new RoutedEventArgs());
-            }
             return;
         }
 
