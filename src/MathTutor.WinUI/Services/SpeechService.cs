@@ -45,6 +45,8 @@ public class SpeechService : IDisposable
     private SpeechSynthesizer? _internalSynthesizer;
     private MediaPlayer? _internalPlayer;
     private CancellationTokenSource? _internalSpeechCts;
+    private long _screenReaderCacheTicks = -10000;
+    private bool _cachedExternalScreenReaderActive;
 
     /// <summary>
     /// Canal A: Voz interna de respaldo mediante Windows.Media.SpeechSynthesis
@@ -117,24 +119,37 @@ public class SpeechService : IDisposable
     /// </summary>
     public bool IsExternalScreenReaderActive()
     {
+        long now = Environment.TickCount64;
+        if (now - _screenReaderCacheTicks < 3000)
+        {
+            return _cachedExternalScreenReaderActive;
+        }
+
+        bool active = false;
         try
         {
-            if (Process.GetProcessesByName("nvda").Length > 0)
-                return true;
-            if (Process.GetProcessesByName("jfw").Length > 0)
-                return true;
-            if (Process.GetProcessesByName("Narrator").Length > 0)
-                return true;
-
-            bool screenReaderFlag = false;
-            if (SystemParametersInfo(SPI_GETSCREENREADER, 0, ref screenReaderFlag, 0) && screenReaderFlag)
-                return true;
+            if (Process.GetProcessesByName("nvda").Length > 0 ||
+                Process.GetProcessesByName("jfw").Length > 0 ||
+                Process.GetProcessesByName("Narrator").Length > 0)
+            {
+                active = true;
+            }
+            else
+            {
+                bool screenReaderFlag = false;
+                if (SystemParametersInfo(SPI_GETSCREENREADER, 0, ref screenReaderFlag, 0) && screenReaderFlag)
+                {
+                    active = true;
+                }
+            }
         }
         catch
         {
         }
 
-        return false;
+        _cachedExternalScreenReaderActive = active;
+        _screenReaderCacheTicks = now;
+        return active;
     }
 
     /// <summary>
