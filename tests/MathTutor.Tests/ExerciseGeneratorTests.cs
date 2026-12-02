@@ -1867,4 +1867,35 @@ public class ExerciseGeneratorTests
         Assert.Contains("céntimos", peruDec.StandardInstruction, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact]
+    public void GenerateExercisesForTopic_AssignsStableIdsAndPreventsDuplicatePointsOnReplay()
+    {
+        var generator = new ExerciseGenerator();
+        var adaptive = new AdaptiveEngine();
+        var profile = new UserProfile { Age = 7 };
+
+        var run1 = generator.GenerateExercisesForTopic("elem_addition_01", profile, 3, new Random(1));
+        var run2 = generator.GenerateExercisesForTopic("elem_addition_01", profile, 3, new Random(2));
+
+        Assert.Equal(run1.Select(e => e.Id), run2.Select(e => e.Id));
+
+        adaptive.RecordAttempt(profile, run1[0], isCorrect: true, attemptCount: 1);
+        int pointsAfterFirst = profile.PointsTotal;
+        adaptive.RecordAttempt(profile, run2[0], isCorrect: true, attemptCount: 1);
+
+        Assert.Equal(pointsAfterFirst, profile.PointsTotal);
+        Assert.Single(profile.CompletedExerciseIds);
+    }
+
+    [Fact]
+    public void PedagogicalTopic_ExposesStageLabelForAllAcademicLevels()
+    {
+        foreach (var level in Enum.GetValues<AcademicLevel>())
+        {
+            var topic = new PedagogicalTopic { Level = level };
+            Assert.False(string.IsNullOrWhiteSpace(topic.StageLabel));
+            Assert.NotEqual("General", topic.StageLabel);
+        }
+    }
+
 }

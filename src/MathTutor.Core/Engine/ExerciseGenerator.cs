@@ -3358,6 +3358,7 @@ public class ExerciseGenerator
                 _ => GenerateCountingExercise(profile, rng)
             };
 
+            ex.Id = $"gen_{topicId}_{ex.GameType}_{i + 1}";
             ShuffleOptions(ex, rng);
             list.Add(ex);
         }
