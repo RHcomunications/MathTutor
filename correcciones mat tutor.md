@@ -1102,3 +1102,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 23. Umbrales de simplificación por edad coherentes en secundaria, preparatoria y programación
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs`, `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se reemplazaron los umbrales muertos `Age <= 8` en los 31 generadores de secundaria (`Age <= 11/12/13`), preparatoria (`Age <= 14/15`) y programación (`Age <= 12`) para alinearlos con el nivel educativo de cada tema.
+
+#### Bug 24. Artículo gramatical correcto para el comercio regional
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`GenerateSignedNumbersExercise`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se agregó `WithStoreArticle` para seleccionar `"la"` o `"el"` según el nombre del comercio del perfil regional, eliminando la construcción `"el/la {store}"`.

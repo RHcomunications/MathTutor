@@ -1788,4 +1788,17 @@ public class ExerciseGeneratorTests
         }
     }
 
+    [Fact]
+    public void GenerateSignedNumbersExercise_UsesProperStoreArticleWithoutSlash()
+    {
+        var generator = new ExerciseGenerator();
+        foreach (var region in Enum.GetValues<RegionalContext>())
+        {
+            var profile = new UserProfile { Age = 12, Region = region, CurrentLevel = AcademicLevel.SecondaryFirstGrade };
+            var ex = generator.GenerateSignedNumbersExercise(profile, new Random(1));
+            Assert.DoesNotContain("el/la", ex.StandardInstruction);
+            Assert.DoesNotContain("el/la", ex.ExplanationOfSuccess);
+        }
+    }
+
 }

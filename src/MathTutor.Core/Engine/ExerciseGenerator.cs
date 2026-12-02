@@ -992,6 +992,7 @@ public class ExerciseGenerator
         string currency = profile.CurrencyName;
         string symbol = profile.CurrencySymbol;
         string store = profile.StoreName;
+        string storeWithArticle = WithStoreArticle(store);
 
         var ex = new Exercise
         {
@@ -1002,12 +1003,12 @@ public class ExerciseGenerator
             TargetAgeMax = 14,
             Level = AcademicLevel.SecondaryFirstGrade,
             ExpectedResult = finalBalance,
-            StandardInstruction = $"En el/la {store} de la esquina tenías {symbol}{initialBalance} {currency} a favor (+{initialBalance}). Compraste mercancía por {symbol}{debt} {currency} que quedaste a deber (-{debt}). Al registrar (+{initialBalance}) + (-{debt}), ¿cuál es tu saldo final?",
+            StandardInstruction = $"En {storeWithArticle} de la esquina tenías {symbol}{initialBalance} {currency} a favor (+{initialBalance}). Compraste mercancía por {symbol}{debt} {currency} que quedaste a deber (-{debt}). Al registrar (+{initialBalance}) + (-{debt}), ¿cuál es tu saldo final?",
             SimplifiedInstruction = $"Tenías {initialBalance} {currency} y gastaste {debt} {currency}. Quedaste debiendo. ¿Cuál es tu saldo final?",
             ScreenReaderDescription = $"Operación con números enteros con signo: positivo {initialBalance} más negativo {debt}. Sigue la flecha sobre la recta numérica para hallar el saldo.",
             FirstHint = $"Como la deuda ({debt}) es mayor que tu saldo inicial ({initialBalance}), tu resultado será un número negativo.",
             SecondHintDetailed = $"(+{initialBalance}) - {debt} = {finalBalance}. Tienes una deuda de {Math.Abs(finalBalance)} {currency}.",
-            ExplanationOfSuccess = $"¡Excelente! (+{initialBalance}) + (-{debt}) = {finalBalance}. Un saldo de {finalBalance} significa que debes {Math.Abs(finalBalance)} {currency} en el/la {store}."
+            ExplanationOfSuccess = $"¡Excelente! (+{initialBalance}) + (-{debt}) = {finalBalance}. Un saldo de {finalBalance} significa que debes {Math.Abs(finalBalance)} {currency} en {storeWithArticle}."
         };
 
         ex.ItemsGroupA.Add(new ManipulableItem
@@ -1032,6 +1033,17 @@ public class ExerciseGenerator
 
         BuildOptions(ex, finalBalance, min: finalBalance - 3, max: finalBalance + 3, unitLabel: currency, rng);
         return ex;
+    }
+
+    private static string WithStoreArticle(string store)
+    {
+        string s = store.Trim();
+        if (s.StartsWith("el ", StringComparison.OrdinalIgnoreCase) ||
+            s.StartsWith("la ", StringComparison.OrdinalIgnoreCase))
+            return s;
+
+        bool isFeminine = s.EndsWith('a') || s.Contains("tiend", StringComparison.OrdinalIgnoreCase);
+        return isFeminine ? $"la {s}" : $"el {s}";
     }
 
     /// <summary>
