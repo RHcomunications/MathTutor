@@ -1106,3 +1106,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 24. Artículo gramatical correcto para el comercio regional
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`GenerateSignedNumbersExercise`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se agregó `WithStoreArticle` para seleccionar `"la"` o `"el"` según el nombre del comercio del perfil regional, eliminando la construcción `"el/la {store}"`.
+
+#### Bug 25. Consistencia entre texto visual y locución de estrellas al repetir una misión
+- **Componente / Archivo:** `src/MathTutor.Core/Services/RewardService.cs`, `src/MathTutor.WinUI/MainWindow.xaml.cs`, `tests/MathTutor.Tests/RewardServiceTests.cs`.
+- **Corrección:** Se centralizó la composición del resumen de estrellas en `RewardService.FormatMissionStarsSummary` y se aplicó en todas las ramas de `MainWindow.OnMissionCompleted` (incluyendo fin de etapa y transición de ciclo) para anunciar la mejor calificación guardada al repetir una misión.

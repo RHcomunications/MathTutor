@@ -2,6 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using MathTutor.Core.Engine;
 using MathTutor.Core.Models;
+using MathTutor.Core.Services;
 using MathTutor.WinUI.Navigation;
 using MathTutor.WinUI.Services;
 using MathTutor.WinUI.Views;
@@ -359,11 +360,13 @@ public sealed partial class MainWindow : Window
             Foreground = textBrush,
             FontSize = baseFontSize
         });
+        int bestStars = _acc.CurrentProfile.LessonStarRatings.GetValueOrDefault(topic.Id);
+        string visualStarsSummary = RewardService.FormatMissionStarsSummary(firstCompletion, earnedStars, bestStars, forSpeech: false);
+        string spokenStarsSummary = RewardService.FormatMissionStarsSummary(firstCompletion, earnedStars, bestStars, forSpeech: true);
+
         content.Children.Add(new TextBlock
         {
-            Text = firstCompletion
-                ? $"Ganaste {earnedStars} de 3 estrellas"
-                : $"Mejor calificación en esta misión: {_acc.CurrentProfile.LessonStarRatings.GetValueOrDefault(topic.Id)} de 3 estrellas",
+            Text = visualStarsSummary,
             TextWrapping = TextWrapping.Wrap,
             Foreground = successBrush,
             FontSize = subHeaderFontSize,
@@ -402,11 +405,9 @@ public sealed partial class MainWindow : Window
 
         string spoken = nextTopic is not null
             ? isCycleTransition
-                ? $"¡Misión Superada! Has concluido con honores la etapa de {currentLevelName}. Ganaste {earnedStars} de 3 estrellas. ¡Próxima gran aventura: {nextLevelName}! Presiona Enter para comenzar {nextTopic.Title} o Escape para volver al mapa."
-                : (firstCompletion
-                    ? $"¡Misión Superada: {topic.Title}! Ganaste {earnedStars} de 3 estrellas. Siguiente misión: {nextTopic.Title}. Presiona Enter para jugar la siguiente misión o Escape para volver al mapa."
-                    : $"¡Misión Superada: {topic.Title}! Tu mejor calificación es {_acc.CurrentProfile.LessonStarRatings.GetValueOrDefault(topic.Id)} de 3 estrellas. Siguiente misión: {nextTopic.Title}. Presiona Enter para jugar la siguiente misión o Escape para volver al mapa.")
-            : $"¡Misión Superada: {topic.Title}! Ganaste {earnedStars} de 3 estrellas. Completaste todas las misiones de esta etapa. Presiona Enter o Escape para volver al mapa.";
+                ? $"¡Misión Superada! Has concluido con honores la etapa de {currentLevelName}. {spokenStarsSummary}. ¡Próxima gran aventura: {nextLevelName}! Presiona Enter para comenzar {nextTopic.Title} o Escape para volver al mapa."
+                : $"¡Misión Superada: {topic.Title}! {spokenStarsSummary}. Siguiente misión: {nextTopic.Title}. Presiona Enter para jugar la siguiente misión o Escape para volver al mapa."
+            : $"¡Misión Superada: {topic.Title}! {spokenStarsSummary}. Completaste todas las misiones de esta etapa. Presiona Enter o Escape para volver al mapa.";
         _missionDialogMessage = spoken;
 
         void AnnounceInDialog()

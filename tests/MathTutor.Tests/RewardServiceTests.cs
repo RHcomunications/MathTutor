@@ -150,4 +150,12 @@ public class RewardServiceTests
         Assert.Equal("1 acierto seguido", AdaptiveEngine.FormatStreakLabel(1));
         Assert.Equal("5 aciertos seguidos", AdaptiveEngine.FormatStreakLabel(5));
     }
+
+    [Fact]
+    public void FormatMissionStarsSummary_DistinguishesFirstCompletionFromReplay()
+    {
+        Assert.Equal("Ganaste 2 de 3 estrellas", RewardService.FormatMissionStarsSummary(true, 2, 2, forSpeech: true));
+        Assert.Equal("Tu mejor calificación es 3 de 3 estrellas", RewardService.FormatMissionStarsSummary(false, 1, 3, forSpeech: true));
+        Assert.Equal("Mejor calificación en esta misión: 3 de 3 estrellas", RewardService.FormatMissionStarsSummary(false, 1, 3, forSpeech: false));
+    }
 }

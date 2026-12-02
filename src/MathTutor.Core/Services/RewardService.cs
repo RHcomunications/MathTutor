@@ -1456,4 +1456,11 @@ new()
 
     public static string FormatStationCompletedStatus(int starsEarned) =>
         $"⭐ ¡Estación Completada con Éxito! ({FormatStarsCount(starsEarned)})";
+
+    public static string FormatMissionStarsSummary(bool firstCompletion, int earnedStars, int bestStars, bool forSpeech = false) =>
+        firstCompletion
+            ? $"Ganaste {earnedStars} de 3 estrellas"
+            : forSpeech
+                ? $"Tu mejor calificación es {bestStars} de 3 estrellas"
+                : $"Mejor calificación en esta misión: {bestStars} de 3 estrellas";
 }
