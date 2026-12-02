@@ -1218,6 +1218,12 @@ public class ExerciseGeneratorTests
 
         Assert.Equal(2, first.Count);
         Assert.Equal(first.Select(o => o.Id), second.Select(o => o.Id));
+
+        // Etiquetas compuestas solo por '-' o '+' no deben lanzar excepción.
+        exercise.Options[1].Label = "-";
+        exercise.Options[2].Label = "+";
+        var withSignOnly = _adaptive.GetAdaptedOptions(exercise, profile);
+        Assert.Equal(2, withSignOnly.Count);
     }
 
     [Fact]

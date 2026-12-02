@@ -236,13 +236,16 @@ public class AdaptiveEngine
             var distractors = exercise.Options.Where(o => !o.IsCorrect).ToList();
             bool valuesAreMagnitudes = exercise.GameType != GamePlayType.FractionEquivalence
                 && exercise.Options.All(o =>
-                    string.IsNullOrWhiteSpace(o.Label)
-                    || char.IsDigit(o.Label.TrimStart('-', '+')[0]));
+                {
+                    if (string.IsNullOrWhiteSpace(o.Label)) return true;
+                    string trimmed = o.Label.TrimStart('-', '+');
+                    return trimmed.Length > 0 && char.IsDigit(trimmed[0]);
+                });
 
             var distractor = valuesAreMagnitudes
                 ? distractors.OrderBy(o => Math.Abs(o.Value - correct.Value)).FirstOrDefault()
                 : distractors.Count > 0
-                    ? distractors[Math.Abs((exercise.Id ?? string.Empty).GetHashCode()) % distractors.Count]
+                    ? distractors[(exercise.Id ?? string.Empty).Sum(c => (int)c) % distractors.Count]
                     : null;
 
             var reduced = new List<ExerciseOption>(2);
