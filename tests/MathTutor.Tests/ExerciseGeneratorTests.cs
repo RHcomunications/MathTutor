@@ -1201,6 +1201,26 @@ public class ExerciseGeneratorTests
     }
 
     [Fact]
+    public void GetAdaptedOptions_SemanticOptions_UsesDeterministicDistractor()
+    {
+        var profile = new UserProfile { Age = 9, Disability = DisabilityType.Intellectual };
+        var exercise = new Exercise
+        {
+            Id = "sem_test_2",
+            GameType = GamePlayType.GeometryAnglesClassification
+        };
+        exercise.Options.Add(new ExerciseOption { Id = "a", Label = "Ángulo agudo", Value = 1, IsCorrect = true });
+        exercise.Options.Add(new ExerciseOption { Id = "b", Label = "Ángulo recto", Value = 2, IsCorrect = false });
+        exercise.Options.Add(new ExerciseOption { Id = "c", Label = "Ángulo obtuso", Value = 3, IsCorrect = false });
+
+        var first = _adaptive.GetAdaptedOptions(exercise, profile);
+        var second = _adaptive.GetAdaptedOptions(exercise, profile);
+
+        Assert.Equal(2, first.Count);
+        Assert.Equal(first.Select(o => o.Id), second.Select(o => o.Id));
+    }
+
+    [Fact]
     public void AllCurriculumTopicExercises_HaveSoundOptionSets()
     {
         var profile = new UserProfile { Age = 14, CurrentLevel = AcademicLevel.HighSchoolSecondGrade };

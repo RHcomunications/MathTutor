@@ -230,13 +230,20 @@ public class AdaptiveEngine
                 return exercise.Options;
             }
 
-            // El distractor más cercano al resultado es el más informativo
-            // (obliga a discriminar) y evita que la opción reducida sea siempre
-            // la primera de la lista original.
-            var distractor = exercise.Options
-                .Where(o => !o.IsCorrect)
-                .OrderBy(o => Math.Abs(o.Value - correct.Value))
-                .FirstOrDefault();
+            // El distractor más cercano al resultado es el más informativo cuando
+            // las opciones representan magnitudes numéricas; si Value es semántico
+            // (p. ej. Sí/No o clasificaciones), se selecciona de forma determinista por ejercicio.
+            var distractors = exercise.Options.Where(o => !o.IsCorrect).ToList();
+            bool valuesAreMagnitudes = exercise.GameType != GamePlayType.FractionEquivalence
+                && exercise.Options.All(o =>
+                    string.IsNullOrWhiteSpace(o.Label)
+                    || char.IsDigit(o.Label.TrimStart('-', '+')[0]));
+
+            var distractor = valuesAreMagnitudes
+                ? distractors.OrderBy(o => Math.Abs(o.Value - correct.Value)).FirstOrDefault()
+                : distractors.Count > 0
+                    ? distractors[Math.Abs((exercise.Id ?? string.Empty).GetHashCode()) % distractors.Count]
+                    : null;
 
             var reduced = new List<ExerciseOption>(2);
             foreach (var source in exercise.Options

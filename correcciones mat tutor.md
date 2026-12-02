@@ -1074,3 +1074,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 16. Límite superior de `total` en `GenerateSubtractionExercise`
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`GenerateSubtractionExercise`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se ajustó el límite superior exclusivo de `rng.Next` de `max + 2` a `max + 1` para garantizar que `total` nunca exceda `max` del rango objetivo del perfil.
+
+#### Bug 17. Selección de distractor en opciones semánticas (no magnitudes)
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/AdaptiveEngine.cs` (`GetAdaptedOptions`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se verifica si las opciones representan magnitudes numéricas antes de ordenar por `Math.Abs(o.Value - correct.Value)`; para opciones semánticas se selecciona el distractor de forma determinista usando la identidad del ejercicio.
