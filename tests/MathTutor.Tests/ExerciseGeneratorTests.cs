@@ -1740,4 +1740,19 @@ public class ExerciseGeneratorTests
         Assert.Contains(results, ex => ex.ExpectedResult == 2 && ex.Options.Single(o => o.Id == "opt_no").IsCorrect);
     }
 
+    [Fact]
+    public void GenerateAnglesExercise_DoesNotRevealExpectedMeasureInQuestion()
+    {
+        var generator = new ExerciseGenerator();
+        var profile = new UserProfile { Age = 10, CurrentLevel = AcademicLevel.MiddleElementary };
+
+        for (int i = 0; i < 40; i++)
+        {
+            var ex = generator.GenerateAnglesExercise(profile, new Random(i));
+            Assert.DoesNotContain(ex.ExpectedResult.ToString(), ex.StandardInstruction);
+            Assert.DoesNotContain(ex.ExpectedResult.ToString(), ex.SimplifiedInstruction);
+            Assert.Contains(ex.Options, o => o.IsCorrect && o.Value == ex.ExpectedResult);
+        }
+    }
+
 }

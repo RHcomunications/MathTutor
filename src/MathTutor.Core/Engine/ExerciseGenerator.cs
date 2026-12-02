@@ -3562,11 +3562,18 @@ public class ExerciseGenerator
                 expected = acuteValues[rng.Next(acuteValues.Length)];
                 typeLabel = "Ángulo Agudo";
                 emoji = "🔺";
-                standardDesc = $"Un haz de luz estelar forma una abertura cerrada y afilada de {expected} grados. Como mide menos de 90°, ¿cuántos grados mide esta abertura?";
-                simplifiedDesc = $"El haz de luz mide {expected} grados (es menor a 90 grados). ¿Cuánto mide?";
-                screenDesc = $"Una abertura aguda de {expected} grados en punta.";
+                string acuteClue = expected switch
+                {
+                    30 => "la tercera parte de un ángulo recto (90° ÷ 3)",
+                    45 => "la mitad de un ángulo recto (90° ÷ 2)",
+                    60 => "un ángulo recto menos 30 grados (90° - 30°)",
+                    _ => "un ángulo recto menos 15 grados (90° - 15°)"
+                };
+                standardDesc = $"Un haz de luz estelar forma una abertura aguda equivalente a {acuteClue}. ¿Cuántos grados mide este ángulo agudo?";
+                simplifiedDesc = $"Este ángulo agudo mide {acuteClue}. ¿Cuántos grados son?";
+                screenDesc = "Una abertura aguda en punta menor a 90 grados.";
                 firstHint = "Es un ángulo agudo porque mide menos de 90 grados.";
-                secondHint = $"La abertura afilada mide {expected} grados.";
+                secondHint = $"Calcula {acuteClue}: el resultado es {expected} grados.";
                 successMsg = $"¡Exacto! Mide {expected} grados y es un ángulo agudo menor a 90°.";
                 break;
 
@@ -3575,11 +3582,18 @@ public class ExerciseGenerator
                 expected = obtuseValues[rng.Next(obtuseValues.Length)];
                 typeLabel = "Ángulo Obtuso";
                 emoji = "🪭";
-                standardDesc = $"Un alerón solar se abrió ampliamente formando una abertura de {expected} grados. Como es mayor a 90° pero menor a 180°, ¿cuántos grados mide este ángulo obtuso?";
-                simplifiedDesc = $"El alerón está muy abierto y mide {expected} grados. ¿Cuánto mide?";
-                screenDesc = $"Una abertura obtusa amplia de {expected} grados.";
+                string obtuseClue = expected switch
+                {
+                    105 => "un ángulo recto más 15 grados (90° + 15°)",
+                    120 => "un ángulo recto más 30 grados (90° + 30°)",
+                    135 => "un ángulo recto más medio ángulo recto (90° + 45°)",
+                    _ => "un ángulo llano menos 30 grados (180° - 30°)"
+                };
+                standardDesc = $"Un alerón solar se abrió ampliamente formando un ángulo obtuso equivalente a {obtuseClue}. ¿Cuántos grados mide este ángulo?";
+                simplifiedDesc = $"Este ángulo obtuso mide {obtuseClue}. ¿Cuántos grados son?";
+                screenDesc = "Una abertura obtusa amplia mayor a 90 grados y menor a 180 grados.";
                 firstHint = "Es un ángulo obtuso porque supera los 90 grados de una esquina recta.";
-                secondHint = $"El ángulo abierto mide {expected} grados.";
+                secondHint = $"Calcula {obtuseClue}: el resultado es {expected} grados.";
                 successMsg = $"¡Muy bien! Mide {expected} grados y es un ángulo obtuso.";
                 break;
 

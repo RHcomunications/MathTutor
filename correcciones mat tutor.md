@@ -1090,3 +1090,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 20. Alternancia de casos equivalentes y no equivalentes en fracciones
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`GenerateFractionEquivalenceExercise`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se agregaron pares de fracciones no equivalentes con respuesta correcta `"No"` (`ExpectedResult = 2`) y pistas/retroalimentación específicas mediante comparación en cruz.
+
+#### Bug 21. Enunciados de ángulos agudos y obtusos sin revelar la respuesta
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs` (`GenerateAnglesExercise`), `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se re-redactaron los modos 1 (agudo) y 2 (obtuso) para plantear el cálculo respecto a 90° o 180° sin incluir la medida esperada en el enunciado ni en la descripción accesible.
