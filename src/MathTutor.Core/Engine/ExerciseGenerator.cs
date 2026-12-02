@@ -3405,7 +3405,7 @@ public class ExerciseGenerator
     private static string SingularizeUnit(string unidad)
     {
         string trimmed = unidad.Trim();
-        if (trimmed is "°" or "%" or "m" or "cm" or "m²" or "m³" or "x" or "(exponente)" or "en X" or "señal")
+        if (trimmed is "°" or "%" or "m" or "cm" or "m²" or "m³" or "m/s" or "x" or "(exponente)" or "en X" or "señal")
             return trimmed;
 
         if (trimmed.Equals("partes tomadas", StringComparison.Ordinal))
@@ -3433,6 +3433,7 @@ public class ExerciseGenerator
     {
         "soles" => "sol",
         "dólares" => "dólar",
+        "decibeles" => "decibel",
         "cristales" => "cristal",
         "peces" => "pez",
         "lápices" => "lápiz",

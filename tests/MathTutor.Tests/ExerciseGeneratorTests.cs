@@ -1706,6 +1706,8 @@ public class ExerciseGeneratorTests
         Assert.Equal("1 parte tomada", ExerciseGenerator.Pluralize(1, "partes tomadas"));
         Assert.Equal("1 gema", ExerciseGenerator.Pluralize(1, "gemas"));
         Assert.Equal("1 sol", ExerciseGenerator.Pluralize(1, "soles"));
+        Assert.Equal("1 decibel", ExerciseGenerator.Pluralize(1, "decibeles"));
+        Assert.Equal("1 m/s", ExerciseGenerator.Pluralize(1, "m/s"));
         Assert.Equal("1 pez", ExerciseGenerator.Pluralize(1, "peces"));
         Assert.Equal("1 manzana roja", ExerciseGenerator.Pluralize(1, "manzanas rojas"));
         Assert.Equal("2 manzanas", ExerciseGenerator.Pluralize(2, "manzanas"));
