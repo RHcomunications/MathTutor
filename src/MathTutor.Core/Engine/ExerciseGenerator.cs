@@ -3729,6 +3729,8 @@ public class ExerciseGenerator
     {
         rng ??= Random.Shared;
         bool isSimplified = (profile.HasDisability(DisabilityType.Intellectual) || profile.Age <= 7);
+        string currency = profile.CurrencyName;
+        string symbol = profile.CurrencySymbol;
 
         int mode = rng.Next(3);
         int expected;
@@ -3745,39 +3747,39 @@ public class ExerciseGenerator
             int c5 = rng.Next(1, isSimplified ? 3 : 4);
             int c1 = rng.Next(1, isSimplified ? 4 : 6);
             expected = (c5 * 5) + c1;
-            title = $"Contando Monedas: {c5} de $5 y {c1} de $1";
-            stdDesc = $"En el monedero hay {c5} moneda(s) de $5 pesos y {c1} moneda(s) de $1 peso. ¿Cuánto dinero hay en total en pesos?";
-            simDesc = $"Tienes {c5} moneda(s) de $5 y {c1} de $1. ¿Cuánto dinero suma en total?";
-            scrDesc = $"{c5} monedas de 5 pesos y {c1} monedas de 1 peso sobre el mostrador.";
-            hint1 = $"Primero multiplica las de $5: {c5} × 5 = {c5 * 5}.";
-            hint2 = $"Luego suma las de $1: {c5 * 5} + {c1} = {expected} pesos.";
-            success = $"¡Excelente! Tienes exactamente {expected} pesos.";
+            title = $"Contando Monedas: {c5} de {symbol}5 y {c1} de {symbol}1";
+            stdDesc = $"En el monedero hay {c5} moneda(s) de {symbol}5 y {c1} moneda(s) de {symbol}1. ¿Cuánto dinero hay en total en {currency}?";
+            simDesc = $"Tienes {c5} moneda(s) de {symbol}5 y {c1} de {symbol}1. ¿Cuánto dinero suma en total?";
+            scrDesc = $"{c5} monedas de {symbol}5 y {c1} monedas de {symbol}1 ({currency}) sobre el mostrador.";
+            hint1 = $"Primero multiplica las de {symbol}5: {c5} × 5 = {c5 * 5}.";
+            hint2 = $"Luego suma las de {symbol}1: {c5 * 5} + {c1} = {expected} {currency}.";
+            success = $"¡Excelente! Tienes exactamente {expected} {currency}.";
         }
         else if (mode == 1) // Cambio
         {
             int price = isSimplified ? rng.Next(4, 9) : rng.Next(6, 17);
             int payment = price <= 10 ? 10 : 20;
             expected = payment - price;
-            title = $"Calculando Cambio de una Compra de ${price}";
-            stdDesc = $"Compras un producto que cuesta ${price} pesos y pagas con una denominación de ${payment} pesos. ¿Cuánto te deben devolver de cambio?";
-            simDesc = $"Cuesta ${price} y pagas con ${payment}. Resta {payment} menos {price}. ¿Cuánto sobra?";
-            scrDesc = $"Un objeto con precio de {price} pesos y un pago de {payment} pesos.";
+            title = $"Calculando Cambio de una Compra de {symbol}{price}";
+            stdDesc = $"Compras un producto que cuesta {symbol}{price} {currency} y pagas con una denominación de {symbol}{payment} {currency}. ¿Cuánto te deben devolver de cambio?";
+            simDesc = $"Cuesta {symbol}{price} y pagas con {symbol}{payment}. Resta {payment} menos {price}. ¿Cuánto sobra?";
+            scrDesc = $"Un objeto con precio de {price} {currency} y un pago de {payment} {currency}.";
             hint1 = $"Resta el costo del dinero entregado: {payment} - {price}.";
-            hint2 = $"{payment} menos {price} da {expected} pesos de cambio.";
-            success = $"¡Muy bien! Te deben devolver {expected} pesos de cambio.";
+            hint2 = $"{payment} menos {price} da {expected} {currency} de cambio.";
+            success = $"¡Muy bien! Te deben devolver {expected} {currency} de cambio.";
         }
         else // Cuánto falta
         {
             int total = isSimplified ? rng.Next(8, 15) : rng.Next(12, 25);
             int have = isSimplified ? rng.Next(3, 7) : rng.Next(5, 12);
             expected = total - have;
-            title = $"¿Cuánto Falta para Alcanzar ${total}?";
-            stdDesc = $"Deseas comprar un artículo de ${total} pesos y tienes ahorrados ${have} pesos. ¿Cuántos pesos te faltan para poder comprarlo?";
-            simDesc = $"Cuesta ${total} y tienes ${have}. Resta {total} menos {have}. ¿Cuánto te falta?";
-            scrDesc = $"Meta de ahorro de {total} pesos con {have} pesos reunidos.";
+            title = $"¿Cuánto Falta para Alcanzar {symbol}{total}?";
+            stdDesc = $"Deseas comprar un artículo de {symbol}{total} {currency} y tienes ahorrados {symbol}{have} {currency}. ¿Cuántos {currency} te faltan para poder comprarlo?";
+            simDesc = $"Cuesta {symbol}{total} y tienes {symbol}{have}. Resta {total} menos {have}. ¿Cuánto te falta?";
+            scrDesc = $"Meta de ahorro de {total} {currency} con {have} {currency} reunidos.";
             hint1 = $"Resta lo que tienes de lo que cuesta: {total} - {have}.";
-            hint2 = $"{total} menos {have} son {expected} pesos.";
-            success = $"¡Exacto! Te faltan {expected} pesos para completar la compra.";
+            hint2 = $"{total} menos {have} son {expected} {currency}.";
+            success = $"¡Exacto! Te faltan {expected} {currency} para completar la compra.";
         }
 
         var ex = new Exercise
@@ -3810,7 +3812,7 @@ public class ExerciseGenerator
             MusicalPitchHz = PentatonicScaleHz[mode % PentatonicScaleHz.Length]
         });
 
-        BuildOptions(ex, expected, min: Math.Max(1, expected - 5), max: expected + 8, unitLabel: "pesos", rng);
+        BuildOptions(ex, expected, min: Math.Max(1, expected - 5), max: expected + 8, unitLabel: currency, rng);
         return ex;
     }
 

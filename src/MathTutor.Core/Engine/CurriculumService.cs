@@ -251,7 +251,8 @@ public class CurriculumService
     {
         if (count <= 0) return new List<Exercise>();
 
-        bool isMonetaryTopic = topic.Id is "elem_decimals_01"
+        bool isMonetaryTopic = topic.Id is "elem_money_currency_01"
+            or "elem_decimals_01"
             or "elem_proportion_01"
             or "sec_signed_numbers_01"
             or "sec_linear_equations_01"

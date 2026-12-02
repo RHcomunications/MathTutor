@@ -1034,3 +1034,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 6. Etiqueta precisa de racha como aciertos seguidos
 - **Componente / Archivo:** `src/MathTutor.Core/Engine/AdaptiveEngine.cs`, `src/MathTutor.WinUI/Views/MenuPage.xaml`, `src/MathTutor.WinUI/Views/MenuPage.xaml.cs`, `tests/MathTutor.Tests/RewardServiceTests.cs`.
 - **Corrección:** Se agregó `AdaptiveEngine.FormatStreakLabel` y se actualizó la etiqueta accesible de racha en `MenuPage.xaml` y `MenuPage.xaml.cs` a `"N aciertos seguidos"` / `"1 acierto seguido"` en lugar de `"días de racha"`.
+
+#### Bug 7. Regionalización de moneda en el tema de dinero (`elem_money_currency_01`)
+- **Componente / Archivo:** `src/MathTutor.Core/Engine/ExerciseGenerator.cs`, `src/MathTutor.Core/Engine/CurriculumService.cs`, `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
+- **Corrección:** Se parametrizó `GenerateMoneyCurrencyExercise` con `profile.CurrencyName` y `profile.CurrencySymbol` (incluyendo `unitLabel`), y se agregó `"elem_money_currency_01"` a `isMonetaryTopic` en `CurriculumService.GenerateAdaptiveExercises`.

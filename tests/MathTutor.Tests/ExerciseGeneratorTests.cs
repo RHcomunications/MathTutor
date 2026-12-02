@@ -1621,4 +1621,26 @@ public class ExerciseGeneratorTests
         }
     }
 
+    [Fact]
+    public void GenerateMoneyCurrencyExercise_UsesRegionalCurrencyForPeru()
+    {
+        var curriculum = new CurriculumService();
+        var topic = curriculum.GetAllTopics().First(t => t.Id == "elem_money_currency_01");
+        var profile = new UserProfile
+        {
+            Age = 7,
+            Region = RegionalContext.Peru,
+            CurrentLevel = AcademicLevel.EarlyElementary
+        };
+
+        var exercises = curriculum.GenerateAdaptiveExercises(topic, profile, count: 6);
+        Assert.NotEmpty(exercises);
+        foreach (var ex in exercises)
+        {
+            Assert.Contains("S/", ex.Title);
+            Assert.DoesNotContain("pesos", ex.StandardInstruction, StringComparison.OrdinalIgnoreCase);
+            Assert.All(ex.Options, o => Assert.Contains("soles", o.Label));
+        }
+    }
+
 }
