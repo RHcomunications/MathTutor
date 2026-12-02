@@ -282,8 +282,18 @@ public sealed partial class GamePage : Page
         if (sender is not Button btn || btn.Tag is not GameItemView view || _currentExercise is null)
             return;
 
-        if (_answerLocked || _countedItemKeys.Contains(view.Key))
+        if (_answerLocked)
             return;
+
+        if (_countedItemKeys.Contains(view.Key))
+        {
+            if (view.IsSymbolicAdvanced)
+            {
+                PlayItemCueOnce(view);
+                _acc.Announce(BuildSymbolicItemSpeech(view), speak: true);
+            }
+            return;
+        }
 
         _countedItemKeys.Add(view.Key);
         _countedItemsCount++;
@@ -304,10 +314,7 @@ public sealed partial class GamePage : Page
         string speech;
         if (view.IsSymbolicAdvanced)
         {
-            string desc = !string.IsNullOrWhiteSpace(view.Item.AccessibleDescription)
-                ? view.Item.AccessibleDescription
-                : view.Item.Name;
-            speech = $"{view.Item.Name}: {desc}.";
+            speech = BuildSymbolicItemSpeech(view);
         }
         else
         {
@@ -341,6 +348,14 @@ public sealed partial class GamePage : Page
         }
 
         _acc.Announce(speech, speak: true);
+    }
+
+    private static string BuildSymbolicItemSpeech(GameItemView view)
+    {
+        string desc = !string.IsNullOrWhiteSpace(view.Item.AccessibleDescription)
+            ? view.Item.AccessibleDescription
+            : view.Item.Name;
+        return $"{view.Item.Name}: {desc}.";
     }
 
     private void Item_GotFocus(object sender, RoutedEventArgs e)

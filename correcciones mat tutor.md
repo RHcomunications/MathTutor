@@ -1018,3 +1018,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 2. Rastreo de opciones incorrectas por Id estable en perfiles de opciones reducidas
 - **Componente / Archivo:** `src/MathTutor.WinUI/Views/GamePage.xaml.cs`, `tests/MathTutor.Tests/ExerciseGeneratorTests.cs`.
 - **Corrección:** Se cambió `_wrongOptions` de `HashSet<ExerciseOption>` (comparación por referencia) a `HashSet<string>` usando `option.Id`, y se actualizó la búsqueda del índice de foco tras error (`FindIndex(o => o.Id == option.Id)`). Así las marcas "✗", el guarda "Ya probaste esta opción" y el conteo de intentos sobreviven a los re-renderizados de `GetAdaptedOptions`.
+
+#### Bug 3. Repetición de anuncio descriptivo en manipulables simbólicos
+- **Componente / Archivo:** `src/MathTutor.WinUI/Views/GamePage.xaml.cs` (`Item_Click`).
+- **Corrección:** Se separó la verificación de `_answerLocked` y `_countedItemKeys.Contains(view.Key)`. Cuando un elemento simbólico (`view.IsSymbolicAdvanced`) ya fue contado y se vuelve a pulsar, se reproduce su pista sonora y se re-anuncia `{Name}: {AccessibleDescription}.` mediante `BuildSymbolicItemSpeech` sin alterar los contadores.
