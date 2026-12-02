@@ -533,6 +533,20 @@ public class ProfileStorageTests : IDisposable
         Assert.Equal(AdhdPresentation.Combined, profile.Support.AdhdPresentation);
     }
 
+    [Fact]
+    public void LogError_WritesExceptionDetailsToLogFile()
+    {
+        string logPath = _testFilePath + ".errors.log";
+        var ex = new InvalidOperationException("Fallo simulado de prueba");
+
+        ProfileStorageService.LogError(ex, logPath: logPath);
+
+        Assert.True(File.Exists(logPath));
+        string content = File.ReadAllText(logPath);
+        Assert.Contains("InvalidOperationException", content);
+        Assert.Contains("Fallo simulado de prueba", content);
+    }
+
     public void Dispose()
     {
         try

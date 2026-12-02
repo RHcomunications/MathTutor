@@ -21,6 +21,34 @@ public class ProfileStorageService
 
     public string DefaultFilePath { get; }
 
+    public static string DefaultErrorLogPath =>
+        Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "MathTutor",
+            "errors.log");
+
+    public static void LogError(Exception? ex, string? message = null, string? logPath = null)
+    {
+        try
+        {
+            string targetPath = string.IsNullOrWhiteSpace(logPath) ? DefaultErrorLogPath : logPath;
+            string? directory = Path.GetDirectoryName(targetPath);
+            if (!string.IsNullOrEmpty(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            string entry = $"[{DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss zzz}] {ex?.GetType().FullName ?? "Error"}: {ex?.Message ?? message ?? "Error desconocido"}{Environment.NewLine}{ex?.StackTrace}{Environment.NewLine}---{Environment.NewLine}";
+            lock (FileGate)
+            {
+                File.AppendAllText(targetPath, entry);
+            }
+        }
+        catch
+        {
+        }
+    }
+
     public ProfileStorageService(string? customPath = null)
     {
         if (!string.IsNullOrWhiteSpace(customPath))

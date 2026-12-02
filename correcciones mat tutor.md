@@ -1046,3 +1046,7 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 #### Bug 9. Requisito de estrellas en el desbloqueo de insignias de tema
 - **Componente / Archivo:** `src/MathTutor.Core/Services/RewardService.cs`, `tests/MathTutor.Tests/RewardServiceTests.cs`.
 - **Corrección:** Se exigió `profile.LessonStarRatings.GetValueOrDefault(b.AssociatedTopicId, 0) >= b.RequiredStars` además de `CompletedLessonIds.Contains(b.AssociatedTopicId)` para desbloquear insignias asociadas a un tema. Se actualizó y amplió la prueba en `RewardServiceTests`.
+
+#### Bug 10. Registro y notificación de excepciones no controladas
+- **Componente / Archivo:** `src/MathTutor.Core/Services/ProfileStorageService.cs`, `src/MathTutor.WinUI/App.xaml.cs`, `tests/MathTutor.Tests/ProfileStorageTests.cs`.
+- **Corrección:** Se agregó `ProfileStorageService.LogError` para escribir tipo, mensaje y pila en `LocalApplicationData\MathTutor\errors.log`. En `App_UnhandledException` se registra la excepción, se dejan pasar excepciones fatales (`OutOfMemoryException`, `AccessViolationException`) y en las recuperables se anuncia el error al usuario.
