@@ -1898,4 +1898,20 @@ public class ExerciseGeneratorTests
         }
     }
 
+    [Fact]
+    public void CuratedOptions_DoNotLeakExplanationParenthesesOnCorrectOption()
+    {
+        var curriculum = new CurriculumService();
+        foreach (var topic in curriculum.GetAllTopics())
+        {
+            foreach (var ex in topic.Exercises)
+            {
+                foreach (var opt in ex.Options.Where(o => o.IsCorrect))
+                {
+                    Assert.DoesNotContain("(", opt.Label);
+                }
+            }
+        }
+    }
+
 }

@@ -551,7 +551,7 @@ public class ExerciseGenerator
         {
             Id = "opt_yes",
             Value = 1,
-            Label = $"¡Sí! Son equivalentes ({eq.n1}/{eq.d1} = {eq.n2}/{eq.d2})",
+            Label = "¡Sí! Son equivalentes",
             IsCorrect = eq.isEquivalent,
             AccessibleKeyShortcut = "1",
             SpeechFeedback = eq.isEquivalent

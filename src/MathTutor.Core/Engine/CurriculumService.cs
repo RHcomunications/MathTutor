@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using MathTutor.Core.Models;
 
 namespace MathTutor.Core.Engine;
@@ -748,7 +748,7 @@ public class CurriculumService
             ExplanationOfSuccess = "¡Maravilloso! 4 + 3 = 7 y 3 + 4 = 7. El orden de los sumandos no cambia la suma. ¡Esa es la famosa Propiedad Conmutativa!"
         };
 
-        ex2.Options.Add(new ExerciseOption { Id = "opt1", Label = "7 (El mismo total)", Value = 7, IsCorrect = true, SpeechFeedback = "¡Magnífico! Siempre da 7 porque el orden no altera la suma.", AccessibleKeyShortcut = "1" });
+        ex2.Options.Add(new ExerciseOption { Id = "opt1", Label = "7", Value = 7, IsCorrect = true, SpeechFeedback = "¡Magnífico! Siempre da 7 porque el orden no altera la suma.", AccessibleKeyShortcut = "1" });
         ex2.Options.Add(new ExerciseOption { Id = "opt2", Label = "6", Value = 6, IsCorrect = false, SpeechFeedback = "Mmm, ¿seguro? Recuerda que son las mismas mariposas.", AccessibleKeyShortcut = "2" });
         ex2.Options.Add(new ExerciseOption { Id = "opt3", Label = "8", Value = 8, IsCorrect = false, SpeechFeedback = "No agregamos ninguna mariposa nueva.", AccessibleKeyShortcut = "3" });
 
@@ -949,7 +949,7 @@ public class CurriculumService
         }
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 pasos", Value = 5, IsCorrect = false, SpeechFeedback = "Falta sumar el último paso del salto.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "6 pasos (3 veces 2)", Value = 6, IsCorrect = true, SpeechFeedback = "¡Sensacional! 2 + 2 + 2 = 6. ¡Pensamiento algorítmico al 100%!", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "6 pasos", Value = 6, IsCorrect = true, SpeechFeedback = "¡Sensacional! 2 + 2 + 2 = 6. ¡Pensamiento algorítmico al 100%!", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "4 pasos", Value = 4, IsCorrect = false, SpeechFeedback = "Eso son solo 2 saltos. La ranita dio 3 saltos.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -1013,7 +1013,7 @@ public class CurriculumService
         }
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 manzanas", Value = 5, IsCorrect = false, SpeechFeedback = "Mmm, te falta una manzana. Recuerda que son 3 + 3.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "6 manzanas (2 × 3)", Value = 6, IsCorrect = true, SpeechFeedback = "¡Exacto! 2 veces 3 es igual a 6.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "6 manzanas", Value = 6, IsCorrect = true, SpeechFeedback = "¡Exacto! 2 veces 3 es igual a 6.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "7 manzanas", Value = 7, IsCorrect = false, SpeechFeedback = "Son solo 2 filas de 3, no agregamos de más.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -1140,7 +1140,7 @@ public class CurriculumService
         }
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "2 rebanadas", Value = 2, IsCorrect = false, SpeechFeedback = "No, se tomaron más de 2 rebanadas. Cuenta las tomadas.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "3 rebanadas (3/4)", Value = 3, IsCorrect = true, SpeechFeedback = "¡Magnífico! 3 rebanadas de 4. El numerador es 3.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "3 rebanadas", Value = 3, IsCorrect = true, SpeechFeedback = "¡Magnífico! 3 rebanadas de 4. El numerador es 3.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "4 rebanadas", Value = 4, IsCorrect = false, SpeechFeedback = "4 es el total de pedazos (el denominador), pero solo se comieron 3.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -1163,7 +1163,7 @@ public class CurriculumService
             ExplanationOfSuccess = "¡Exacto! 1/2 y 2/4 son fracciones equivalentes. Aunque los números cambien, el tamaño de chocolate comido es idéntico."
         };
 
-        ex2.Options.Add(new ExerciseOption { Id = "opt_yes", Label = "¡Sí! Son equivalentes (1/2 = 2/4)", Value = 1, IsCorrect = true, SpeechFeedback = "¡Exacto! Son fracciones equivalentes.", AccessibleKeyShortcut = "1" });
+        ex2.Options.Add(new ExerciseOption { Id = "opt_yes", Label = "¡Sí! Son equivalentes", Value = 1, IsCorrect = true, SpeechFeedback = "¡Exacto! Son fracciones equivalentes.", AccessibleKeyShortcut = "1" });
         ex2.Options.Add(new ExerciseOption { Id = "opt_no", Label = "No, uno comió más que el otro", Value = 2, IsCorrect = false, SpeechFeedback = "Aunque 4 pedazos son más pequeños, 2 de ellos hacen exactamente media barra.", AccessibleKeyShortcut = "2" });
 
         topic.Exercises.Add(ex2);
@@ -1274,7 +1274,7 @@ public class CurriculumService
         }
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "2 partes", Value = 2, IsCorrect = false, SpeechFeedback = "Eso solo sería el primer waffle entero. Falta el medio waffle extra.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "3 partes (3/2)", Value = 3, IsCorrect = true, SpeechFeedback = "¡Magnífico! 2 mitades del entero más 1 mitad extra son 3 mitades (3/2).", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "3 partes", Value = 3, IsCorrect = true, SpeechFeedback = "¡Magnífico! 2 mitades del entero más 1 mitad extra son 3 mitades (3/2).", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "4 partes", Value = 4, IsCorrect = false, SpeechFeedback = "Para 4 mitades necesitarías 2 waffles enteros completos.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -1325,9 +1325,9 @@ public class CurriculumService
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "coin_1", Name = "Moneda de $1.00", EmojiSymbol = "🪙", AccessibleDescription = "Moneda dorada de 1 peso (100 centavos)", OrderIndex = 1, MusicalPitchHz = Frequencies[0] });
         ex1.ItemsGroupB.Add(new ManipulableItem { Id = "coin_2", Name = "Moneda de $0.50", EmojiSymbol = "🥈", AccessibleDescription = "Moneda plateada de 50 centavos", OrderIndex = 2, MusicalPitchHz = Frequencies[2] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "120 centavos ($1.20)", Value = 120, IsCorrect = false, SpeechFeedback = "No, recuerda que la moneda plateada vale 50 centavos.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "150 centavos ($1.50)", Value = 150, IsCorrect = true, SpeechFeedback = "¡Magnífico! 100 + 50 = 150 centavos ($1.50).", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "200 centavos ($2.00)", Value = 200, IsCorrect = false, SpeechFeedback = "Para 200 centavos necesitarías dos monedas de un peso.", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "120 centavos", Value = 120, IsCorrect = false, SpeechFeedback = "No, recuerda que la moneda plateada vale 50 centavos.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "150 centavos", Value = 150, IsCorrect = true, SpeechFeedback = "¡Magnífico! 100 + 50 = 150 centavos ($1.50).", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "200 centavos", Value = 200, IsCorrect = false, SpeechFeedback = "Para 200 centavos necesitarías dos monedas de un peso.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
         return topic;
@@ -1387,8 +1387,8 @@ public class CurriculumService
             });
         }
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "6 cristales (como 2 × 3)", Value = 6, IsCorrect = false, SpeechFeedback = "¡Cuidado con la trampa! 2 × 3 es sumar 2 tres veces. En potencia multiplicas: 2 × 2 = 4, y 4 × 2 = 8.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "8 cristales (2³ = 2 × 2 × 2)", Value = 8, IsCorrect = true, SpeechFeedback = "¡Magnífico! 2 × 2 × 2 = 8. 2³ = 8.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "6 cristales", Value = 6, IsCorrect = false, SpeechFeedback = "¡Cuidado con la trampa! 2 × 3 es sumar 2 tres veces. En potencia multiplicas: 2 × 2 = 4, y 4 × 2 = 8.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "8 cristales", Value = 8, IsCorrect = true, SpeechFeedback = "¡Magnífico! 2 × 2 × 2 = 8. 2³ = 8.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "9 cristales", Value = 9, IsCorrect = false, SpeechFeedback = "9 es 3 × 3. Aquí multiplicamos doses: 2 × 2 × 2 = 8.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -1570,7 +1570,7 @@ public class CurriculumService
         }
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "2 baldosas por lado", Value = 2, IsCorrect = false, SpeechFeedback = "2 × 2 es 4 baldosas, no 9.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "3 baldosas por lado (√9 = 3)", Value = 3, IsCorrect = true, SpeechFeedback = "¡Exacto! 3 × 3 = 9. √9 = 3.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "3 baldosas por lado", Value = 3, IsCorrect = true, SpeechFeedback = "¡Exacto! 3 × 3 = 9. √9 = 3.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "4.5 baldosas", Value = 4, IsCorrect = false, SpeechFeedback = "No se divide entre 2. Buscamos un número que por sí mismo dé 9.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -1628,8 +1628,8 @@ public class CurriculumService
             MusicalPitchHz = Frequencies[3]
         });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "2 pasos (eje Y)", Value = 2, IsCorrect = false, SpeechFeedback = "2 es el segundo número (eje vertical Y). Buscamos el eje horizontal X.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "4 pasos (eje X)", Value = 4, IsCorrect = true, SpeechFeedback = "¡Correcto! El primer número es 4, correspondiente al eje horizontal X.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "2 pasos", Value = 2, IsCorrect = false, SpeechFeedback = "2 es el segundo número (eje vertical Y). Buscamos el eje horizontal X.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "4 pasos", Value = 4, IsCorrect = true, SpeechFeedback = "¡Correcto! El primer número es 4, correspondiente al eje horizontal X.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "6 pasos", Value = 6, IsCorrect = false, SpeechFeedback = "No sumamos los números; leemos el primer valor del par (4, 2).", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -1680,8 +1680,8 @@ public class CurriculumService
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "bal_1", Name = "Dinero propio (+5)", EmojiSymbol = "🪙", AccessibleDescription = "Monedas a favor de 5 pesos", OrderIndex = 1, MusicalPitchHz = Frequencies[0] });
         ex1.ItemsGroupB.Add(new ManipulableItem { Id = "debt_1", Name = "Cuenta fiada (-8)", EmojiSymbol = "🧾", AccessibleDescription = "Nota de deuda de 8 pesos", OrderIndex = 2, MusicalPitchHz = Frequencies[2] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "-3 pesos (debes 3)", Value = -3, IsCorrect = true, SpeechFeedback = "¡Correcto! 5 menos 8 es igual a -3 pesos.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "+3 pesos (te sobran 3)", Value = 3, IsCorrect = false, SpeechFeedback = "No te sobra dinero, gastaste más de lo que tenías.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "-3 pesos", Value = -3, IsCorrect = true, SpeechFeedback = "¡Correcto! 5 menos 8 es igual a -3 pesos.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "+3 pesos", Value = 3, IsCorrect = false, SpeechFeedback = "No te sobra dinero, gastaste más de lo que tenías.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "-13 pesos", Value = -13, IsCorrect = false, SpeechFeedback = "No se sumaron dos deudas; tus 5 pesos pagaron parte de los 8.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -1729,8 +1729,8 @@ public class CurriculumService
             ExplanationOfSuccess = "¡Magnífico! 3 × 2 = 6, y 4 + 6 = 10. Si sumaras primero 4 + 3 = 7 y luego multiplicaras daría 14, ¡lo cual es un error común que tú evitaste!"
         };
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "10 (correcto por jerarquía)", Value = 10, IsCorrect = true, SpeechFeedback = "¡Exacto! 3 × 2 = 6, y 4 + 6 = 10.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "14 (sumando primero)", Value = 14, IsCorrect = false, SpeechFeedback = "¡Cuidado! No sumes primero. La multiplicación tiene prioridad.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "10", Value = 10, IsCorrect = true, SpeechFeedback = "¡Exacto! 3 × 2 = 6, y 4 + 6 = 10.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "14", Value = 14, IsCorrect = false, SpeechFeedback = "¡Cuidado! No sumes primero. La multiplicación tiene prioridad.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "9", Value = 9, IsCorrect = false, SpeechFeedback = "Revisa los cálculos: primero 3 × 2 y luego suma 4.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -1884,8 +1884,8 @@ public class CurriculumService
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "exp_item_1", Name = "Potencia 2³", EmojiSymbol = "💎", AccessibleDescription = "Base 2 con exponente 3", OrderIndex = 1, MusicalPitchHz = Frequencies[0] });
         ex1.ItemsGroupB.Add(new ManipulableItem { Id = "exp_item_2", Name = "Potencia 2²", EmojiSymbol = "✨", AccessibleDescription = "Base 2 con exponente 2", OrderIndex = 2, MusicalPitchHz = Frequencies[2] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "Exponente 5 (2⁵)", Value = 5, IsCorrect = true, SpeechFeedback = "¡Magnífico! 3 + 2 = 5. El exponente es 5.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "Exponente 6 (2⁶)", Value = 6, IsCorrect = false, SpeechFeedback = "¡Cuidado! Los exponentes se suman, no se multiplican (3 + 2 = 5, no 3 × 2).", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "Exponente 5", Value = 5, IsCorrect = true, SpeechFeedback = "¡Magnífico! 3 + 2 = 5. El exponente es 5.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "Exponente 6", Value = 6, IsCorrect = false, SpeechFeedback = "¡Cuidado! Los exponentes se suman, no se multiplican (3 + 2 = 5, no 3 × 2).", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "Exponente 1", Value = 1, IsCorrect = false, SpeechFeedback = "No se restan los exponentes en la multiplicación; se suman.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -1934,7 +1934,7 @@ public class CurriculumService
         };
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5x", Value = 5, IsCorrect = false, SpeechFeedback = "Revisa la suma de 3 + 4.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "7x (coeficiente 7)", Value = 7, IsCorrect = true, SpeechFeedback = "¡Correcto! 3x + 4x = 7x.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "7x", Value = 7, IsCorrect = true, SpeechFeedback = "¡Correcto! 3x + 4x = 7x.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "14xy", Value = 14, IsCorrect = false, SpeechFeedback = "¡No! No se juntan las letras x con y. Se mantienen separadas.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2036,8 +2036,8 @@ public class CurriculumService
 
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "ramp_icon", Name = "Rampa accesible", EmojiSymbol = "📐", AccessibleDescription = "Rampa de hipotenusa 5 metros", OrderIndex = 1, MusicalPitchHz = Frequencies[3] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 metros de rampa (c = √25)", Value = 5, IsCorrect = true, SpeechFeedback = "¡Exacto! c = 5 metros. 3² + 4² = 5².", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "7 metros (sumando lados)", Value = 7, IsCorrect = false, SpeechFeedback = "¡Cuidado! No se suman directamente 3 + 4; se suman sus cuadrados y se saca raíz.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 metros de rampa", Value = 5, IsCorrect = true, SpeechFeedback = "¡Exacto! c = 5 metros. 3² + 4² = 5².", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "7 metros", Value = 7, IsCorrect = false, SpeechFeedback = "¡Cuidado! No se suman directamente 3 + 4; se suman sus cuadrados y se saca raíz.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "12 metros", Value = 12, IsCorrect = false, SpeechFeedback = "12 sería 3 × 4, pero buscamos la hipotenusa que es 5.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2087,8 +2087,8 @@ public class CurriculumService
 
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "garden_quad_item", Name = "Huerto 36m²", EmojiSymbol = "🟩", AccessibleDescription = "Huerto cuadrado de 36 metros cuadrados", OrderIndex = 1, MusicalPitchHz = Frequencies[1] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "6 metros (x = √36)", Value = 6, IsCorrect = true, SpeechFeedback = "¡Magnífico! 6 × 6 = 36. El lado mide 6 metros.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "18 metros (la mitad)", Value = 18, IsCorrect = false, SpeechFeedback = "No se divide entre 2; se busca la raíz cuadrada.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "6 metros", Value = 6, IsCorrect = true, SpeechFeedback = "¡Magnífico! 6 × 6 = 36. El lado mide 6 metros.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "18 metros", Value = 18, IsCorrect = false, SpeechFeedback = "No se divide entre 2; se busca la raíz cuadrada.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "12 metros", Value = 12, IsCorrect = false, SpeechFeedback = "12 × 12 sería 144, no 36. La respuesta correcta es 6.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2189,7 +2189,7 @@ public class CurriculumService
 
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "trig_antenna_item", Name = "Antena Soporte", EmojiSymbol = "📡", AccessibleDescription = "Soporte de antena con cateto opuesto de 3 metros", OrderIndex = 1, MusicalPitchHz = Frequencies[2] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "3 metros (sen θ = 3/5)", Value = 3, IsCorrect = true, SpeechFeedback = "¡Excelente! El cateto opuesto mide 3 metros.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "3 metros", Value = 3, IsCorrect = true, SpeechFeedback = "¡Excelente! El cateto opuesto mide 3 metros.", AccessibleKeyShortcut = "1" });
         ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "2 metros", Value = 2, IsCorrect = false, SpeechFeedback = "2 al cuadrado es 4, pero necesitamos 9.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "4 metros", Value = 4, IsCorrect = false, SpeechFeedback = "4 es el cateto adyacente, no el opuesto.", AccessibleKeyShortcut = "3" });
 
@@ -2240,8 +2240,8 @@ public class CurriculumService
 
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "fountain_parabola_item", Name = "Chorro de Agua", EmojiSymbol = "⛲", AccessibleDescription = "Chorro parabólico que alcanza 18 metros", OrderIndex = 1, MusicalPitchHz = Frequencies[4] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "12 metros (2 × 6)", Value = 12, IsCorrect = false, SpeechFeedback = "Recuerda elevar 3 al cuadrado primero (3² = 9), no 3 × 2.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "18 metros (y = 2 × 9)", Value = 18, IsCorrect = true, SpeechFeedback = "¡Magnífico! 3² = 9, y 2 × 9 = 18 metros.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "12 metros", Value = 12, IsCorrect = false, SpeechFeedback = "Recuerda elevar 3 al cuadrado primero (3² = 9), no 3 × 2.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "18 metros", Value = 18, IsCorrect = true, SpeechFeedback = "¡Magnífico! 3² = 9, y 2 × 9 = 18 metros.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "36 metros", Value = 36, IsCorrect = false, SpeechFeedback = "36 es demasiado alto; 2 × 9 = 18.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2292,8 +2292,8 @@ public class CurriculumService
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "ant_a_item", Name = "Antena A(1,2)", EmojiSymbol = "📍", AccessibleDescription = "Antena origen A", OrderIndex = 1, MusicalPitchHz = Frequencies[0] });
         ex1.ItemsGroupB.Add(new ManipulableItem { Id = "ant_b_item", Name = "Antena B(4,6)", EmojiSymbol = "📡", AccessibleDescription = "Antena destino B", OrderIndex = 2, MusicalPitchHz = Frequencies[2] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 km de fibra (d = √25)", Value = 5, IsCorrect = true, SpeechFeedback = "¡Magnífico! d = 5 km.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "7 km (sumando 3 + 4)", Value = 7, IsCorrect = false, SpeechFeedback = "No se suman directamente los catetos; la distancia directa es la hipotenusa (5 km).", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 km de fibra", Value = 5, IsCorrect = true, SpeechFeedback = "¡Magnífico! d = 5 km.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "7 km", Value = 7, IsCorrect = false, SpeechFeedback = "No se suman directamente los catetos; la distancia directa es la hipotenusa (5 km).", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "12 km", Value = 12, IsCorrect = false, SpeechFeedback = "12 no corresponde a la raíz de 25.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2445,8 +2445,8 @@ public class CurriculumService
 
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "radar_circle_item", Name = "Radar 5m", EmojiSymbol = "🎯", AccessibleDescription = "Radar circular de 5 metros de radio", OrderIndex = 1, MusicalPitchHz = Frequencies[0] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 metros de radio (r = √25)", Value = 5, IsCorrect = true, SpeechFeedback = "¡Correcto! r = 5 metros.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "12.5 metros (la mitad)", Value = 12, IsCorrect = false, SpeechFeedback = "No se divide entre 2; se extrae la raíz cuadrada.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 metros de radio", Value = 5, IsCorrect = true, SpeechFeedback = "¡Correcto! r = 5 metros.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "12.5 metros", Value = 12, IsCorrect = false, SpeechFeedback = "No se divide entre 2; se extrae la raíz cuadrada.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "10 metros", Value = 10, IsCorrect = false, SpeechFeedback = "10 al cuadrado es 100, no 25.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2497,7 +2497,7 @@ public class CurriculumService
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "sine_wave_item", Name = "Onda Sonora", EmojiSymbol = "〰️", AccessibleDescription = "Onda senoidal con amplitud pico de 5", OrderIndex = 1, MusicalPitchHz = Frequencies[2] });
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "3 unidades", Value = 3, IsCorrect = false, SpeechFeedback = "La amplitud indicada en la fórmula es 5.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "5 unidades de amplitud (cresta máxima)", Value = 5, IsCorrect = true, SpeechFeedback = "¡Exacto! Amplitud A = 5.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "5 unidades de amplitud", Value = 5, IsCorrect = true, SpeechFeedback = "¡Exacto! Amplitud A = 5.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "10 unidades", Value = 10, IsCorrect = false, SpeechFeedback = "10 sería el rango pico a pico (de -5 a +5), pero la amplitud respecto al centro es 5.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2547,8 +2547,8 @@ public class CurriculumService
 
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "tree_log2_item", Name = "Árbol de 64 Nodos", EmojiSymbol = "🌲", AccessibleDescription = "Estructura binaria con 64 elementos", OrderIndex = 1, MusicalPitchHz = Frequencies[4] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 pasos (2⁵ = 32)", Value = 5, IsCorrect = false, SpeechFeedback = "2 a la 5 es 32; para 64 se requiere un paso más.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "6 pasos (log₂ 64 = 6)", Value = 6, IsCorrect = true, SpeechFeedback = "¡Magnífico! 2⁶ = 64. log₂(64) = 6.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "5 pasos", Value = 5, IsCorrect = false, SpeechFeedback = "2 a la 5 es 32; para 64 se requiere un paso más.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "6 pasos", Value = 6, IsCorrect = true, SpeechFeedback = "¡Magnífico! 2⁶ = 64. log₂(64) = 6.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "8 pasos", Value = 8, IsCorrect = false, SpeechFeedback = "8 × 8 es 64, pero en base 2 buscamos la potencia 2^k, que es 6.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2599,7 +2599,7 @@ public class CurriculumService
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "train_deriv_item", Name = "Velocímetro f'(2) = 12 m/s", EmojiSymbol = "🚄", AccessibleDescription = "Tren eléctrico con derivada f'(t) = 6t", OrderIndex = 1, MusicalPitchHz = Frequencies[5] });
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "6 m/s", Value = 6, IsCorrect = false, SpeechFeedback = "6 m/s es en el segundo t = 1. En t = 2 es el doble.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "12 m/s (f'(2) = 6 × 2)", Value = 12, IsCorrect = true, SpeechFeedback = "¡Exacto! f'(2) = 6 × 2 = 12 m/s.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "12 m/s", Value = 12, IsCorrect = true, SpeechFeedback = "¡Exacto! f'(2) = 6 × 2 = 12 m/s.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "18 m/s", Value = 18, IsCorrect = false, SpeechFeedback = "18 m/s sería en el segundo t = 3.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2649,8 +2649,8 @@ public class CurriculumService
 
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "solar_integral_item", Name = "Área Bajo la Curva (20 kWh)", EmojiSymbol = "🔋", AccessibleDescription = "Panel solar con área acumulada de 20 kWh", OrderIndex = 1, MusicalPitchHz = Frequencies[6] });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "9 kWh (sumando 5 + 4)", Value = 9, IsCorrect = false, SpeechFeedback = "El área de un rectángulo se calcula multiplicando base por altura, no sumando.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "20 kWh (∫₀⁴ 5 dt = 20)", Value = 20, IsCorrect = true, SpeechFeedback = "¡Magnífico! 5 × 4 = 20 kWh acumulados.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "9 kWh", Value = 9, IsCorrect = false, SpeechFeedback = "El área de un rectángulo se calcula multiplicando base por altura, no sumando.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "20 kWh", Value = 20, IsCorrect = true, SpeechFeedback = "¡Magnífico! 5 × 4 = 20 kWh acumulados.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "25 kWh", Value = 25, IsCorrect = false, SpeechFeedback = "25 sería durante 5 horas; aquí fueron 4 horas.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2701,7 +2701,7 @@ public class CurriculumService
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "stats_chart_item", Name = "Muestra (7, 8, 9) -> x̄ = 8", EmojiSymbol = "📊", AccessibleDescription = "Gráfica estadística con media igual a 8", OrderIndex = 1, MusicalPitchHz = Frequencies[7] });
 
         ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "7 puntos", Value = 7, IsCorrect = false, SpeechFeedback = "7 es el valor mínimo de la muestra, pero el promedio está en el centro.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "8 puntos de media (x̄ = 8)", Value = 8, IsCorrect = true, SpeechFeedback = "¡Magnífico! 24 ÷ 3 = 8 puntos.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "8 puntos de media", Value = 8, IsCorrect = true, SpeechFeedback = "¡Magnífico! 24 ÷ 3 = 8 puntos.", AccessibleKeyShortcut = "2" });
         ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "24 puntos", Value = 24, IsCorrect = false, SpeechFeedback = "24 es la suma total; falta dividirla entre los 3 datos.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
@@ -2761,9 +2761,9 @@ public class CurriculumService
             MusicalPitchHz = Frequencies[2]
         });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "10 pesos (el valor inicial)", Value = 10, IsCorrect = false, SpeechFeedback = "10 era el valor en la línea 1, pero las líneas 2 y 3 modificaron la variable.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "12 pesos (10 + 5 - 3)", Value = 12, IsCorrect = true, SpeechFeedback = "¡Exacto! 10 + 5 = 15, y 15 - 3 = 12 pesos.", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "15 pesos (sin restar la línea 3)", Value = 15, IsCorrect = false, SpeechFeedback = "15 es el valor al terminar la línea 2; falta aplicar la resta de la línea 3 (- 3).", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "10 pesos", Value = 10, IsCorrect = false, SpeechFeedback = "10 era el valor en la línea 1, pero las líneas 2 y 3 modificaron la variable.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "12 pesos", Value = 12, IsCorrect = true, SpeechFeedback = "¡Exacto! 10 + 5 = 15, y 15 - 3 = 12 pesos.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "15 pesos", Value = 15, IsCorrect = false, SpeechFeedback = "15 es el valor al terminar la línea 2; falta aplicar la resta de la línea 3 (- 3).", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
         return topic;
@@ -2822,9 +2822,9 @@ public class CurriculumService
             MusicalPitchHz = Frequencies[4]
         });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "14 puntos (usando la rama SI NO: 12 + 2)", Value = 14, IsCorrect = false, SpeechFeedback = "14 resultaría de sumar bono = 2, pero como 12 >= 10 sí se cumple, debemos usar bono = 5.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "17 puntos (rama SI: 12 + 5)", Value = 17, IsCorrect = true, SpeechFeedback = "¡Exacto! Como 12 >= 10 es verdadero, bono vale 5 y 12 + 5 = 17.", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "19 puntos (sumando ambos bonos)", Value = 19, IsCorrect = false, SpeechFeedback = "En un condicional SI / SI NO nunca se ejecutan ambas ramas a la vez; solo se suma el bono de la rama elegida.", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "14 puntos", Value = 14, IsCorrect = false, SpeechFeedback = "14 resultaría de sumar bono = 2, pero como 12 >= 10 sí se cumple, debemos usar bono = 5.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "17 puntos", Value = 17, IsCorrect = true, SpeechFeedback = "¡Exacto! Como 12 >= 10 es verdadero, bono vale 5 y 12 + 5 = 17.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "19 puntos", Value = 19, IsCorrect = false, SpeechFeedback = "En un condicional SI / SI NO nunca se ejecutan ambas ramas a la vez; solo se suma el bono de la rama elegida.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
         return topic;
@@ -2883,9 +2883,9 @@ public class CurriculumService
             MusicalPitchHz = Frequencies[5]
         });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "12 unidades (rama SI NO: 10 + 2)", Value = 12, IsCorrect = false, SpeechFeedback = "12 sería si alguno de los sensores fuera 0, pero aquí ambos sensores valen 1.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "18 unidades (1 AND 1 es Verdadero: 10 + 8)", Value = 18, IsCorrect = true, SpeechFeedback = "¡Magnífico! Como ambos sensores valen 1, la compuerta Y es verdadera y 10 + 8 = 18.", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "20 unidades (sumando 10 + 8 + 2)", Value = 20, IsCorrect = false, SpeechFeedback = "Recuerda que solo se suma el impulso de la rama verdadera (+8), no ambos.", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "12 unidades", Value = 12, IsCorrect = false, SpeechFeedback = "12 sería si alguno de los sensores fuera 0, pero aquí ambos sensores valen 1.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "18 unidades", Value = 18, IsCorrect = true, SpeechFeedback = "¡Magnífico! Como ambos sensores valen 1, la compuerta Y es verdadera y 10 + 8 = 18.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "20 unidades", Value = 20, IsCorrect = false, SpeechFeedback = "Recuerda que solo se suma el impulso de la rama verdadera (+8), no ambos.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
         return topic;
@@ -2944,9 +2944,9 @@ public class CurriculumService
             MusicalPitchHz = Frequencies[3]
         });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "9 palabras (solo 1 vuelta del ciclo)", Value = 9, IsCorrect = false, SpeechFeedback = "9 es el valor tras la primera vuelta (4 + 5), pero el ciclo repite la suma 3 veces.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "15 palabras (olvidando el valor inicial 4)", Value = 15, IsCorrect = false, SpeechFeedback = "15 es lo que suma el ciclo (3 × 5), pero falta sumarle las 4 palabras con las que inició la variable.", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "19 palabras (4 + 3 × 5)", Value = 19, IsCorrect = true, SpeechFeedback = "¡Exacto! 4 iniciales + 15 acumuladas en las 3 iteraciones = 19 palabras.", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "9 palabras", Value = 9, IsCorrect = false, SpeechFeedback = "9 es el valor tras la primera vuelta (4 + 5), pero el ciclo repite la suma 3 veces.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "15 palabras", Value = 15, IsCorrect = false, SpeechFeedback = "15 es lo que suma el ciclo (3 × 5), pero falta sumarle las 4 palabras con las que inició la variable.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "19 palabras", Value = 19, IsCorrect = true, SpeechFeedback = "¡Exacto! 4 iniciales + 15 acumuladas en las 3 iteraciones = 19 palabras.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
         return topic;
@@ -3005,9 +3005,9 @@ public class CurriculumService
             MusicalPitchHz = Frequencies[6]
         });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "11 pesos (sumando precios[0] + precios[1]: 4 + 7)", Value = 11, IsCorrect = false, SpeechFeedback = "7 está en el índice [1], pero el código pidió precios[2], que vale 10.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "14 pesos (precios[0]=4 + precios[2]=10)", Value = 14, IsCorrect = true, SpeechFeedback = "¡Perfecto! precios[0] es 4 y precios[2] es 10; 4 + 10 = 14 pesos.", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "17 pesos (confundiendo índices con 7 + 10)", Value = 17, IsCorrect = false, SpeechFeedback = "Recuerda que el primer elemento siempre es el índice [0] (que vale 4), no el [1].", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "11 pesos", Value = 11, IsCorrect = false, SpeechFeedback = "7 está en el índice [1], pero el código pidió precios[2], que vale 10.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "14 pesos", Value = 14, IsCorrect = true, SpeechFeedback = "¡Perfecto! precios[0] es 4 y precios[2] es 10; 4 + 10 = 14 pesos.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "17 pesos", Value = 17, IsCorrect = false, SpeechFeedback = "Recuerda que el primer elemento siempre es el índice [0] (que vale 4), no el [1].", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
         return topic;
@@ -3066,9 +3066,9 @@ public class CurriculumService
             MusicalPitchHz = Frequencies[7]
         });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "9 decibeles (sumando 3 + 4 + 2 en vez de multiplicar)", Value = 9, IsCorrect = false, SpeechFeedback = "Recuerda que '3 * nivel' indica multiplicación (3 × 4 = 12), no suma.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "12 decibeles (olvidando sumar + 2 antes del return)", Value = 12, IsCorrect = false, SpeechFeedback = "12 es el resultado de 3 × 4, pero falta sumar + 2 como indica la expresión de retorno.", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "14 decibeles (return 3 × 4 + 2 = 14)", Value = 14, IsCorrect = true, SpeechFeedback = "¡Exacto! (3 × 4) + 2 = 14 decibeles retornados.", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "9 decibeles", Value = 9, IsCorrect = false, SpeechFeedback = "Recuerda que '3 * nivel' indica multiplicación (3 × 4 = 12), no suma.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "12 decibeles", Value = 12, IsCorrect = false, SpeechFeedback = "12 es el resultado de 3 × 4, pero falta sumar + 2 como indica la expresión de retorno.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "14 decibeles", Value = 14, IsCorrect = true, SpeechFeedback = "¡Exacto! (3 × 4) + 2 = 14 decibeles retornados.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
         return topic;
@@ -3127,9 +3127,9 @@ public class CurriculumService
             MusicalPitchHz = Frequencies[5]
         });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "6 puntos (el primer elemento sensores[0])", Value = 6, IsCorrect = false, SpeechFeedback = "6 es solo el valor inicial antes de comparar con el resto de la lista.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "11 puntos (el último elemento de la lista)", Value = 11, IsCorrect = false, SpeechFeedback = "11 es el último elemento, pero como 11 no es mayor que 14, no reemplaza al máximo.", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "14 puntos (el valor máximo encontrado)", Value = 14, IsCorrect = true, SpeechFeedback = "¡Exacto! 14 es el mayor valor de la lista y queda guardado en la variable 'maximo'.", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "6 puntos", Value = 6, IsCorrect = false, SpeechFeedback = "6 es solo el valor inicial antes de comparar con el resto de la lista.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "11 puntos", Value = 11, IsCorrect = false, SpeechFeedback = "11 es el último elemento, pero como 11 no es mayor que 14, no reemplaza al máximo.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "14 puntos", Value = 14, IsCorrect = true, SpeechFeedback = "¡Exacto! 14 es el mayor valor de la lista y queda guardado en la variable 'maximo'.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
         return topic;
@@ -3188,9 +3188,9 @@ public class CurriculumService
             MusicalPitchHz = Frequencies[6]
         });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "12 en X (olvidando sumar la posición inicial 5)", Value = 12, IsCorrect = false, SpeechFeedback = "12 es la distancia avanzada (4 × 3), pero falta sumarle la coordenada inicial x_inicial = 5.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "17 en X (5 + 4 × 3 = 17)", Value = 17, IsCorrect = true, SpeechFeedback = "¡Exacto! 5 iniciales + 12 de desplazamiento = coordenada 17 en X.", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "27 en X (sumando 5 + 4 antes de multiplicar por 3)", Value = 27, IsCorrect = false, SpeechFeedback = "Recuerda resolver primero la multiplicación velocidad × tiempo (4 × 3 = 12) y al final sumar 5.", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "12 en X", Value = 12, IsCorrect = false, SpeechFeedback = "12 es la distancia avanzada (4 × 3), pero falta sumarle la coordenada inicial x_inicial = 5.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "17 en X", Value = 17, IsCorrect = true, SpeechFeedback = "¡Exacto! 5 iniciales + 12 de desplazamiento = coordenada 17 en X.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "27 en X", Value = 27, IsCorrect = false, SpeechFeedback = "Recuerda resolver primero la multiplicación velocidad × tiempo (4 × 3 = 12) y al final sumar 5.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
         return topic;
@@ -3249,9 +3249,9 @@ public class CurriculumService
             MusicalPitchHz = Frequencies[7]
         });
 
-        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "9 señal (solo el promedio sin sumar la calibración +4)", Value = 9, IsCorrect = false, SpeechFeedback = "9 es el valor de 'promedio' en la línea 2; falta ejecutar la línea 3 sumando + 4.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "13 señal (promedio 9 + calibración 4 = 13)", Value = 13, IsCorrect = true, SpeechFeedback = "¡Magnífico! Promedio 9 + calibración 4 = 13 puntos de señal limpia.", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "31 señal (sumando 27 + 4 sin dividir entre 3)", Value = 31, IsCorrect = false, SpeechFeedback = "27 es la suma de los 3 sensores; recuerda dividirla entre 3 para hallar el promedio antes de sumar 4.", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt1", Label = "9 señal", Value = 9, IsCorrect = false, SpeechFeedback = "9 es el valor de 'promedio' en la línea 2; falta ejecutar la línea 3 sumando + 4.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt2", Label = "13 señal", Value = 13, IsCorrect = true, SpeechFeedback = "¡Magnífico! Promedio 9 + calibración 4 = 13 puntos de señal limpia.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt3", Label = "31 señal", Value = 31, IsCorrect = false, SpeechFeedback = "27 es la suma de los 3 sensores; recuerda dividirla entre 3 para hallar el promedio antes de sumar 4.", AccessibleKeyShortcut = "3" });
 
         topic.Exercises.Add(ex1);
         return topic;
@@ -3299,10 +3299,10 @@ public class CurriculumService
         };
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "angle_v_1", Name = "Vértice", EmojiSymbol = "📐", AccessibleDescription = "Vértice del ángulo recto", OrderIndex = 1, MusicalPitchHz = 262 });
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "angle_v_2", Name = "Esquina de 90°", EmojiSymbol = "🟦", AccessibleDescription = "Marco cuadrado que forma 90 grados", OrderIndex = 2, MusicalPitchHz = 392 });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_a1", Label = "45° (agudo)", Value = 45, IsCorrect = false, SpeechFeedback = "45 grados es un ángulo agudo, la mitad de uno recto." });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_a2", Label = "90° (recto)", Value = 90, IsCorrect = true, SpeechFeedback = "¡Correcto! Un ángulo recto mide exactamente 90 grados." });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_a3", Label = "120° (obtuso)", Value = 120, IsCorrect = false, SpeechFeedback = "120 grados es más abierto que una esquina recta." });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_a4", Label = "180° (llano)", Value = 180, IsCorrect = false, SpeechFeedback = "180 grados es una línea recta completa." });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_a1", Label = "45°", Value = 45, IsCorrect = false, SpeechFeedback = "45 grados es un ángulo agudo, la mitad de uno recto." });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_a2", Label = "90°", Value = 90, IsCorrect = true, SpeechFeedback = "¡Correcto! Un ángulo recto mide exactamente 90 grados." });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_a3", Label = "120°", Value = 120, IsCorrect = false, SpeechFeedback = "120 grados es más abierto que una esquina recta." });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_a4", Label = "180°", Value = 180, IsCorrect = false, SpeechFeedback = "180 grados es una línea recta completa." });
         topic.Exercises.Add(ex1);
 
         var ex2 = new Exercise
@@ -3325,10 +3325,10 @@ public class CurriculumService
             SimplifiedExplanationOfSuccess = "¡Muy bien! Es un ángulo agudo."
         };
         ex2.ItemsGroupA.Add(new ManipulableItem { Id = "angle_acute_1", Name = "Proa afilada", EmojiSymbol = "🔺", AccessibleDescription = "Punta triangular afilada de 45 grados", OrderIndex = 1, MusicalPitchHz = 330 });
-        ex2.Options.Add(new ExerciseOption { Id = "opt_b1", Label = "Ángulo agudo (menor a 90°)", Value = 45, IsCorrect = true, SpeechFeedback = "¡Excelente! Los ángulos menores a 90° son agudos." });
-        ex2.Options.Add(new ExerciseOption { Id = "opt_b2", Label = "Ángulo recto (90°)", Value = 90, IsCorrect = false, SpeechFeedback = "El ángulo recto mide 90 grados exactos." });
-        ex2.Options.Add(new ExerciseOption { Id = "opt_b3", Label = "Ángulo obtuso (mayor a 90°)", Value = 120, IsCorrect = false, SpeechFeedback = "El ángulo obtuso es más abierto que 90 grados." });
-        ex2.Options.Add(new ExerciseOption { Id = "opt_b4", Label = "Ángulo llano (180°)", Value = 180, IsCorrect = false, SpeechFeedback = "El ángulo llano mide 180 grados." });
+        ex2.Options.Add(new ExerciseOption { Id = "opt_b1", Label = "Ángulo agudo", Value = 45, IsCorrect = true, SpeechFeedback = "¡Excelente! Los ángulos menores a 90° son agudos." });
+        ex2.Options.Add(new ExerciseOption { Id = "opt_b2", Label = "Ángulo recto", Value = 90, IsCorrect = false, SpeechFeedback = "El ángulo recto mide 90 grados exactos." });
+        ex2.Options.Add(new ExerciseOption { Id = "opt_b3", Label = "Ángulo obtuso", Value = 120, IsCorrect = false, SpeechFeedback = "El ángulo obtuso es más abierto que 90 grados." });
+        ex2.Options.Add(new ExerciseOption { Id = "opt_b4", Label = "Ángulo llano", Value = 180, IsCorrect = false, SpeechFeedback = "El ángulo llano mide 180 grados." });
         topic.Exercises.Add(ex2);
 
         var ex3 = new Exercise
@@ -3351,10 +3351,10 @@ public class CurriculumService
             SimplifiedExplanationOfSuccess = "¡Muy bien! Es un ángulo obtuso."
         };
         ex3.ItemsGroupA.Add(new ManipulableItem { Id = "angle_obtuse_1", Name = "Panel extendido", EmojiSymbol = "🪭", AccessibleDescription = "Panel solar abierto a 120 grados", OrderIndex = 1, MusicalPitchHz = 440 });
-        ex3.Options.Add(new ExerciseOption { Id = "opt_c1", Label = "Ángulo agudo (menor a 90°)", Value = 45, IsCorrect = false, SpeechFeedback = "Un ángulo agudo es cerrado y menor a 90 grados." });
-        ex3.Options.Add(new ExerciseOption { Id = "opt_c2", Label = "Ángulo obtuso (mayor a 90°)", Value = 120, IsCorrect = true, SpeechFeedback = "¡Correcto! 120 grados es un ángulo obtuso." });
-        ex3.Options.Add(new ExerciseOption { Id = "opt_c3", Label = "Ángulo recto (90°)", Value = 90, IsCorrect = false, SpeechFeedback = "Un ángulo recto mide exactamente 90 grados." });
-        ex3.Options.Add(new ExerciseOption { Id = "opt_c4", Label = "Ángulo completo (360°)", Value = 360, IsCorrect = false, SpeechFeedback = "Un ángulo completo es una vuelta entera de 360 grados." });
+        ex3.Options.Add(new ExerciseOption { Id = "opt_c1", Label = "Ángulo agudo", Value = 45, IsCorrect = false, SpeechFeedback = "Un ángulo agudo es cerrado y menor a 90 grados." });
+        ex3.Options.Add(new ExerciseOption { Id = "opt_c2", Label = "Ángulo obtuso", Value = 120, IsCorrect = true, SpeechFeedback = "¡Correcto! 120 grados es un ángulo obtuso." });
+        ex3.Options.Add(new ExerciseOption { Id = "opt_c3", Label = "Ángulo recto", Value = 90, IsCorrect = false, SpeechFeedback = "Un ángulo recto mide exactamente 90 grados." });
+        ex3.Options.Add(new ExerciseOption { Id = "opt_c4", Label = "Ángulo completo", Value = 360, IsCorrect = false, SpeechFeedback = "Un ángulo completo es una vuelta entera de 360 grados." });
         topic.Exercises.Add(ex3);
 
         var ex4 = new Exercise
@@ -3377,10 +3377,10 @@ public class CurriculumService
             SimplifiedExplanationOfSuccess = "¡Muy bien! Mide 180 grados."
         };
         ex4.ItemsGroupA.Add(new ManipulableItem { Id = "angle_straight_1", Name = "Línea de 180°", EmojiSymbol = "🔭", AccessibleDescription = "Telescopio apuntando en media vuelta recta", OrderIndex = 1, MusicalPitchHz = 523 });
-        ex4.Options.Add(new ExerciseOption { Id = "opt_d1", Label = "90° (un cuarto de vuelta)", Value = 90, IsCorrect = false, SpeechFeedback = "90 grados es un cuarto de vuelta." });
-        ex4.Options.Add(new ExerciseOption { Id = "opt_d2", Label = "180° (media vuelta)", Value = 180, IsCorrect = true, SpeechFeedback = "¡Exacto! Un ángulo llano mide 180 grados." });
-        ex4.Options.Add(new ExerciseOption { Id = "opt_d3", Label = "270° (tres cuartos de vuelta)", Value = 270, IsCorrect = false, SpeechFeedback = "270 grados son tres cuartos de vuelta." });
-        ex4.Options.Add(new ExerciseOption { Id = "opt_d4", Label = "360° (vuelta entera)", Value = 360, IsCorrect = false, SpeechFeedback = "360 grados es una vuelta entera completa." });
+        ex4.Options.Add(new ExerciseOption { Id = "opt_d1", Label = "90°", Value = 90, IsCorrect = false, SpeechFeedback = "90 grados es un cuarto de vuelta." });
+        ex4.Options.Add(new ExerciseOption { Id = "opt_d2", Label = "180°", Value = 180, IsCorrect = true, SpeechFeedback = "¡Exacto! Un ángulo llano mide 180 grados." });
+        ex4.Options.Add(new ExerciseOption { Id = "opt_d3", Label = "270°", Value = 270, IsCorrect = false, SpeechFeedback = "270 grados son tres cuartos de vuelta." });
+        ex4.Options.Add(new ExerciseOption { Id = "opt_d4", Label = "360°", Value = 360, IsCorrect = false, SpeechFeedback = "360 grados es una vuelta entera completa." });
         topic.Exercises.Add(ex4);
 
         return topic;
@@ -4340,10 +4340,10 @@ public class CurriculumService
             SimplifiedExplanationOfSuccess = "¡Muy bien! 1/2 es la mitad."
         };
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "half_marker", Name = "Marca de 1/2", EmojiSymbol = "📍", AccessibleDescription = "Marca roja en la mitad entre 0 y 1", OrderIndex = 1, MusicalPitchHz = 262 });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_fl1", Label = "1/2 (un medio)", Value = 1, IsCorrect = true, SpeechFeedback = "¡Correcto! 1/2 es exactamente la mitad.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_fl2", Label = "1/4 (un cuarto)", Value = 2, IsCorrect = false, SpeechFeedback = "1/4 está más cerca del 0, es la mitad de la mitad.", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_fl3", Label = "3/4 (tres cuartos)", Value = 3, IsCorrect = false, SpeechFeedback = "3/4 está más cerca del 1.", AccessibleKeyShortcut = "3" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_fl4", Label = "2/1 (dos enteros)", Value = 4, IsCorrect = false, SpeechFeedback = "2/1 son dos enteros, está mucho más adelante.", AccessibleKeyShortcut = "4" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_fl1", Label = "1/2", Value = 1, IsCorrect = true, SpeechFeedback = "¡Correcto! 1/2 es exactamente la mitad.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_fl2", Label = "1/4", Value = 2, IsCorrect = false, SpeechFeedback = "1/4 está más cerca del 0, es la mitad de la mitad.", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_fl3", Label = "3/4", Value = 3, IsCorrect = false, SpeechFeedback = "3/4 está más cerca del 1.", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_fl4", Label = "2/1", Value = 4, IsCorrect = false, SpeechFeedback = "2/1 son dos enteros, está mucho más adelante.", AccessibleKeyShortcut = "4" });
         topic.Exercises.Add(ex1);
 
         var ex2 = new Exercise
@@ -4367,9 +4367,9 @@ public class CurriculumService
         };
         ex2.ItemsGroupA.Add(new ManipulableItem { Id = "three_fourths", Name = "Marca de 3/4", EmojiSymbol = "🚩", AccessibleDescription = "Bandera en la marca de tres cuartos", OrderIndex = 1, MusicalPitchHz = 330 });
         ex2.Options.Add(new ExerciseOption { Id = "opt_fl2_1", Label = "1/4", Value = 1, IsCorrect = false, SpeechFeedback = "1/4 solo es un salto.", AccessibleKeyShortcut = "1" });
-        ex2.Options.Add(new ExerciseOption { Id = "opt_fl2_2", Label = "2/4 (la mitad)", Value = 2, IsCorrect = false, SpeechFeedback = "2/4 son solo dos saltos.", AccessibleKeyShortcut = "2" });
-        ex2.Options.Add(new ExerciseOption { Id = "opt_fl2_3", Label = "3/4 (tres cuartos)", Value = 3, IsCorrect = true, SpeechFeedback = "¡Correcto! Tres saltos de cuarto son 3/4.", AccessibleKeyShortcut = "3" });
-        ex2.Options.Add(new ExerciseOption { Id = "opt_fl2_4", Label = "4/4 (el entero)", Value = 4, IsCorrect = false, SpeechFeedback = "4/4 es el número 1 completo.", AccessibleKeyShortcut = "4" });
+        ex2.Options.Add(new ExerciseOption { Id = "opt_fl2_2", Label = "2/4", Value = 2, IsCorrect = false, SpeechFeedback = "2/4 son solo dos saltos.", AccessibleKeyShortcut = "2" });
+        ex2.Options.Add(new ExerciseOption { Id = "opt_fl2_3", Label = "3/4", Value = 3, IsCorrect = true, SpeechFeedback = "¡Correcto! Tres saltos de cuarto son 3/4.", AccessibleKeyShortcut = "3" });
+        ex2.Options.Add(new ExerciseOption { Id = "opt_fl2_4", Label = "4/4", Value = 4, IsCorrect = false, SpeechFeedback = "4/4 es el número 1 completo.", AccessibleKeyShortcut = "4" });
         topic.Exercises.Add(ex2);
 
         var ex3 = new Exercise
@@ -4420,7 +4420,7 @@ public class CurriculumService
         ex4.ItemsGroupA.Add(new ManipulableItem { Id = "improper_frac", Name = "Fracción Impropia 5/4", EmojiSymbol = "🚀", AccessibleDescription = "Cohete pasando la marca del 1", OrderIndex = 1, MusicalPitchHz = 523 });
         ex4.Options.Add(new ExerciseOption { Id = "opt_imp1", Label = "Menos de 1 entero", Value = 1, IsCorrect = false, SpeechFeedback = "5/4 supera el 4/4, por lo que es más de 1 entero.", AccessibleKeyShortcut = "1" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_imp2", Label = "Exactamente 1 entero", Value = 4, IsCorrect = false, SpeechFeedback = "1 entero exacto es 4/4.", AccessibleKeyShortcut = "2" });
-        ex4.Options.Add(new ExerciseOption { Id = "opt_imp3", Label = "1 entero y 1/4 (más de 1)", Value = 5, IsCorrect = true, SpeechFeedback = "¡Correcto! 5/4 es 1 entero y 1 cuarto.", AccessibleKeyShortcut = "3" });
+        ex4.Options.Add(new ExerciseOption { Id = "opt_imp3", Label = "1 entero y 1/4", Value = 5, IsCorrect = true, SpeechFeedback = "¡Correcto! 5/4 es 1 entero y 1 cuarto.", AccessibleKeyShortcut = "3" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_imp4", Label = "2 enteros completos", Value = 8, IsCorrect = false, SpeechFeedback = "2 enteros serían 8/4.", AccessibleKeyShortcut = "4" });
         topic.Exercises.Add(ex4);
 
@@ -4623,7 +4623,7 @@ public class CurriculumService
         };
         ex2.ItemsGroupA.Add(new ManipulableItem { Id = "mode_item", Name = "Moda 5", EmojiSymbol = "⭐", AccessibleDescription = "Estrella destacando la moda 5", OrderIndex = 1, MusicalPitchHz = 330 });
         ex2.Options.Add(new ExerciseOption { Id = "opt_sc2_1", Label = "3", Value = 3, IsCorrect = false, SpeechFeedback = "El 3 solo aparece una vez.", AccessibleKeyShortcut = "1" });
-        ex2.Options.Add(new ExerciseOption { Id = "opt_sc2_2", Label = "5 (se repite 3 veces)", Value = 5, IsCorrect = true, SpeechFeedback = "¡Correcto! El 5 es la moda porque es el más repetido.", AccessibleKeyShortcut = "2" });
+        ex2.Options.Add(new ExerciseOption { Id = "opt_sc2_2", Label = "5", Value = 5, IsCorrect = true, SpeechFeedback = "¡Correcto! El 5 es la moda porque es el más repetido.", AccessibleKeyShortcut = "2" });
         ex2.Options.Add(new ExerciseOption { Id = "opt_sc2_3", Label = "8", Value = 8, IsCorrect = false, SpeechFeedback = "El 8 solo aparece una vez.", AccessibleKeyShortcut = "3" });
         ex2.Options.Add(new ExerciseOption { Id = "opt_sc2_4", Label = "9", Value = 9, IsCorrect = false, SpeechFeedback = "El 9 solo aparece una vez.", AccessibleKeyShortcut = "4" });
         topic.Exercises.Add(ex2);
@@ -4650,7 +4650,7 @@ public class CurriculumService
         ex3.ItemsGroupA.Add(new ManipulableItem { Id = "median_item", Name = "Mediana 6", EmojiSymbol = "⚖️", AccessibleDescription = "Balanza equilibrada en el valor central 6", OrderIndex = 1, MusicalPitchHz = 392 });
         ex3.Options.Add(new ExerciseOption { Id = "opt_sc3_1", Label = "2", Value = 2, IsCorrect = false, SpeechFeedback = "2 es el primer número, el extremo izquierdo.", AccessibleKeyShortcut = "1" });
         ex3.Options.Add(new ExerciseOption { Id = "opt_sc3_2", Label = "4", Value = 4, IsCorrect = false, SpeechFeedback = "4 no está en el centro.", AccessibleKeyShortcut = "2" });
-        ex3.Options.Add(new ExerciseOption { Id = "opt_sc3_3", Label = "6 (en el medio)", Value = 6, IsCorrect = true, SpeechFeedback = "¡Correcto! El 6 es la mediana central.", AccessibleKeyShortcut = "3" });
+        ex3.Options.Add(new ExerciseOption { Id = "opt_sc3_3", Label = "6", Value = 6, IsCorrect = true, SpeechFeedback = "¡Correcto! El 6 es la mediana central.", AccessibleKeyShortcut = "3" });
         ex3.Options.Add(new ExerciseOption { Id = "opt_sc3_4", Label = "10", Value = 10, IsCorrect = false, SpeechFeedback = "10 es el último número, el extremo derecho.", AccessibleKeyShortcut = "4" });
         topic.Exercises.Add(ex3);
 
@@ -4981,10 +4981,10 @@ public class CurriculumService
             SimplifiedExplanationOfSuccess = "¡Muy bien! Equivale a -50 centésimos."
         };
         ex1.ItemsGroupA.Add(new ManipulableItem { Id = "neg_half_item", Name = "Marca de -50 centésimos", EmojiSymbol = "❄️", AccessibleDescription = "Cristal de hielo en la posición -50", OrderIndex = 1, MusicalPitchHz = 262 });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_nr1_1", Label = "-100 centésimos (-1.0)", Value = -100, IsCorrect = false, SpeechFeedback = "-100 centésimos es un entero completo negativo.", AccessibleKeyShortcut = "1" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_nr1_2", Label = "-50 centésimos (-0.50)", Value = -50, IsCorrect = true, SpeechFeedback = "¡Correcto! -1/2 es igual a -50 centésimos (-0.50).", AccessibleKeyShortcut = "2" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_nr1_3", Label = "+50 centésimos (positivo)", Value = 50, IsCorrect = false, SpeechFeedback = "+50 positivo está a la derecha del cero.", AccessibleKeyShortcut = "3" });
-        ex1.Options.Add(new ExerciseOption { Id = "opt_nr1_4", Label = "-25 centésimos (-0.25)", Value = -25, IsCorrect = false, SpeechFeedback = "-25 centésimos es un cuarto negativo.", AccessibleKeyShortcut = "4" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_nr1_1", Label = "-100 centésimos", Value = -100, IsCorrect = false, SpeechFeedback = "-100 centésimos es un entero completo negativo.", AccessibleKeyShortcut = "1" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_nr1_2", Label = "-50 centésimos", Value = -50, IsCorrect = true, SpeechFeedback = "¡Correcto! -1/2 es igual a -50 centésimos (-0.50).", AccessibleKeyShortcut = "2" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_nr1_3", Label = "+50 centésimos", Value = 50, IsCorrect = false, SpeechFeedback = "+50 positivo está a la derecha del cero.", AccessibleKeyShortcut = "3" });
+        ex1.Options.Add(new ExerciseOption { Id = "opt_nr1_4", Label = "-25 centésimos", Value = -25, IsCorrect = false, SpeechFeedback = "-25 centésimos es un cuarto negativo.", AccessibleKeyShortcut = "4" });
         topic.Exercises.Add(ex1);
 
         var ex2 = new Exercise
@@ -5060,7 +5060,7 @@ public class CurriculumService
         };
         ex4.ItemsGroupA.Add(new ManipulableItem { Id = "neg_mul_item", Name = "Ley de Signos", EmojiSymbol = "✨", AccessibleDescription = "Signos negativos transformándose en positivo", OrderIndex = 1, MusicalPitchHz = 523 });
         ex4.Options.Add(new ExerciseOption { Id = "opt_nr4_1", Label = "-10", Value = -10, IsCorrect = false, SpeechFeedback = "Recuerda que menos por menos da más.", AccessibleKeyShortcut = "1" });
-        ex4.Options.Add(new ExerciseOption { Id = "opt_nr4_2", Label = "+10 (positivo)", Value = 10, IsCorrect = true, SpeechFeedback = "¡Correcto! Menos por menos da más: (+10).", AccessibleKeyShortcut = "2" });
+        ex4.Options.Add(new ExerciseOption { Id = "opt_nr4_2", Label = "+10", Value = 10, IsCorrect = true, SpeechFeedback = "¡Correcto! Menos por menos da más: (+10).", AccessibleKeyShortcut = "2" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_nr4_3", Label = "-7", Value = -7, IsCorrect = false, SpeechFeedback = "-7 es sumarlos (-2 + -5).", AccessibleKeyShortcut = "3" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_nr4_4", Label = "+7", Value = 7, IsCorrect = false, SpeechFeedback = "No se suman; se multiplican 2 × 5.", AccessibleKeyShortcut = "4" });
         topic.Exercises.Add(ex4);
@@ -5443,10 +5443,10 @@ private static PedagogicalTopic BuildAlgebraFactoringTopic()
             SimplifiedExplanationOfSuccess = "¡Muy bien! Es 0%."
         };
         ex4.ItemsGroupA.Add(new ManipulableItem { Id = "prob_zero_item", Name = "Probabilidad Cero", EmojiSymbol = "🚫", AccessibleDescription = "Evento imposible con 0%", OrderIndex = 1, MusicalPitchHz = 523 });
-        ex4.Options.Add(new ExerciseOption { Id = "opt_pr4_1", Label = "0% (imposible)", Value = 0, IsCorrect = true, SpeechFeedback = "¡Correcto! La probabilidad de lo imposible es 0%.", AccessibleKeyShortcut = "1" });
+        ex4.Options.Add(new ExerciseOption { Id = "opt_pr4_1", Label = "0%", Value = 0, IsCorrect = true, SpeechFeedback = "¡Correcto! La probabilidad de lo imposible es 0%.", AccessibleKeyShortcut = "1" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_pr4_2", Label = "25%", Value = 25, IsCorrect = false, SpeechFeedback = "25% significaría que sí puede ocurrir.", AccessibleKeyShortcut = "2" });
         ex4.Options.Add(new ExerciseOption { Id = "opt_pr4_3", Label = "50%", Value = 50, IsCorrect = false, SpeechFeedback = "50% es equiprobable.", AccessibleKeyShortcut = "3" });
-        ex4.Options.Add(new ExerciseOption { Id = "opt_pr4_4", Label = "100% (seguro)", Value = 100, IsCorrect = false, SpeechFeedback = "100% es para un evento seguro.", AccessibleKeyShortcut = "4" });
+        ex4.Options.Add(new ExerciseOption { Id = "opt_pr4_4", Label = "100%", Value = 100, IsCorrect = false, SpeechFeedback = "100% es para un evento seguro.", AccessibleKeyShortcut = "4" });
         topic.Exercises.Add(ex4);
 
         return topic;
