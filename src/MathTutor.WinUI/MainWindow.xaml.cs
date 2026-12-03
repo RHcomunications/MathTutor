@@ -26,7 +26,6 @@ public sealed partial class MainWindow : Window
 
     private PedagogicalTopic? _currentTopic;
     private string _lastSpokenMessage = string.Empty;
-    private bool _repeatToggleFlag;
     private bool _isClosing;
     private bool _missionDialogOpen;
     private string? _missionDialogMessage;
@@ -56,7 +55,7 @@ public sealed partial class MainWindow : Window
 
         // Al cambiar de pantalla, las secuencias de audio pendientes de la
         // pantalla anterior no deben seguir sonando sobre la nueva.
-        RootFrame.Navigated += (_, _) => _acc.Audio.ClearPendingCues();
+        RootFrame.Navigating += (_, _) => _acc.Audio.ClearPendingCues();
 
         _acc.AnnouncementMade += Acc_AnnouncementMade;
         _acc.ThemeChanged += OnThemeChanged;
@@ -79,6 +78,8 @@ public sealed partial class MainWindow : Window
         // Publicar los atajos globales en el árbol de UIA para que lectores de
         // pantalla los anuncien al recorrer la ventana.
         AutomationProperties.SetAcceleratorKey(RootGrid, "F1, F2, F3, F4, F5, F6, Escape");
+        RootGrid.PreviewKeyDown += (_, _) => _acc.ClearFocusSpeechSuppression();
+        RootGrid.PointerPressed += (_, _) => _acc.ClearFocusSpeechSuppression();
     }
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -283,7 +284,7 @@ public sealed partial class MainWindow : Window
 
     private void BackToLesson()
     {
-        if (_currentTopic is null)
+        if (_currentTopic is null || _currentTopic.Id == "review_failed")
         {
             OpenMenu();
             return;
@@ -294,23 +295,30 @@ public sealed partial class MainWindow : Window
 
     private async void OnMissionCompleted(PedagogicalTopic topic, int earnedStars)
     {
-        bool firstCompletion = !_acc.CurrentProfile.CompletedLessonIds.Contains(topic.Id);
+        if (_missionDialogOpen || _isClosing)
+            return;
 
-        if (firstCompletion)
+        bool isReview = topic.Id == "review_failed";
+        bool firstCompletion = false;
+        if (!isReview)
         {
-            _acc.CurrentProfile.CompletedLessonIds.Add(topic.Id);
-        }
+            firstCompletion = !_acc.CurrentProfile.CompletedLessonIds.Contains(topic.Id);
+            if (firstCompletion)
+            {
+                _acc.CurrentProfile.CompletedLessonIds.Add(topic.Id);
+            }
 
-        // Calificación por lección persistente: se conserva la mejor racha de estrellas
-        int previousBest = _acc.CurrentProfile.LessonStarRatings.GetValueOrDefault(topic.Id);
-        _acc.CurrentProfile.LessonStarRatings[topic.Id] = Math.Max(previousBest, earnedStars);
-        _acc.CurrentProfile.RecalculateStars();
+            // Calificación por lección persistente: se conserva la mejor racha de estrellas
+            int previousBest = _acc.CurrentProfile.LessonStarRatings.GetValueOrDefault(topic.Id);
+            _acc.CurrentProfile.LessonStarRatings[topic.Id] = Math.Max(previousBest, earnedStars);
+            _acc.CurrentProfile.RecalculateStars();
+        }
 
         _acc.SaveCurrentProfile();
         UpdateTopStatus();
         _acc.Audio.PlaySuccessChord();
 
-        var nextTopic = _curriculum.GetNextTopic(topic.Id, _acc.CurrentProfile);
+        var nextTopic = isReview ? null : _curriculum.GetNextTopic(topic.Id, _acc.CurrentProfile);
         var textBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["AppTextPrimaryBrush"];
         var secondaryBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["AppTextSecondaryBrush"];
         var successBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["AppSuccessBrush"];
@@ -339,11 +347,17 @@ public sealed partial class MainWindow : Window
             congratulation = "¡Excelente trabajo! Dominaste todos los principios de esta misión.";
         }
 
-        string transition = nextTopic is not null
-            ? isCycleTransition
-                ? $"¡Fin de etapa alcanzado! Presiona Enter para avanzar a {nextLevelName} o Escape para volver al Mapa del Reino."
-                : "Presiona Enter para jugar la siguiente misión o Escape para volver al Mapa del Reino."
-            : "¡Completaste todas las misiones de esta etapa! Presiona Enter o Escape para volver al Mapa del Reino.";
+        bool canRepeat = !isReview && earnedStars < 3;
+        string repeatOptionText = canRepeat ? ", Repetir misión" : string.Empty;
+        string transition = isReview
+            ? "Has completado tu repaso de ejercicios fallados. Presiona Enter o Escape para volver al menú."
+            : nextTopic is not null
+                ? isCycleTransition
+                    ? $"¡Fin de etapa alcanzado! Usa Tab para elegir: Avanzar a {nextLevelName}{repeatOptionText} o Ver mapa, y presiona Enter en el botón elegido. Escape vuelve al mapa."
+                    : $"Usa Tab para elegir: Siguiente misión{repeatOptionText} o Ver mapa, y presiona Enter en el botón elegido. Escape vuelve al mapa."
+                : canRepeat
+                    ? "¡Completaste todas las misiones de esta etapa! Usa Tab para elegir Repetir misión o Ver mapa, y presiona Enter en el botón elegido. Escape vuelve al mapa."
+                    : "¡Completaste todas las misiones de esta etapa! Presiona Enter o Escape para volver al Mapa del Reino.";
 
         var titlePanel = new StackPanel
         {
@@ -384,10 +398,23 @@ public sealed partial class MainWindow : Window
             Foreground = textBrush,
             FontSize = baseFontSize
         });
-        int bestStars = _acc.CurrentProfile.LessonStarRatings.GetValueOrDefault(topic.Id);
         int errorCount = Navigation.LastMissionErrorCount;
-        string visualStarsSummary = RewardService.FormatMissionStarsSummary(firstCompletion, earnedStars, bestStars, forSpeech: false, errorCount: errorCount);
-        string spokenStarsSummary = RewardService.FormatMissionStarsSummary(firstCompletion, earnedStars, bestStars, forSpeech: true, errorCount: errorCount);
+        string visualStarsSummary;
+        string spokenStarsSummary;
+        if (isReview)
+        {
+            int count = topic.Exercises.Count;
+            visualStarsSummary = errorCount == 0
+                ? $"Repaso completado sin errores ({count} {(count == 1 ? "ejercicio" : "ejercicios")})."
+                : $"Repaso completado con {errorCount} {(errorCount == 1 ? "error" : "errores")}.";
+            spokenStarsSummary = visualStarsSummary;
+        }
+        else
+        {
+            int bestStars = _acc.CurrentProfile.LessonStarRatings.GetValueOrDefault(topic.Id);
+            visualStarsSummary = RewardService.FormatMissionStarsSummary(firstCompletion, earnedStars, bestStars, forSpeech: false, errorCount: errorCount);
+            spokenStarsSummary = RewardService.FormatMissionStarsSummary(firstCompletion, earnedStars, bestStars, forSpeech: true, errorCount: errorCount);
+        }
 
         content.Children.Add(new TextBlock
         {
@@ -428,11 +455,15 @@ public sealed partial class MainWindow : Window
             Child = content
         };
 
-        string spoken = nextTopic is not null
-            ? isCycleTransition
-                ? $"¡Misión Superada! Has concluido con honores la etapa de {currentLevelName}. {spokenStarsSummary}. ¡Próxima gran aventura: {nextLevelName}! Presiona Enter para comenzar {nextTopic.Title} o Escape para volver al mapa."
-                : $"¡Misión Superada: {topic.Title}! {spokenStarsSummary}. Siguiente misión: {nextTopic.Title}. Presiona Enter para jugar la siguiente misión o Escape para volver al mapa."
-            : $"¡Misión Superada: {topic.Title}! {spokenStarsSummary}. Completaste todas las misiones de esta etapa. Presiona Enter o Escape para volver al mapa.";
+        string spoken = isReview
+            ? $"¡Repaso completado! {spokenStarsSummary} Presiona Enter o Escape para volver al menú."
+            : nextTopic is not null
+                ? isCycleTransition
+                    ? $"¡Misión Superada! Has concluido con honores la etapa de {currentLevelName}. {spokenStarsSummary}. ¡Próxima gran aventura: {nextLevelName}! Usa Tab para elegir Avanzar a {nextLevelName}{repeatOptionText} o Ver mapa, y presiona Enter en el botón elegido. Escape vuelve al mapa."
+                    : $"¡Misión Superada: {topic.Title}! {spokenStarsSummary}. Siguiente misión: {nextTopic.Title}. Usa Tab para elegir Siguiente misión{repeatOptionText} o Ver mapa, y presiona Enter en el botón elegido. Escape vuelve al mapa."
+                : canRepeat
+                    ? $"¡Misión Superada: {topic.Title}! {spokenStarsSummary}. Completaste todas las misiones de esta etapa. Usa Tab para elegir Repetir misión o Ver mapa, y presiona Enter en el botón elegido. Escape vuelve al mapa."
+                    : $"¡Misión Superada: {topic.Title}! {spokenStarsSummary}. Completaste todas las misiones de esta etapa. Presiona Enter o Escape para volver al mapa.";
         _missionDialogMessage = spoken;
 
         void AnnounceInDialog()
@@ -450,12 +481,12 @@ public sealed partial class MainWindow : Window
             BorderThickness = new Thickness(4),
             PrimaryButtonText = nextTopic is not null
                 ? (isCycleTransition ? $"Avanzar a {nextLevelName}" : $"Siguiente: {nextTopic.Title}")
-                : "Ver mapa",
-            SecondaryButtonText = earnedStars < 3 && topic.Id != "review_failed" ? "Repetir misión" : string.Empty,
-            CloseButtonText = nextTopic is not null ? "Ver mapa" : "Cerrar",
+                : string.Empty,
+            SecondaryButtonText = canRepeat ? "Repetir misión" : string.Empty,
+            CloseButtonText = isReview ? "Volver al menú" : "Ver mapa",
             DefaultButton = ContentDialogButton.Close
         };
-        AutomationProperties.SetName(dialog, "Diálogo de Misión Completada");
+        AutomationProperties.SetName(dialog, isReview ? "Diálogo de Repaso Completado" : "Diálogo de Misión Completada");
 
         if (Application.Current.Resources["AccessibleActionButton"] is Style baseButtonStyle)
         {
@@ -465,6 +496,12 @@ public sealed partial class MainWindow : Window
             primaryButtonStyle.Setters.Add(new Setter(FrameworkElement.MinHeightProperty, 64.0));
             primaryButtonStyle.Setters.Add(new Setter(Control.FontSizeProperty, subHeaderFontSize));
             dialog.PrimaryButtonStyle = primaryButtonStyle;
+
+            var secondaryButtonStyle = new Style(typeof(Button)) { BasedOn = baseButtonStyle };
+            secondaryButtonStyle.Setters.Add(new Setter(Button.BackgroundProperty, surfaceBrush));
+            secondaryButtonStyle.Setters.Add(new Setter(Button.ForegroundProperty, textBrush));
+            secondaryButtonStyle.Setters.Add(new Setter(FrameworkElement.MinHeightProperty, 54.0));
+            dialog.SecondaryButtonStyle = secondaryButtonStyle;
 
             var closeButtonStyle = new Style(typeof(Button)) { BasedOn = baseButtonStyle };
             closeButtonStyle.Setters.Add(new Setter(Button.BackgroundProperty, surfaceBrush));
@@ -485,7 +522,14 @@ public sealed partial class MainWindow : Window
         _missionDialogOpen = false;
         _missionDialogMessage = null;
 
-        if (result == ContentDialogResult.Secondary && topic.Id != "review_failed")
+        if (_isClosing)
+            return;
+
+        if (isReview)
+        {
+            OpenMenu();
+        }
+        else if (result == ContentDialogResult.Secondary && canRepeat)
         {
             OpenTopicLesson(topic.Id);
         }
@@ -537,7 +581,6 @@ public sealed partial class MainWindow : Window
     {
         _lastSpokenMessage = message;
         TxtLiveAnnouncement.Text = message;
-        AutomationProperties.SetName(TxtLiveAnnouncement, message);
     }
 
     private void RaiseScreenReaderAnnouncement(string message, bool immediate)
@@ -549,18 +592,18 @@ public sealed partial class MainWindow : Window
 
         DispatcherQueue.TryEnqueue(priority, () =>
         {
-            _repeatToggleFlag = !_repeatToggleFlag;
-            string liveText = _repeatToggleFlag ? message : message + "\u200B";
+            if (_isClosing) return;
 
-            TxtLiveAnnouncement.Text = liveText;
-            AutomationProperties.SetName(TxtLiveAnnouncement, liveText);
+            var processing = immediate
+                ? AutomationNotificationProcessing.ImportantMostRecent
+                : AutomationNotificationProcessing.All;
 
             var peer = FrameworkElementAutomationPeer.FromElement(TxtLiveAnnouncement)
                        ?? FrameworkElementAutomationPeer.CreatePeerForElement(TxtLiveAnnouncement);
 
             peer?.RaiseNotificationEvent(
                 AutomationNotificationKind.ActionCompleted,
-                AutomationNotificationProcessing.ImportantMostRecent,
+                processing,
                 message,
                 "MathTutor");
         });
@@ -619,16 +662,40 @@ public sealed partial class MainWindow : Window
         _acc.CycleFontSize();
     }
 
+    private bool HasModalPopupOpen() =>
+        _missionDialogOpen ||
+        (RootGrid.XamlRoot is not null &&
+         Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(RootGrid.XamlRoot).Count > 0);
+
+    private bool CanLeaveProfileWithoutSaving()
+    {
+        if (Navigation.CurrentPageType == typeof(ProfilePage) && !_acc.Storage.Exists())
+        {
+            _acc.AnnounceAssertive("Completa y guarda tu perfil primero para continuar.");
+            return false;
+        }
+        return true;
+    }
+
     private void OnProfileAccelerator(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
+        if (HasModalPopupOpen())
+            return;
+
         args.Handled = true;
         OpenProfile();
     }
 
     private void OnMapAccelerator(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
+        if (HasModalPopupOpen())
+            return;
+
         args.Handled = true;
-        OpenMap();
+        if (CanLeaveProfileWithoutSaving())
+        {
+            OpenMap();
+        }
     }
 
     private void OnEscapeAccelerator(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
@@ -639,6 +706,13 @@ public sealed partial class MainWindow : Window
         if (_missionDialogOpen)
         {
             args.Handled = true;
+            return;
+        }
+
+        // Dejar que ContentDialog, ComboBox o MenuFlyout abiertos procesen Escape por sí mismos.
+        if (RootGrid.XamlRoot is not null &&
+            Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(RootGrid.XamlRoot).Count > 0)
+        {
             return;
         }
 
@@ -654,7 +728,10 @@ public sealed partial class MainWindow : Window
             return;
 
         args.Handled = true;
-        OpenMenu();
+        if (CanLeaveProfileWithoutSaving())
+        {
+            OpenMenu();
+        }
     }
 
     private void MenuItem_GotFocus(object sender, RoutedEventArgs e)
@@ -665,11 +742,20 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private void BtnNavMenu_Click(object sender, RoutedEventArgs e) => OpenMenu();
+    private void BtnNavMenu_Click(object sender, RoutedEventArgs e)
+    {
+        if (!HasModalPopupOpen() && CanLeaveProfileWithoutSaving()) OpenMenu();
+    }
 
-    private void BtnNavMap_Click(object sender, RoutedEventArgs e) => OpenMap();
+    private void BtnNavMap_Click(object sender, RoutedEventArgs e)
+    {
+        if (!HasModalPopupOpen() && CanLeaveProfileWithoutSaving()) OpenMap();
+    }
 
-    private void BtnNavProfile_Click(object sender, RoutedEventArgs e) => OpenProfile();
+    private void BtnNavProfile_Click(object sender, RoutedEventArgs e)
+    {
+        if (!HasModalPopupOpen()) OpenProfile();
+    }
 
     private void BtnToggleContrast_Click(object sender, RoutedEventArgs e) => _acc.CycleTheme();
 
@@ -682,7 +768,7 @@ public sealed partial class MainWindow : Window
 
     private void RootGrid_GotFocus(object sender, RoutedEventArgs e)
     {
-        if (!_acc.IsInternalAudioEnabled || _acc.Speech.IsExternalScreenReaderActive())
+        if (!_acc.IsInternalAudioEnabled || _acc.Speech.IsExternalScreenReaderActive() || _acc.ShouldSuppressFocusSpeech)
             return;
 
         if (e.OriginalSource is not FrameworkElement fe)
@@ -724,7 +810,12 @@ public sealed partial class MainWindow : Window
         return fe switch
         {
             CheckBox cb => $"{name}, {(cb.IsChecked == true ? "marcado" : "sin marcar")}",
-            ComboBox => $"Lista desplegable: {name}",
+            ComboBox cmb => cmb.SelectedItem is ComboBoxItem cbi && cbi.Content is not null
+                ? $"Lista desplegable {name}, seleccionado: {cbi.Content}"
+                : $"Lista desplegable: {name}",
+            TextBox tb when tb.IsReadOnly => string.IsNullOrWhiteSpace(tb.Text)
+                ? $"Texto de solo lectura: {name}"
+                : $"{name}: {tb.Text}",
             TextBox => $"Campo de texto: {name}",
             _ => name
         };

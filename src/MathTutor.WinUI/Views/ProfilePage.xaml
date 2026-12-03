@@ -159,10 +159,10 @@
                                           Click="ChkDisability_Changed"
                                           GotFocus="Control_GotFocus" />
                                 <CheckBox x:Name="ChkDisabilityMotor"
-                                          Content="🖐️ Discapacidad Motriz (Dificultad motora fina)"
+                                          Content="🖐️ Discapacidad motriz: dificultades motoras finas"
                                           FontSize="{ThemeResource AppBaseFontSize}"
                                           Margin="0,3"
-                                          AutomationProperties.Name="Discapacidad Motriz, Dificultad motora fina"
+                                          AutomationProperties.Name="Discapacidad motriz: dificultades motoras finas"
                                           Click="ChkDisability_Changed"
                                           GotFocus="Control_GotFocus" />
                                 <CheckBox x:Name="ChkDisabilityIntellectual"

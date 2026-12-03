@@ -51,12 +51,15 @@ public sealed partial class ProfilePage : Page
 
         DispatcherQueue.TryEnqueue(
             Microsoft.UI.Dispatching.DispatcherQueuePriority.Low,
-            () => TxtName.Focus(FocusState.Programmatic));
-
-        _acc.Announce(
-            "Bienvenido a MathTutor. Pantalla de caracterización del alumno. Presiona Tab para navegar por las opciones.",
-            speak: true,
-            playTone: true);
+            () =>
+            {
+                if (!IsLoaded) return;
+                TxtName.Focus(FocusState.Programmatic);
+                _acc.Announce(
+                    "Bienvenido a MathTutor. Caracterización del alumno. Escribe tu nombre o apodo y presiona Tab para navegar por las opciones.",
+                    speak: true,
+                    playTone: true);
+            });
     }
 
     private void PopulateDropdowns()

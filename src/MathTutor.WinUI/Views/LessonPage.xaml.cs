@@ -78,7 +78,12 @@ public sealed partial class LessonPage : Page
         CardStep2.Visibility = _currentStep == 2 ? Visibility.Visible : Visibility.Collapsed;
         CardStep3.Visibility = _currentStep == 3 ? Visibility.Visible : Visibility.Collapsed;
 
+        bool hadFocusOnPrevious = ReferenceEquals(FocusManager.GetFocusedElement(XamlRoot), BtnPreviousStep);
         BtnPreviousStep.IsEnabled = _currentStep > 1;
+        if (!BtnPreviousStep.IsEnabled && hadFocusOnPrevious)
+        {
+            BtnNextOrStart.Focus(FocusState.Programmatic);
+        }
 
         if (_currentStep < TotalSteps)
         {
@@ -110,9 +115,9 @@ public sealed partial class LessonPage : Page
 
         string speechMessage = _currentStep switch
         {
-            1 => $"Paso 1 de 3. Etapa: {_topic.StageLabel}. Historia de la misión: {_adaptive.GetAdaptedTopicTitle(_topic, _acc.CurrentProfile)}. Cosmo dice: {TxtNarrativeStory.Text}. Presiona Enter o Espacio en el botón Continuar para avanzar.",
-            2 => $"Paso 2 de 3. El Secreto Matemático: {TxtCoreConcept.Text}. Presiona Enter o Espacio en el botón Continuar para ver el ejemplo guiado, o Flecha arriba para volver.",
-            3 => $"Paso 3 de 3. Ejemplo guiado con Cosmo: {TxtGuidedExample.Text}. ¡Ejemplo guiado completado! Presiona Enter o Espacio en el botón Jugar para comenzar, o Flecha arriba para repasar.",
+            1 => $"Paso 1 de 3. Etapa: {_topic.StageLabel}. Historia de la misión: {_adaptive.GetAdaptedTopicTitle(_topic, _acc.CurrentProfile)}. Cosmo dice: {TxtNarrativeStory.Text}. Presiona Enter o Espacio en el botón Avanzar al paso 2 de 3, o Flecha abajo para continuar.",
+            2 => $"Paso 2 de 3. El Secreto Matemático: {TxtCoreConcept.Text}. Presiona Enter o Espacio en el botón Avanzar al paso 3 de 3, o Flecha arriba para volver.",
+            3 => $"Paso 3 de 3. Ejemplo guiado con Cosmo: {TxtGuidedExample.Text}. ¡Ejemplo guiado completado! Presiona Enter o Espacio en el botón Comenzar el juego y los ejercicios, o Flecha arriba para repasar.",
             _ => string.Empty
         };
 
@@ -213,6 +218,13 @@ public sealed partial class LessonPage : Page
                 AdvanceStepOrStartGame();
             }
             return;
+        }
+
+        if (e.Key is VirtualKey.Enter or VirtualKey.Space &&
+            FocusManager.GetFocusedElement(XamlRoot) is not Button)
+        {
+            e.Handled = true;
+            AdvanceStepOrStartGame();
         }
     }
 

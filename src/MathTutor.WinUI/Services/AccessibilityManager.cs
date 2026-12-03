@@ -93,6 +93,24 @@ public class AccessibilityManager
         return false;
     }
 
+    private long _suppressFocusSpeechUntilTicks;
+
+    public bool ShouldSuppressFocusSpeech => Environment.TickCount64 < _suppressFocusSpeechUntilTicks;
+
+    public void SuppressFocusSpeech(int durationMs = 1500)
+    {
+        long target = Environment.TickCount64 + durationMs;
+        if (target > _suppressFocusSpeechUntilTicks)
+        {
+            _suppressFocusSpeechUntilTicks = target;
+        }
+    }
+
+    public void ClearFocusSpeechSuppression()
+    {
+        _suppressFocusSpeechUntilTicks = 0;
+    }
+
     /// <summary>
     /// Envía un anuncio separando Canal B (lector de pantalla, según la preferencia)
     /// y Canal A (efectos de audio internos del juego, controlados por F2).
@@ -112,6 +130,7 @@ public class AccessibilityManager
         // Canal B / Canal A (voz interna de respaldo si no hay lector externo)
         if (speak && (IsScreenReaderIntegrationEnabled || IsInternalAudioEnabled))
         {
+            SuppressFocusSpeech();
             Speech.Speak(message, interruptPrevious: true, immediateLiveRegion: false);
         }
     }
@@ -127,6 +146,7 @@ public class AccessibilityManager
 
         if (IsScreenReaderIntegrationEnabled || IsInternalAudioEnabled)
         {
+            SuppressFocusSpeech();
             Speech.SpeakAssertive(message);
         }
     }
@@ -180,23 +200,34 @@ public class AccessibilityManager
 
         if (!enableAll)
         {
-            // Anunciar antes de silenciar para que el usuario escuche la confirmación.
-            Speech.SpeakAssertive("Voz, lector de pantalla y sonidos silenciados en esta sesión.");
-            IsInternalAudioEnabled = false;
-            IsScreenReaderIntegrationEnabled = false;
+            Audio.ClearPendingCues();
             Audio.Enabled = false;
             Audio.MusicEnabled = false;
+
+            const string muteMsg = "Voz, lector de pantalla y sonidos silenciados en esta sesión.";
+            AnnouncementMade?.Invoke(muteMsg);
+            if (IsScreenReaderIntegrationEnabled || IsInternalAudioEnabled)
+            {
+                Speech.SpeakAssertive(muteMsg);
+            }
+
+            IsInternalAudioEnabled = false;
+            IsScreenReaderIntegrationEnabled = false;
             Speech.IsInternalVoiceEnabled = false;
-            Speech.Stop();
             return;
         }
 
-        IsInternalAudioEnabled = true;
-        IsScreenReaderIntegrationEnabled = true;
-        Audio.Enabled = true;
-        Audio.MusicEnabled = CurrentProfile.Preferences.PlayAudioCues;
-        Speech.IsInternalVoiceEnabled = true;
-        AnnounceAssertive("Voz, lector de pantalla y sonidos activados.");
+        bool profileVoice = CurrentProfile.Preferences.EnableVoiceSynthesis;
+        bool profileSr = CurrentProfile.Preferences.ScreenReaderAnnouncements;
+        bool profileAudio = CurrentProfile.Preferences.PlayAudioCues;
+
+        IsInternalAudioEnabled = profileVoice || profileAudio;
+        IsScreenReaderIntegrationEnabled = profileSr;
+        Audio.Enabled = profileAudio;
+        Audio.MusicEnabled = profileAudio;
+        Speech.IsInternalVoiceEnabled = profileVoice;
+
+        AnnounceAssertive("Audio y voz restaurados según la configuración del perfil.");
     }
 
     public void ApplySystemHighContrast(bool highContrast, bool useDarkScheme)

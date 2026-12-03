@@ -23,6 +23,7 @@ public class TopicDisplayItem
     public string ActionButtonLabel { get; set; } = "🚀 Entrar a Jugar";
     public string AccessibleButtonName { get; set; } = string.Empty;
     public string AccessibleActionName { get; set; } = string.Empty;
+    public bool IsUnlocked { get; set; } = true;
 }
 
 public sealed partial class MenuPage : Page
@@ -34,6 +35,7 @@ public sealed partial class MenuPage : Page
     private readonly AccessibilityManager _acc = AccessibilityManager.Instance;
     private readonly CurriculumService _curriculum = new();
     private readonly AdaptiveEngine _adaptive = new();
+    private readonly RewardService _rewards = new();
 
     public MenuPage()
     {
@@ -91,13 +93,15 @@ public sealed partial class MenuPage : Page
             ? _curriculum.GetTopicsForAge(profile.Age, profile.Disabilities, profile.CompletedLessonIds)
             : _curriculum.GetTopicsForAge(profile.Age, profile.Disability, profile.CompletedLessonIds);
 
-        var orderedTopics = allowedTopics
-            .OrderByDescending(t => t.Level == profile.CurrentLevel)
-            .ToList();
+        var allowedTopicIds = allowedTopics.Select(t => t.Id).ToHashSet();
+        var unlockedByTopicId = _rewards.GetRealmStations(profile, allowedTopicIds)
+            .Where(s => allowedTopicIds.Contains(s.TopicId))
+            .GroupBy(s => s.TopicId)
+            .ToDictionary(g => g.Key, g => RewardService.IsStationUnlocked(g.First()));
 
         var displayList = new List<TopicDisplayItem>();
 
-        foreach (var t in orderedTopics)
+        foreach (var t in allowedTopics)
         {
             string concept = _adaptive.GetAdaptedConceptExplanation(t, profile);
             if (concept.Length > 140)
@@ -111,25 +115,46 @@ public sealed partial class MenuPage : Page
                 : string.Empty;
             bool isCompleted = profile.CompletedLessonIds.Contains(t.Id);
             bool isCurrentLevel = t.Level == profile.CurrentLevel;
+            bool isUnlocked = !unlockedByTopicId.TryGetValue(t.Id, out bool foundUnlocked) || foundUnlocked;
 
             int earnedStars = profile.LessonStarRatings.TryGetValue(t.Id, out int stars) ? stars : 0;
-            string statusBadge = isCompleted
-                ? (earnedStars > 0
+            string adaptedTitle = _adaptive.GetAdaptedTopicTitle(t, profile);
+
+            string statusBadge;
+            string btnLabel;
+            string accessibleName;
+            string accessibleAction;
+
+            if (!isUnlocked)
+            {
+                statusBadge = "🔒 Misión por Desbloquear";
+                btnLabel = "🔒 Bloqueada";
+                accessibleName = $"Misión bloqueada: {adaptedTitle}. Etapa: {t.StageLabel}. Completa la misión anterior para desbloquearla";
+                accessibleAction = $"Bloqueada: {adaptedTitle}";
+            }
+            else if (isCompleted)
+            {
+                statusBadge = earnedStars > 0
                     ? $"✅ ¡Misión Completada con Éxito! ({RewardService.FormatStarsCount(earnedStars)})"
-                    : "✅ ¡Misión Completada con Éxito! (⭐)")
-                : isCurrentLevel
+                    : "✅ ¡Misión Completada con Éxito! (⭐)";
+                btnLabel = "🔄 Volver a Jugar";
+                string starsSpoken = earnedStars > 0
+                    ? $" con {RewardService.FormatStarsCount(earnedStars).ToLowerInvariant()}"
+                    : string.Empty;
+                accessibleName = $"Misión completada{starsSpoken}: {adaptedTitle}. Etapa: {t.StageLabel}";
+                accessibleAction = $"Volver a jugar: {adaptedTitle}. Etapa: {t.StageLabel}";
+            }
+            else
+            {
+                statusBadge = isCurrentLevel
                     ? "🎯 Recomendada para tu Grado Actual"
                     : "🧭 Misión Disponible para Explorar";
+                btnLabel = "🚀 Entrar a Jugar";
+                string cleanState = isCurrentLevel ? "Misión recomendada" : "Misión disponible";
+                accessibleName = $"{cleanState}: {adaptedTitle}. Etapa: {t.StageLabel}";
+                accessibleAction = $"Comenzar la misión: {adaptedTitle}. Etapa: {t.StageLabel}";
+            }
 
-            string btnLabel = isCompleted ? "🔄 Volver a Jugar" : "🚀 Entrar a Jugar";
-
-            string cleanState = isCompleted
-                ? "Misión completada"
-                : isCurrentLevel
-                    ? "Misión recomendada"
-                    : "Misión disponible";
-
-            string adaptedTitle = _adaptive.GetAdaptedTopicTitle(t, profile);
             displayList.Add(new TopicDisplayItem
             {
                 TopicId = t.Id,
@@ -139,10 +164,9 @@ public sealed partial class MenuPage : Page
                 PrinciplesSnippet = principles,
                 StatusBadgeText = statusBadge,
                 ActionButtonLabel = btnLabel,
-                AccessibleButtonName = $"{cleanState}: {adaptedTitle}. Etapa: {t.StageLabel}",
-                AccessibleActionName = isCompleted
-                    ? $"Volver a jugar: {adaptedTitle}. Etapa: {t.StageLabel}"
-                    : $"Comenzar la misión: {adaptedTitle}. Etapa: {t.StageLabel}"
+                AccessibleButtonName = accessibleName,
+                AccessibleActionName = accessibleAction,
+                IsUnlocked = isUnlocked
             });
         }
 
@@ -157,8 +181,6 @@ public sealed partial class MenuPage : Page
             ItemsTopics.SelectedIndex = restoreIndex >= 0 ? restoreIndex : 0;
         }
 
-        DispatcherQueue.TryEnqueue(FocusFirstMissionItem);
-
         int failedCount = profile.FailedExerciseIds.Count;
         BtnReviewFailed.Visibility = failedCount > 0 ? Visibility.Visible : Visibility.Collapsed;
         if (failedCount > 0)
@@ -168,19 +190,21 @@ public sealed partial class MenuPage : Page
         }
 
         int completedCount = allowedTopics.Count(t => profile.CompletedLessonIds.Contains(t.Id));
-        if (!announceWelcome)
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
-            // Vuelta implícita al menú (botón de navegación): la locución
-            // larga de bienvenida solo ocurre al llegar de verdad al menú.
-            return;
-        }
+            if (!IsLoaded) return;
+            FocusFirstMissionItem();
 
-        _acc.Announce(
-            $"Bienvenido a MathTutor, {profile.Name}. Menú de misiones para {GetAcademicLevelName(profile.CurrentLevel)}. " +
-            $"Tienes {profile.StarsTotal} estrellas y {completedCount} de {allowedTopics.Count} misiones completadas. " +
-            "Usa las flechas arriba y abajo para elegir misión y presiona Enter para comenzar.",
-            speak: true,
-            playTone: true);
+            if (!announceWelcome)
+                return;
+
+            _acc.Announce(
+                $"Bienvenido a MathTutor, {profile.Name}. Menú de misiones para {GetAcademicLevelName(profile.CurrentLevel)}. " +
+                $"Tienes {profile.StarsTotal} estrellas y {completedCount} de {allowedTopics.Count} misiones completadas. " +
+                "Usa las flechas arriba y abajo para elegir misión y presiona Enter para comenzar.",
+                speak: true,
+                playTone: true);
+        });
     }
 
     public void FocusInitialElement() => FocusFirstMissionItem();
@@ -195,7 +219,7 @@ public sealed partial class MenuPage : Page
             }
 
             ItemsTopics.ScrollIntoView(ItemsTopics.SelectedItem);
-            // UpdateLayout omitido para prevenir ciclo de layout en navegación rápida
+            ItemsTopics.UpdateLayout();
 
             if (ItemsTopics.ContainerFromIndex(ItemsTopics.SelectedIndex) is ListViewItem firstItem)
             {
@@ -227,8 +251,7 @@ public sealed partial class MenuPage : Page
         if (ItemsTopics.SelectedItem is TopicDisplayItem selected && !string.IsNullOrEmpty(selected.TopicId))
         {
             e.Handled = true;
-            _acc.Audio.PlayNavigationClick();
-            App.Navigation.RequestTopic(selected.TopicId);
+            TryOpenTopic(selected);
         }
     }
 
@@ -242,12 +265,32 @@ public sealed partial class MenuPage : Page
 
     private void BtnEnterTopic_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is Button btn && btn.Tag is string topicId)
+        if (sender is Button btn && btn.Tag is string topicId &&
+            ItemsTopics.ItemsSource is IEnumerable<TopicDisplayItem> items)
         {
+            var selected = items.FirstOrDefault(i => i.TopicId == topicId);
+            if (selected is not null)
+            {
+                TryOpenTopic(selected);
+                return;
+            }
 
             _acc.Audio.PlayNavigationClick();
             App.Navigation.RequestTopic(topicId);
         }
+    }
+
+    private void TryOpenTopic(TopicDisplayItem item)
+    {
+        if (!item.IsUnlocked)
+        {
+            _acc.Audio.PlayErrorChord();
+            _acc.AnnounceAssertive($"Misión bloqueada. Completa primero la misión anterior para desbloquear {item.Title}.");
+            return;
+        }
+
+        _acc.Audio.PlayNavigationClick();
+        App.Navigation.RequestTopic(item.TopicId);
     }
 
     private void BtnOpenRealmMap_Click(object sender, RoutedEventArgs e)

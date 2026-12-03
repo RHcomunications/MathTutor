@@ -23,15 +23,6 @@ public class SpeechService : IDisposable
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool SystemParametersInfo(uint uiAction, uint uiParam, ref bool pvParam, uint fWinIni);
 
-    [DllImport("nvdaControllerClient64.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
-    private static extern int nvdaController_testIfRunning();
-
-    [DllImport("nvdaControllerClient64.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
-    private static extern int nvdaController_speakText(string text);
-
-    [DllImport("nvdaControllerClient64.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
-    private static extern int nvdaController_cancelSpeech();
-
     private bool _enabled = true;
     private bool _internalVoiceEnabled = true;
     private int _speechRate = -1;
@@ -40,8 +31,6 @@ public class SpeechService : IDisposable
     private bool _jawsInitialized;
     private bool _jawsFailed;
     private bool _jawsDetected;
-    private bool _nvdaClientDllAvailable = true;
-    private bool _nvdaControllerActive;
     private SpeechSynthesizer? _internalSynthesizer;
     private MediaPlayer? _internalPlayer;
     private CancellationTokenSource? _internalSpeechCts;
@@ -164,22 +153,18 @@ public class SpeechService : IDisposable
 
         if (_enabled)
         {
-            // 1. Si NVDA Controller Client DLL está presente y NVDA responde por RPC directo:
-            if (TrySpeakViaNvdaController(text, interruptPrevious))
-                return;
-
-            // 2. Si JAWS está en ejecución y responde por su API COM nativa (FreedomScientific.JawsApi):
+            // 1. Si JAWS está en ejecución y responde por su API COM nativa (FreedomSci.JawsApi):
             if (TrySpeakViaJawsCom(text, interruptPrevious))
                 return;
 
-            // 3. Canal nativo universal de Windows (Microsoft UI Automation LiveRegionChanged):
+            // 2. Canal nativo universal de Windows (Microsoft UI Automation LiveRegionChanged):
             // Soportado nativamente por NVDA, JAWS y Narrador de Windows en WinUI 3 sin requerir DLLs externas.
             UiAutomationAnnouncer?.Invoke(text, immediateLiveRegion);
         }
 
-        // 4. Canal A (respaldo interno): si no se detecta lector de pantalla externo activo,
-        // sintetizar voz propia con Windows.Media.SpeechSynthesis.
-        if (_internalVoiceEnabled && !IsExternalScreenReaderActive())
+        // 4. Canal A (respaldo interno): sintetizar voz propia con Windows.Media.SpeechSynthesis
+        // cuando no hay lector externo activo o cuando los anuncios al lector están desactivados.
+        if (_internalVoiceEnabled && (!_enabled || !IsExternalScreenReaderActive()))
         {
             _ = SpeakInternalAsync(text, interruptPrevious);
         }
@@ -213,24 +198,6 @@ public class SpeechService : IDisposable
     /// </summary>
     public void Stop()
     {
-        if (_nvdaClientDllAvailable)
-        {
-            try
-            {
-                if (nvdaController_testIfRunning() == 0)
-                {
-                    nvdaController_cancelSpeech();
-                }
-            }
-            catch (DllNotFoundException)
-            {
-                _nvdaClientDllAvailable = false;
-            }
-            catch
-            {
-            }
-        }
-
         if (_jawsComObject != null)
         {
             try
@@ -243,49 +210,6 @@ public class SpeechService : IDisposable
         }
 
         StopInternalVoice();
-    }
-
-    private bool TrySpeakViaNvdaController(string text, bool interrupt)
-    {
-        if (!_nvdaClientDllAvailable)
-            return false;
-
-        try
-        {
-            // Handshake RPC latched: tras una primera respuesta positiva se evita
-            // el ping por cada locución (honestidad: si el latch está activo,
-            // la locución por NVDA se intenta de forma directa).
-            if (!(_nvdaControllerActive || nvdaController_testIfRunning() == 0))
-                return false;
-
-            if (interrupt)
-            {
-                nvdaController_cancelSpeech();
-            }
-
-            // El latch solo se activa con una locución real exitosa: si NVDA se
-            // cierra durante la sesión, la siguiente locución reintenta el
-            // handshake en lugar de fallar en silencio.
-            bool spoken = nvdaController_speakText(text) == 0;
-            _nvdaControllerActive = spoken;
-            return spoken;
-        }
-        catch (DllNotFoundException)
-        {
-            _nvdaClientDllAvailable = false;
-            _nvdaControllerActive = false;
-        }
-        catch (EntryPointNotFoundException)
-        {
-            _nvdaClientDllAvailable = false;
-            _nvdaControllerActive = false;
-        }
-        catch
-        {
-            _nvdaControllerActive = false;
-        }
-
-        return false;
     }
 
     private bool TrySpeakViaJawsCom(string text, bool interrupt)
@@ -306,7 +230,7 @@ public class SpeechService : IDisposable
             if (!_jawsInitialized)
             {
                 _jawsInitialized = true;
-                var jawsType = Type.GetTypeFromProgID("FreedomScientific.JawsApi");
+                var jawsType = Type.GetTypeFromProgID("FreedomSci.JawsApi");
                 _jawsComObject = jawsType != null ? Activator.CreateInstance(jawsType) : null;
                 if (_jawsComObject == null)
                 {

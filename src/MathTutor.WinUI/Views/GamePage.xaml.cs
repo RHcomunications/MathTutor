@@ -11,6 +11,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Windows.System;
 
@@ -61,20 +62,43 @@ public sealed class GameItemView : INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 }
 
-public sealed class GameOptionView
+public sealed class GameOptionView : INotifyPropertyChanged
 {
     public ExerciseOption Option { get; init; } = new();
     public string Shortcut { get; init; } = string.Empty;
-    public bool IsWrong { get; init; }
+    public bool IsWrong { get; private set; }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
 
     public string ButtonText => IsWrong
         ? $"✗ [{Shortcut}]  {Option.Label}"
         : $"[{Shortcut}]  {Option.Label}";
 
-    public string AccessibleName => string.IsNullOrWhiteSpace(Option.AccessibleDescription)
-        ? $"Opción {Shortcut}: {Option.Label}"
-        : $"Opción {Shortcut}: {Option.AccessibleDescription}";
-    public string HelpText => $"Usa las flechas arriba y abajo para recorrer las respuestas. Presiona la tecla {Shortcut} o Enter para elegir esta respuesta";
+    public string AccessibleName
+    {
+        get
+        {
+            string label = string.IsNullOrWhiteSpace(Option.AccessibleDescription)
+                ? Option.Label
+                : Option.AccessibleDescription;
+            return IsWrong
+                ? $"{label} (ya probada, incorrecta), tecla {Shortcut}"
+                : $"{label}, tecla {Shortcut}";
+        }
+    }
+
+    public string HelpText => $"Usa las flechas para recorrer las respuestas. Presiona {Shortcut} o Enter para elegir esta opción";
+
+    public void MarkWrong()
+    {
+        if (IsWrong)
+            return;
+
+        IsWrong = true;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsWrong)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ButtonText)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AccessibleName)));
+    }
 }
 
 public sealed partial class GamePage : Page
@@ -99,6 +123,7 @@ public sealed partial class GamePage : Page
     private bool _successVisible;
     private List<GameItemView> _groupAViews = new();
     private List<GameItemView> _groupBViews = new();
+    private List<GameOptionView> _optionViews = new();
     private string? _lastCueKey;
     private DateTime _lastCueTime;
 
@@ -201,17 +226,15 @@ public sealed partial class GamePage : Page
         RenderManipulableItems();
         RenderOptions();
 
-        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, FocusInitialElement);
-
-        string optionsSpeech = BuildOptionsAnnouncement(_currentOptions, profile.Preferences.SimplifiedKeyboardNavigation);
         string fullSpeech = $"{_currentExercise.Title}. {adaptedInstruction}.";
-        if (!string.IsNullOrEmpty(optionsSpeech))
-        {
-            fullSpeech += $" {optionsSpeech}";
-        }
 
-        _acc.Announce(fullSpeech, speak: true, playTone: true);
-        PlayPatternSequence(startDelayMs: 900);
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (!IsLoaded) return;
+            FocusInitialElement();
+            _acc.Announce(fullSpeech, speak: true, playTone: true);
+            PlayPatternSequence(startDelayMs: 900);
+        });
     }
 
     private bool IsPatternExercise() => _topic?.Id == "kinder_patterns_01";
@@ -241,9 +264,7 @@ public sealed partial class GamePage : Page
 
         BorderManipulables.Visibility = totalItems > 0 ? Visibility.Visible : Visibility.Collapsed;
 
-        bool isCardinalCounting = (_currentExercise.Level == AcademicLevel.Kindergarten ||
-                                   _currentExercise.GameType == GamePlayType.InteractiveCounting) &&
-                                  _currentExercise.GameType != GamePlayType.PatternAndLoopSeed;
+        bool isCardinalCounting = _currentExercise.GameType == GamePlayType.InteractiveCounting;
         bool isSymbolicAdvanced = !isCardinalCounting;
 
         bool isHearing = _acc.CurrentProfile.HasDisability(DisabilityType.Hearing);
@@ -403,33 +424,66 @@ public sealed partial class GamePage : Page
         if (currentIndex < 0)
             return;
 
-        int nextIndex = Math.Clamp(
-            currentIndex + (e.Key is VirtualKey.Right or VirtualKey.Down ? 1 : -1),
-            0,
-            items.Count - 1);
+        int rawNext = currentIndex + (e.Key is VirtualKey.Right or VirtualKey.Down ? 1 : -1);
+        if (rawNext >= items.Count)
+        {
+            if (FocusOptionAt(0))
+            {
+                _acc.Audio.PlayNavigationClick();
+            }
+            return;
+        }
 
+        int nextIndex = Math.Clamp(rawNext, 0, items.Count - 1);
         if (nextIndex != currentIndex && FocusItemAt(nextIndex))
         {
             _acc.Audio.PlayNavigationClick();
         }
     }
 
+    private static Button? GetButtonAt(ItemsControl control, int index)
+    {
+        if (index < 0 || control.ContainerFromIndex(index) is not DependencyObject container)
+            return null;
+
+        if (container is Button directButton)
+            return directButton;
+
+        int childCount = VisualTreeHelper.GetChildrenCount(container);
+        for (int i = 0; i < childCount; i++)
+        {
+            if (VisualTreeHelper.GetChild(container, i) is Button btn)
+                return btn;
+        }
+
+        return null;
+    }
+
     private bool FocusItemAt(int index)
     {
         if (index < _groupAViews.Count)
         {
-            return ItemsGroupA.GetOrCreateElement(index) is Button groupAButton &&
+            ItemsGroupA.UpdateLayout();
+            return GetButtonAt(ItemsGroupA, index) is Button groupAButton &&
                    groupAButton.Focus(FocusState.Programmatic);
         }
 
         int groupBIndex = index - _groupAViews.Count;
         if (groupBIndex >= 0 && groupBIndex < _groupBViews.Count)
         {
-            return ItemsGroupB.GetOrCreateElement(groupBIndex) is Button groupBButton &&
+            ItemsGroupB.UpdateLayout();
+            return GetButtonAt(ItemsGroupB, groupBIndex) is Button groupBButton &&
                    groupBButton.Focus(FocusState.Programmatic);
         }
 
         return false;
+    }
+
+    private bool FocusOptionAt(int index)
+    {
+        ItemsOptions.UpdateLayout();
+        return GetButtonAt(ItemsOptions, index) is Button optionButton &&
+               optionButton.Focus(FocusState.Programmatic);
     }
 
     private void RenderOptions()
@@ -439,22 +493,27 @@ public sealed partial class GamePage : Page
         var profile = _acc.CurrentProfile;
         _currentOptions = _adaptive.GetAdaptedOptions(_currentExercise, profile);
 
-        var views = new List<GameOptionView>();
+        _optionViews = new List<GameOptionView>();
         for (int i = 0; i < _currentOptions.Count; i++)
         {
             var option = _currentOptions[i];
             string shortcut = (i + 1).ToString();
             option.AccessibleKeyShortcut = shortcut;
 
-            views.Add(new GameOptionView
+            var view = new GameOptionView
             {
                 Option = option,
-                Shortcut = shortcut,
-                IsWrong = _wrongOptions.Contains(option.Id)
-            });
+                Shortcut = shortcut
+            };
+            if (_wrongOptions.Contains(option.Id))
+            {
+                view.MarkWrong();
+            }
+
+            _optionViews.Add(view);
         }
 
-        ItemsOptions.ItemsSource = views;
+        ItemsOptions.ItemsSource = _optionViews;
     }
 
     private void Option_Click(object sender, RoutedEventArgs e)
@@ -517,21 +576,23 @@ public sealed partial class GamePage : Page
         string feedbackMessage = $"{option.SpeechFeedback} {hintLabel} de Cosmo: {hint}";
         TxtHintMessage.Text = $"Incorrecto. Cosmo te explica por qué no es {option.Label}:\n• {option.SpeechFeedback}\n• {hintLabel}: {hint}";
 
-        RenderOptions();
+        var optionView = _optionViews.FirstOrDefault(v => v.Option.Id == option.Id);
+        optionView?.MarkWrong();
+
         DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
+            if (!IsLoaded || _answerLocked || _successVisible)
+                return;
+
             BorderHintBanner.StartBringIntoView();
-            // Conservar el foco en la opción que el alumno ya estaba probando:
-            // saltar de regreso a la primera opción desorienta a lectores de pantalla
-            // y a usuarios de teclado a mitad del recorrido.
             int pressedIndex = _currentOptions.FindIndex(o => o.Id == option.Id);
-            if (pressedIndex >= 0 && ItemsOptions.TryGetElement(pressedIndex) is Button pressedOption)
+            if (pressedIndex >= 0 && GetButtonAt(ItemsOptions, pressedIndex) is Button pressedOption)
             {
                 pressedOption.Focus(FocusState.Programmatic);
                 return;
             }
 
-            if (ItemsOptions.TryGetElement(0) is Button firstOption)
+            if (GetButtonAt(ItemsOptions, 0) is Button firstOption)
             {
                 firstOption.Focus(FocusState.Programmatic);
             }
@@ -546,17 +607,30 @@ public sealed partial class GamePage : Page
             return;
 
         e.Handled = true;
-        if (_answerLocked || _successVisible || e.Key is VirtualKey.Left or VirtualKey.Right)
+        if (_answerLocked || _successVisible)
             return;
 
         var focused = FocusManager.GetFocusedElement(XamlRoot);
         for (int i = 0; i < _currentOptions.Count; i++)
         {
-            if (!ReferenceEquals(ItemsOptions.TryGetElement(i), focused))
+            if (!ReferenceEquals(GetButtonAt(ItemsOptions, i), focused))
                 continue;
 
-            int next = Math.Clamp(i + (e.Key == VirtualKey.Down ? 1 : -1), 0, _currentOptions.Count - 1);
-            if (next != i && ItemsOptions.GetOrCreateElement(next) is Button option &&
+            int delta = e.Key is VirtualKey.Down or VirtualKey.Right ? 1 : -1;
+            int rawNext = i + delta;
+
+            if (rawNext < 0)
+            {
+                int totalManipulables = _groupAViews.Count + _groupBViews.Count;
+                if (totalManipulables > 0 && FocusItemAt(totalManipulables - 1))
+                {
+                    _acc.Audio.PlayNavigationClick();
+                }
+                return;
+            }
+
+            int next = Math.Clamp(rawNext, 0, _currentOptions.Count - 1);
+            if (next != i && GetButtonAt(ItemsOptions, next) is Button option &&
                 option.Focus(FocusState.Keyboard))
             {
                 _acc.Audio.PlayNavigationClick();
@@ -614,9 +688,8 @@ public sealed partial class GamePage : Page
             return;
         }
 
-        if (ItemsOptions.GetOrCreateElement(0) is Button firstOption)
+        if (FocusOptionAt(0))
         {
-            firstOption.Focus(FocusState.Programmatic);
             return;
         }
 
@@ -691,6 +764,10 @@ public sealed partial class GamePage : Page
 
     private void BtnNextExercise_Click(object sender, RoutedEventArgs e)
     {
+        if (!_successVisible)
+            return;
+
+        _successVisible = false;
         _exerciseIndex++;
         LoadExerciseAtCurrentIndex();
     }

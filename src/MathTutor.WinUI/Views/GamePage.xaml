@@ -141,17 +141,20 @@
                                Foreground="{ThemeResource AppTextSecondaryBrush}"
                                TextWrapping="Wrap" />
 
-                    <ItemsRepeater x:Name="ItemsGroupA" HorizontalAlignment="Stretch">
-                        <ItemsRepeater.Layout>
-                            <UniformGridLayout MinItemWidth="170"
-                                               MinItemHeight="85"
-                                               MinRowSpacing="12"
-                                               MinColumnSpacing="12"
-                                               ItemsStretch="Fill" />
-                        </ItemsRepeater.Layout>
-                        <ItemsRepeater.ItemTemplate>
+                    <ItemsControl x:Name="ItemsGroupA" HorizontalAlignment="Stretch">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <VariableSizedWrapGrid Orientation="Horizontal"
+                                                       ItemWidth="190"
+                                                       ItemHeight="110" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="local:GameItemView">
                                 <Button Style="{StaticResource AccessibleGameOptionButton}"
+                                        Margin="6"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch"
                                         Tag="{x:Bind}"
                                         Click="Item_Click"
                                         GotFocus="Item_GotFocus"
@@ -161,7 +164,8 @@
                                     <StackPanel HorizontalAlignment="Center" Spacing="4">
                                         <TextBlock Text="{x:Bind EmojiSymbol}"
                                                    FontSize="38"
-                                                   HorizontalAlignment="Center" />
+                                                   HorizontalAlignment="Center"
+                                                   AutomationProperties.AccessibilityView="Raw" />
                                         <TextBlock Text="{x:Bind Label, Mode=OneWay}"
                                                    FontSize="{ThemeResource AppBaseFontSize}"
                                                    FontWeight="Bold"
@@ -172,8 +176,8 @@
                                     </StackPanel>
                                 </Button>
                             </DataTemplate>
-                        </ItemsRepeater.ItemTemplate>
-                    </ItemsRepeater>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
 
                     <StackPanel x:Name="PanelGroupBSeparator" Visibility="Collapsed" Spacing="8">
                         <TextBlock Text="➕ Agregamos este grupo:"
@@ -181,17 +185,20 @@
                                    FontWeight="Bold"
                                    Foreground="{ThemeResource AppAccentBrush}"
                                    HorizontalAlignment="Center" />
-                        <ItemsRepeater x:Name="ItemsGroupB" HorizontalAlignment="Stretch">
-                            <ItemsRepeater.Layout>
-                                <UniformGridLayout MinItemWidth="170"
-                                                   MinItemHeight="85"
-                                                   MinRowSpacing="12"
-                                                   MinColumnSpacing="12"
-                                                   ItemsStretch="Fill" />
-                            </ItemsRepeater.Layout>
-                            <ItemsRepeater.ItemTemplate>
+                        <ItemsControl x:Name="ItemsGroupB" HorizontalAlignment="Stretch">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VariableSizedWrapGrid Orientation="Horizontal"
+                                                           ItemWidth="190"
+                                                           ItemHeight="110" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="local:GameItemView">
                                     <Button Style="{StaticResource AccessibleGameOptionButton}"
+                                            Margin="6"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
                                             Tag="{x:Bind}"
                                             Click="Item_Click"
                                             GotFocus="Item_GotFocus"
@@ -201,7 +208,8 @@
                                         <StackPanel HorizontalAlignment="Center" Spacing="4">
                                             <TextBlock Text="{x:Bind EmojiSymbol}"
                                                        FontSize="38"
-                                                       HorizontalAlignment="Center" />
+                                                       HorizontalAlignment="Center"
+                                                       AutomationProperties.AccessibilityView="Raw" />
                                             <TextBlock Text="{x:Bind Label, Mode=OneWay}"
                                                        FontSize="{ThemeResource AppBaseFontSize}"
                                                        FontWeight="Bold"
@@ -212,8 +220,8 @@
                                         </StackPanel>
                                     </Button>
                                 </DataTemplate>
-                            </ItemsRepeater.ItemTemplate>
-                        </ItemsRepeater>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                 </StackPanel>
             </Border>
@@ -257,25 +265,24 @@
                                TextWrapping="Wrap"
                                AutomationProperties.HeadingLevel="Level2" />
 
-                    <ItemsRepeater x:Name="ItemsOptions" HorizontalAlignment="Center">
-                        <ItemsRepeater.Layout>
-                            <UniformGridLayout MinItemWidth="170"
-                                               MinItemHeight="70"
-                                               MinRowSpacing="12"
-                                               MinColumnSpacing="12"
-                                               ItemsStretch="Fill" />
-                        </ItemsRepeater.Layout>
-                        <ItemsRepeater.ItemTemplate>
+                    <ItemsControl x:Name="ItemsOptions" HorizontalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Vertical" Spacing="10" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="local:GameOptionView">
                                 <Button Style="{StaticResource AccessibleGameOptionButton}"
-                                        Content="{x:Bind ButtonText}"
+                                        MinWidth="320"
+                                        Content="{x:Bind ButtonText, Mode=OneWay}"
                                         Tag="{x:Bind}"
                                         Click="Option_Click"
-                                        AutomationProperties.Name="{x:Bind AccessibleName}"
-                                        AutomationProperties.HelpText="{x:Bind HelpText}" />
+                                        AutomationProperties.Name="{x:Bind AccessibleName, Mode=OneWay}"
+                                        AutomationProperties.HelpText="{x:Bind HelpText, Mode=OneWay}" />
                             </DataTemplate>
-                        </ItemsRepeater.ItemTemplate>
-                    </ItemsRepeater>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </StackPanel>
             </Border>
 
