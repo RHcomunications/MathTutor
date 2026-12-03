@@ -78,7 +78,7 @@ public sealed partial class LessonPage : Page
         CardStep2.Visibility = _currentStep == 2 ? Visibility.Visible : Visibility.Collapsed;
         CardStep3.Visibility = _currentStep == 3 ? Visibility.Visible : Visibility.Collapsed;
 
-        bool hadFocusOnPrevious = ReferenceEquals(FocusManager.GetFocusedElement(XamlRoot), BtnPreviousStep);
+        bool hadFocusOnPrevious = XamlRoot is not null && ReferenceEquals(FocusManager.GetFocusedElement(XamlRoot), BtnPreviousStep);
         BtnPreviousStep.IsEnabled = _currentStep > 1;
         if (!BtnPreviousStep.IsEnabled && hadFocusOnPrevious)
         {
@@ -185,7 +185,7 @@ public sealed partial class LessonPage : Page
     {
         // El texto de la lección es legible con el caret (Mays+Flechas);
         // mientras el foco esté en un TextBox no se secuestra ninguna tecla.
-        if (FocusManager.GetFocusedElement(XamlRoot) is TextBox)
+        if (XamlRoot is not null && FocusManager.GetFocusedElement(XamlRoot) is TextBox)
         {
             return;
         }
@@ -221,7 +221,7 @@ public sealed partial class LessonPage : Page
         }
 
         if (e.Key is VirtualKey.Enter or VirtualKey.Space &&
-            FocusManager.GetFocusedElement(XamlRoot) is not Button)
+            (XamlRoot is null || FocusManager.GetFocusedElement(XamlRoot) is not Button))
         {
             e.Handled = true;
             AdvanceStepOrStartGame();

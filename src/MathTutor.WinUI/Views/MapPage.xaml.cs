@@ -354,7 +354,7 @@ public sealed partial class MapPage : Page
         if (e.Key is not (VirtualKey.Enter or VirtualKey.Space))
             return;
 
-        if (FocusManager.GetFocusedElement(XamlRoot) is Button or ComboBox or CheckBox or TextBox)
+        if (XamlRoot is not null && FocusManager.GetFocusedElement(XamlRoot) is Button or ComboBox or CheckBox or TextBox)
             return;
 
         if (ItemsStations.SelectedItem is StationDisplayItem selected &&

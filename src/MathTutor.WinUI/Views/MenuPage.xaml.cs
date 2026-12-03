@@ -245,7 +245,7 @@ public sealed partial class MenuPage : Page
         if (e.Key != VirtualKey.Enter && e.Key != VirtualKey.Space)
             return;
 
-        if (FocusManager.GetFocusedElement(XamlRoot) is Button or ComboBox or CheckBox or TextBox)
+        if (XamlRoot is not null && FocusManager.GetFocusedElement(XamlRoot) is Button or ComboBox or CheckBox or TextBox)
             return;
 
         if (ItemsTopics.SelectedItem is TopicDisplayItem selected && !string.IsNullOrEmpty(selected.TopicId))

@@ -610,6 +610,9 @@ public sealed partial class GamePage : Page
         if (_answerLocked || _successVisible)
             return;
 
+        if (XamlRoot is null)
+            return;
+
         var focused = FocusManager.GetFocusedElement(XamlRoot);
         for (int i = 0; i < _currentOptions.Count; i++)
         {
