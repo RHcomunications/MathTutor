@@ -49,17 +49,12 @@ public sealed partial class ProfilePage : Page
         _snapshot = _acc.Storage.Load();
         BtnCancel.Visibility = _snapshot is not null ? Visibility.Visible : Visibility.Collapsed;
 
-        DispatcherQueue.TryEnqueue(
-            Microsoft.UI.Dispatching.DispatcherQueuePriority.Low,
-            () =>
-            {
-                if (!IsLoaded) return;
-                TxtName.Focus(FocusState.Programmatic);
-                _acc.Announce(
-                    "Bienvenido a MathTutor. Caracterización del alumno. Escribe tu nombre o apodo y presiona Tab para navegar por las opciones.",
-                    speak: true,
-                    playTone: true);
-            });
+        _acc.Announce(
+            "Caracterización del alumno. Bienvenido a MathTutor. Escribe tu nombre o apodo y presiona Tab para navegar por las opciones.",
+            speak: true,
+            playTone: true);
+
+        AccessibilityManager.ScheduleDeferredFocus(this, () => TxtName.Focus(FocusState.Programmatic));
     }
 
     private void PopulateDropdowns()

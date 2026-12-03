@@ -41,10 +41,10 @@ public sealed class GameItemView : INotifyPropertyChanged
             : $"{Item.AccessibleDescription}. Número {DisplayOrder}. Toca para contar.");
 
     public string HelpText => IsCounted
-        ? "Ya contaste este objeto. Usa las flechas o Tab para continuar con el siguiente."
+        ? "Ya contaste este objeto."
         : (IsSymbolicAdvanced
-            ? "Presiona espacio o enter para escuchar la descripción detallada del elemento y su nota musical"
-            : "Presiona espacio o enter para contar este objeto y escuchar su nota musical");
+            ? "Presiona Enter o Espacio para escuchar este elemento."
+            : "Presiona Enter o Espacio para contar este objeto y escuchar su nota.");
 
     public void MarkCounted()
     {
@@ -87,7 +87,7 @@ public sealed class GameOptionView : INotifyPropertyChanged
         }
     }
 
-    public string HelpText => $"Usa las flechas para recorrer las respuestas. Presiona {Shortcut} o Enter para elegir esta opción";
+    public string HelpText => $"Usa las flechas arriba y abajo para recorrer las respuestas. Presiona la tecla {Shortcut} o Enter para elegir esta opción";
 
     public void MarkWrong()
     {
@@ -227,14 +227,10 @@ public sealed partial class GamePage : Page
         RenderOptions();
 
         string fullSpeech = $"{_currentExercise.Title}. {adaptedInstruction}.";
+        _acc.Announce(fullSpeech, speak: true, playTone: true);
+        PlayPatternSequence(startDelayMs: 900);
 
-        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
-        {
-            if (!IsLoaded) return;
-            FocusInitialElement();
-            _acc.Announce(fullSpeech, speak: true, playTone: true);
-            PlayPatternSequence(startDelayMs: 900);
-        });
+        AccessibilityManager.ScheduleDeferredFocus(this, FocusInitialElement);
     }
 
     private bool IsPatternExercise() => _topic?.Id == "kinder_patterns_01";
@@ -351,32 +347,18 @@ public sealed partial class GamePage : Page
         }
         else
         {
+            string desc = !string.IsNullOrWhiteSpace(view.Item.AccessibleDescription)
+                ? view.Item.AccessibleDescription
+                : view.Item.Name;
             if (_currentExercise.ItemsGroupB.Count > 0)
             {
-                if (isGroupA)
-                {
-                    speech = $"Grupo 1, objeto {view.DisplayOrder}.";
-                    if (_countedCountGroupA == _currentExercise.ItemsGroupA.Count)
-                    {
-                        speech += $" ¡Terminaste el primer grupo! Hay {_currentExercise.ItemsGroupA.Count} en total.";
-                    }
-                }
-                else
-                {
-                    speech = $"Grupo 2, objeto {view.DisplayOrder}.";
-                    if (_countedCountGroupB == _currentExercise.ItemsGroupB.Count)
-                    {
-                        speech += $" ¡Terminaste el segundo grupo! Hay {_currentExercise.ItemsGroupB.Count} en total.";
-                    }
-                }
+                speech = isGroupA
+                    ? $"Grupo 1, objeto {view.DisplayOrder}. {desc}."
+                    : $"Grupo 2, objeto {view.DisplayOrder}. {desc}.";
             }
             else
             {
-                speech = $"¡{view.DisplayOrder}!";
-                if (_countedItemsCount == totalItems)
-                {
-                    speech += $" ¡Terminaste de contar todos! Hay {totalItems} en total. El último número es el total de la colección.";
-                }
+                speech = $"Objeto {view.DisplayOrder}. {desc}.";
             }
         }
 
@@ -393,9 +375,9 @@ public sealed partial class GamePage : Page
 
     private void Item_GotFocus(object sender, RoutedEventArgs e)
     {
-        if (sender is Button { Tag: GameItemView view })
+        if (IsLoaded && sender is Button { Tag: GameItemView })
         {
-            PlayItemCueOnce(view);
+            _acc.Audio.PlayNavigationClick();
         }
     }
 
@@ -424,17 +406,11 @@ public sealed partial class GamePage : Page
         if (currentIndex < 0)
             return;
 
-        int rawNext = currentIndex + (e.Key is VirtualKey.Right or VirtualKey.Down ? 1 : -1);
-        if (rawNext >= items.Count)
-        {
-            if (FocusOptionAt(0))
-            {
-                _acc.Audio.PlayNavigationClick();
-            }
-            return;
-        }
+        int nextIndex = Math.Clamp(
+            currentIndex + (e.Key is VirtualKey.Right or VirtualKey.Down ? 1 : -1),
+            0,
+            items.Count - 1);
 
-        int nextIndex = Math.Clamp(rawNext, 0, items.Count - 1);
         if (nextIndex != currentIndex && FocusItemAt(nextIndex))
         {
             _acc.Audio.PlayNavigationClick();
@@ -607,7 +583,7 @@ public sealed partial class GamePage : Page
             return;
 
         e.Handled = true;
-        if (_answerLocked || _successVisible)
+        if (_answerLocked || _successVisible || e.Key is VirtualKey.Left or VirtualKey.Right)
             return;
 
         if (XamlRoot is null)
@@ -619,20 +595,7 @@ public sealed partial class GamePage : Page
             if (!ReferenceEquals(GetButtonAt(ItemsOptions, i), focused))
                 continue;
 
-            int delta = e.Key is VirtualKey.Down or VirtualKey.Right ? 1 : -1;
-            int rawNext = i + delta;
-
-            if (rawNext < 0)
-            {
-                int totalManipulables = _groupAViews.Count + _groupBViews.Count;
-                if (totalManipulables > 0 && FocusItemAt(totalManipulables - 1))
-                {
-                    _acc.Audio.PlayNavigationClick();
-                }
-                return;
-            }
-
-            int next = Math.Clamp(rawNext, 0, _currentOptions.Count - 1);
+            int next = Math.Clamp(i + (e.Key == VirtualKey.Down ? 1 : -1), 0, _currentOptions.Count - 1);
             if (next != i && GetButtonAt(ItemsOptions, next) is Button option &&
                 option.Focus(FocusState.Keyboard))
             {

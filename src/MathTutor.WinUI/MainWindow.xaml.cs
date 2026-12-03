@@ -78,8 +78,53 @@ public sealed partial class MainWindow : Window
         // Publicar los atajos globales en el árbol de UIA para que lectores de
         // pantalla los anuncien al recorrer la ventana.
         AutomationProperties.SetAcceleratorKey(RootGrid, "F1, F2, F3, F4, F5, F6, Escape");
-        RootGrid.PreviewKeyDown += (_, _) => _acc.ClearFocusSpeechSuppression();
+        RootGrid.PreviewKeyDown += RootGrid_PreviewKeyDown;
         RootGrid.PointerPressed += (_, _) => _acc.ClearFocusSpeechSuppression();
+    }
+
+    private void RootGrid_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        _acc.ClearFocusSpeechSuppression();
+
+        switch (e.Key)
+        {
+            case Windows.System.VirtualKey.F1:
+                e.Handled = true;
+                if (_missionDialogOpen)
+                    _acc.AnnounceAssertive(_missionDialogMessage ?? string.Empty);
+                else
+                    RepeatActiveViewVoice();
+                break;
+            case Windows.System.VirtualKey.F2:
+                e.Handled = true;
+                _acc.ToggleSpeech();
+                break;
+            case Windows.System.VirtualKey.F3:
+                e.Handled = true;
+                _acc.CycleTheme();
+                break;
+            case Windows.System.VirtualKey.F4:
+                e.Handled = true;
+                _acc.CycleFontSize();
+                break;
+            case Windows.System.VirtualKey.F5:
+                if (!HasModalPopupOpen())
+                {
+                    e.Handled = true;
+                    OpenProfile();
+                }
+                break;
+            case Windows.System.VirtualKey.F6:
+                if (!HasModalPopupOpen())
+                {
+                    e.Handled = true;
+                    if (CanLeaveProfileWithoutSaving())
+                    {
+                        OpenMap();
+                    }
+                }
+                break;
+        }
     }
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -454,6 +499,7 @@ public sealed partial class MainWindow : Window
             Padding = new Thickness(16),
             Child = content
         };
+        AutomationProperties.SetLiveSetting(card, AutomationLiveSetting.Assertive);
 
         string spoken = isReview
             ? $"¡Repaso completado! {spokenStarsSummary} Presiona Enter o Escape para volver al menú."
@@ -468,7 +514,22 @@ public sealed partial class MainWindow : Window
 
         void AnnounceInDialog()
         {
-            _acc.AnnounceAssertive(_missionDialogMessage ?? string.Empty);
+            string msg = _missionDialogMessage ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(msg))
+                return;
+
+            var cardPeer = FrameworkElementAutomationPeer.FromElement(card)
+                           ?? FrameworkElementAutomationPeer.CreatePeerForElement(card);
+            cardPeer?.RaiseNotificationEvent(
+                AutomationNotificationKind.ActionCompleted,
+                AutomationNotificationProcessing.All,
+                msg,
+                "MathTutorDialog");
+
+            if (_acc.IsInternalAudioEnabled && !_acc.Speech.IsExternalScreenReaderActive())
+            {
+                _acc.Speech.SpeakInternalOnly(msg, interruptPrevious: true);
+            }
         }
 
         var dialog = new ContentDialog
@@ -513,7 +574,7 @@ public sealed partial class MainWindow : Window
         // El F1 del diálogo lo gestiona el acelerador global (OnHelpAccelerator)
         // consultando _missionDialogMessage, evitando la doble invocación.
 
-        dialog.Opened += (_, _) => DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, AnnounceInDialog);
+        dialog.Opened += (_, _) => AccessibilityManager.ScheduleDeferredFocus(card, AnnounceInDialog, 120);
 
         // El acelerador de Escape global queda silenciado mientras este diálogo está abierto;
         // el propio diálogo gestiona Escape para cerrarse sin salir de la etapa actual.
@@ -588,9 +649,7 @@ public sealed partial class MainWindow : Window
         if (string.IsNullOrWhiteSpace(message) || _isClosing)
             return;
 
-        var priority = immediate ? DispatcherQueuePriority.Normal : DispatcherQueuePriority.Low;
-
-        DispatcherQueue.TryEnqueue(priority, () =>
+        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Normal, () =>
         {
             if (_isClosing) return;
 
@@ -662,10 +721,33 @@ public sealed partial class MainWindow : Window
         _acc.CycleFontSize();
     }
 
-    private bool HasModalPopupOpen() =>
-        _missionDialogOpen ||
-        (RootGrid.XamlRoot is not null &&
-         Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(RootGrid.XamlRoot).Count > 0);
+    private bool HasContentDialogOpen()
+    {
+        if (RootGrid.XamlRoot is null)
+            return false;
+
+        foreach (var popup in Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(RootGrid.XamlRoot))
+        {
+            if (popup.Child is ContentDialog)
+                return true;
+        }
+        return false;
+    }
+
+    private bool HasLightDismissPopupOpen()
+    {
+        if (RootGrid.XamlRoot is null)
+            return false;
+
+        foreach (var popup in Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(RootGrid.XamlRoot))
+        {
+            if (popup.IsLightDismissEnabled)
+                return true;
+        }
+        return false;
+    }
+
+    private bool HasModalPopupOpen() => _missionDialogOpen || HasContentDialogOpen();
 
     private bool CanLeaveProfileWithoutSaving()
     {
@@ -709,9 +791,9 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        // Dejar que ContentDialog, ComboBox o MenuFlyout abiertos procesen Escape por sí mismos.
-        if (RootGrid.XamlRoot is not null &&
-            Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(RootGrid.XamlRoot).Count > 0)
+        // Dejar que ContentDialog, ComboBox o MenuFlyout abiertos procesen Escape por sí mismos
+        // (sin bloquearse por ToolTips u otros popups no modales).
+        if (HasContentDialogOpen() || HasLightDismissPopupOpen())
         {
             return;
         }

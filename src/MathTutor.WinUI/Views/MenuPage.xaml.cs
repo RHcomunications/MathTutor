@@ -24,6 +24,8 @@ public class TopicDisplayItem
     public string AccessibleButtonName { get; set; } = string.Empty;
     public string AccessibleActionName { get; set; } = string.Empty;
     public bool IsUnlocked { get; set; } = true;
+
+    public override string ToString() => AccessibleButtonName;
 }
 
 public sealed partial class MenuPage : Page
@@ -190,21 +192,17 @@ public sealed partial class MenuPage : Page
         }
 
         int completedCount = allowedTopics.Count(t => profile.CompletedLessonIds.Contains(t.Id));
-        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        if (announceWelcome)
         {
-            if (!IsLoaded) return;
-            FocusFirstMissionItem();
-
-            if (!announceWelcome)
-                return;
-
             _acc.Announce(
                 $"Bienvenido a MathTutor, {profile.Name}. Menú de misiones para {GetAcademicLevelName(profile.CurrentLevel)}. " +
                 $"Tienes {profile.StarsTotal} estrellas y {completedCount} de {allowedTopics.Count} misiones completadas. " +
                 "Usa las flechas arriba y abajo para elegir misión y presiona Enter para comenzar.",
                 speak: true,
                 playTone: true);
-        });
+        }
+
+        AccessibilityManager.ScheduleDeferredFocus(this, FocusFirstMissionItem);
     }
 
     public void FocusInitialElement() => FocusFirstMissionItem();

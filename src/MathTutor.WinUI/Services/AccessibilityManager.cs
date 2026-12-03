@@ -112,6 +112,32 @@ public class AccessibilityManager
     }
 
     /// <summary>
+    /// Programa el foco inicial tras emitir el anuncio de bienvenida/contenido
+    /// para que los lectores de pantalla lean primero la pantalla y luego el control enfocado.
+    /// </summary>
+    public static void ScheduleDeferredFocus(Microsoft.UI.Xaml.FrameworkElement owner, Action focusAction, int delayMs = 150)
+    {
+        var timer = owner.DispatcherQueue?.CreateTimer();
+        if (timer is null)
+        {
+            focusAction();
+            return;
+        }
+
+        timer.Interval = TimeSpan.FromMilliseconds(delayMs);
+        timer.IsRepeating = false;
+        timer.Tick += (_, _) =>
+        {
+            timer.Stop();
+            if (owner.IsLoaded)
+            {
+                focusAction();
+            }
+        };
+        timer.Start();
+    }
+
+    /// <summary>
     /// Envía un anuncio separando Canal B (lector de pantalla, según la preferencia)
     /// y Canal A (efectos de audio internos del juego, controlados por F2).
     /// </summary>

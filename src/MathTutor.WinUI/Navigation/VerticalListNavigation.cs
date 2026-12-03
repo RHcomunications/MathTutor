@@ -51,6 +51,17 @@ internal static class VerticalListNavigation
         list.SelectedIndex = index;
         list.ScrollIntoView(list.SelectedItem);
 
+        if (e.Key is VirtualKey.PageUp or VirtualKey.PageDown or VirtualKey.Home or VirtualKey.End)
+        {
+            string? targetName = list.SelectedItem is DependencyObject depTarget
+                ? AutomationProperties.GetName(depTarget)
+                : list.SelectedItem?.ToString();
+            string posMsg = string.IsNullOrWhiteSpace(targetName)
+                ? $"Elemento {index + 1} de {list.Items.Count}."
+                : $"Elemento {index + 1} de {list.Items.Count}: {targetName}";
+            AccessibilityManager.Instance.Announce(posMsg, speak: true);
+        }
+
         if (list.ContainerFromIndex(index) is ListViewItem item)
         {
             item.Focus(FocusState.Keyboard);

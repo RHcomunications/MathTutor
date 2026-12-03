@@ -254,17 +254,13 @@ public sealed partial class MapPage : Page
 
         if (!_isRepainting)
         {
-            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
-            {
-                if (!IsLoaded) return;
-                FocusSelectedStationItem();
+            _acc.Announce(
+                $"Mapa del Reino Matemágico. Estaciones del Sendero de Aventuras. Has desbloqueado {unlockedCount} de {badges.Count} trofeos. " +
+                "Usa las flechas arriba y abajo para explorar las estaciones, presiona Enter para comenzar, o Tab para revisar tu sala de trofeos.",
+                speak: true,
+                playTone: true);
 
-                _acc.Announce(
-                    $"Mapa del Reino Matemágico. Estaciones del Sendero de Aventuras. Has desbloqueado {unlockedCount} de {badges.Count} trofeos. " +
-                    "Usa las flechas arriba y abajo para explorar las estaciones, presiona Enter para comenzar, o Tab para revisar tu sala de trofeos.",
-                    speak: true,
-                    playTone: true);
-            });
+            AccessibilityManager.ScheduleDeferredFocus(this, FocusSelectedStationItem);
         }
     }
 

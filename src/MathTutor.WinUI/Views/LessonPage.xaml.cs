@@ -28,7 +28,7 @@ public sealed partial class LessonPage : Page
 
     private void LessonPage_Loaded(object sender, RoutedEventArgs e)
     {
-        BtnNextOrStart.Focus(FocusState.Programmatic);
+        AccessibilityManager.ScheduleDeferredFocus(this, () => BtnNextOrStart.Focus(FocusState.Programmatic));
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
