@@ -189,8 +189,8 @@ No sé qué hacer:
 
 NOVEDADES DE ESTA VERSIÓN (v1.11.4)
 
-- Opciones y elementos siempre visibles para lector de pantalla: las respuestas y objetos del reto ahora están siempre presentes desde que inicia el ejercicio y se recorren con las cuatro flechas (arriba, abajo, izquierda y derecha) sin perder el foco tras un intento incorrecto.
-- Bienvenida clara en cada pantalla: al entrar al menú, perfil, mapa, lección o reto, el foco se coloca primero y el lector o la voz interna anuncian la bienvenida completa sin cortarla.
+- Opciones y elementos siempre visibles para lector de pantalla: todos los objetos y respuestas del reto existen desde el inicio, se recorren verticalmente con flechas arriba y abajo (con tope en los extremos, pasando a respuestas con Tab o teclas 1 a 4) y conservan el foco tras fallar; en conteo, la nota musical suena al pulsar Enter o Espacio.
+- Orden de lectura claro en cada pantalla: al entrar al menú, perfil, mapa, lección o reto, primero se anuncia el título y la bienvenida de la pantalla y después se ubica el foco inicial, con respuesta directa de F5, F6 y demás atajos.
 - Voz y tecla F2 más confiables: si el usuario usa voz interna y apaga los anuncios al lector, el programa sigue hablando; al reactivar con F2 se respetan exactamente las preferencias del perfil.
 - Diálogos, repaso y progresión coherentes: instrucciones honestas en el diálogo de misión completada, repaso de ejercicios fallados sin sumar estrellas fantasma y con salida limpia al menú, bloqueo progresivo uniforme entre menú y mapa, estrellas incluidas en el nombre de misiones completadas y navegación mejorada con Inicio, Fin y Re Pág/Av Pág.
 
