@@ -1,6 +1,6 @@
 ﻿MATH TUTOR ACCESIBLE
 Guía para familias, docentes y estudiantes
-Versión 1.11.3 - Diciembre de 2026
+Versión 1.11.4 - Diciembre de 2026
 
 QUÉ ES MATH TUTOR
 
@@ -35,7 +35,7 @@ nada para usar el programa.
 
 CÓMO ABRIRLO
 
-1. Descarga el archivo MathTutor-v1.11.3-Windows.zip
+1. Descarga el archivo MathTutor-v1.11.4-Windows.zip
    desde la página de esta versión.
 
 2. Haz clic derecho sobre el archivo descargado y elige
@@ -187,13 +187,13 @@ No sé qué hacer:
 - Presiona F1 para escuchar o leer la instrucción otra vez.
 - Consulta el secreto matemático que aparece en la pantalla.
 
-NOVEDADES DE ESTA VERSIÓN (v1.11.3)
+NOVEDADES DE ESTA VERSIÓN (v1.11.4)
 
-- Regionalización monetaria real por país: soporte para México, Colombia, Argentina, Perú y Chile con denominaciones circulantes, precios realistas, Argentina con billetes y títulos/lecciones sin "centavos" en países sin moneda fraccionaria, además de lectura natural para Perú.
-- Voz, teclado y accesibilidad mejorados: lectura interna del foco cuando no hay lector externo, adaptaciones visuales para discapacidad auditiva, foco inicial seguro en Perfil, silencio temporal de sesión con F2, confirmación segura en diálogos y navegación fluida en la lista de edad.
-- Flujo pedagógico y repaso personalizado: anuncio de etapa, botón "Repetir misión" con menos de 3 estrellas, conteo de errores en resumen, nuevos retos procedimentales en Jardín al repetir, repaso exacto de ejercicios fallados y creación de perfil nuevo desde Perfil.
-- Ejercicios más claros: opciones y objetos interactivos sin revelar la respuesta, datos recorribles en estadística, ejemplo guiado distinto al primer reto y plurales correctos en español ("flores", "corazones").
+- Opciones y elementos siempre visibles para lector de pantalla: las respuestas y objetos del reto ahora están siempre presentes desde que inicia el ejercicio y se recorren con las cuatro flechas (arriba, abajo, izquierda y derecha) sin perder el foco tras un intento incorrecto.
+- Bienvenida clara en cada pantalla: al entrar al menú, perfil, mapa, lección o reto, el foco se coloca primero y el lector o la voz interna anuncian la bienvenida completa sin cortarla.
+- Voz y tecla F2 más confiables: si el usuario usa voz interna y apaga los anuncios al lector, el programa sigue hablando; al reactivar con F2 se respetan exactamente las preferencias del perfil.
+- Diálogos, repaso y progresión coherentes: instrucciones honestas en el diálogo de misión completada, repaso de ejercicios fallados sin sumar estrellas fantasma y con salida limpia al menú, bloqueo progresivo uniforme entre menú y mapa, estrellas incluidas en el nombre de misiones completadas y navegación mejorada con Inicio, Fin y Re Pág/Av Pág.
 
 MathTutor Accesible
-Versión 1.11.3
+Versión 1.11.4
 Diciembre de 2026

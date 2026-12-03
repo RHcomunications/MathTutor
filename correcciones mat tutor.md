@@ -1145,3 +1145,26 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 - **Resultado de Pruebas:** 284 pruebas unitarias aprobadas al 100% (`284 passed, 0 failed, 0 skipped`).
 - **Compilación `MathTutor.WinUI` (`x64`):** 0 advertencias, 0 errores.
 - **Versión:** elevada a `1.11.3` en `MathTutor.Core.csproj`, `MathTutor.WinUI.csproj`, `LEEME.txt`, `README.md` y `context.md`.
+
+---
+
+## 🛠️ Correcciones de Lectores de Pantalla, Foco, Voz y Flujo de Misiones — Release v1.11.4 (dic 2026)
+
+### Resumen de cambios implementados (`N1–N6`, `M1–M10`, `V1–V9`)
+
+- **Opciones y manipulables siempre presentes (`GamePage.xaml`, `GamePage.xaml.cs`):**
+  - Reemplazo de `ItemsRepeater` por `ItemsControl` no virtualizado para que botones de opciones y manipulables existan siempre en el árbol UIA; `GameOptionView` con `INotifyPropertyChanged` (`MarkWrong()`) conserva botones y foco tras fallar; soporte de 4 flechas entre manipulables y opciones; identificación real de ítems no-conteo en Kínder; anuncio inicial corto y guardas contra doble clic y callbacks obsoletos.
+- **Bienvenida sin taparse con el foco (`AccessibilityManager`, `MainWindow`, `MenuPage`, `MapPage`, `ProfilePage`, `GamePage`):**
+  - Enfoque inicial ejecutado antes del anuncio de bienvenida con `AutomationNotificationProcessing.All`, supresión temporal de `RootGrid_GotFocus` durante anuncios de pantalla, eliminación de doble lectura en `TxtLiveAnnouncement` y lectura de `TextBox` de solo lectura y `ComboBox`.
+- **Voz, `F2` y canales (`SpeechService`, `AccessibilityManager`, `MainWindow`, `README.md`):**
+  - Voz interna habilitada cuando `ScreenReaderAnnouncements` está desactivado (`V4`), restauración exacta de preferencias del perfil en `F2` sin cortar su aviso (`V5`/`V6`), limpieza de audio en `RootFrame.Navigating` (`V7`), retiro de P/Invoke sin DLL de `nvdaControllerClient64.dll` (`V2`) y corrección de `FreedomSci.JawsApi` (`V3`).
+- **Diálogos, repaso, menú y lección (`MainWindow`, `MenuPage`, `VerticalListNavigation`, `LessonPage`, `ProfilePage`):**
+  - Textos honestos en `OnMissionCompleted`, estilo secundario y un solo botón de salida cuando no hay siguiente misión (`M1`/`M10`); `review_failed` sin estrellas fantasma y con `Escape` regresando al menú (`M2`/`M3`).
+  - `MenuPage` alineada con `MapPage` y `GetNextTopic` en orden canónico, bloqueo progresivo y estrellas en nombre accesible (`M4`/`M5`/`M8`); `VerticalListNavigation` ignora botones de `Header`, anuncia extremos y soporta `Home`/`End`/`PageUp`/`PageDown` (`M6`/`M7`).
+  - `LessonPage` conserva foco al retroceder, soporta `Enter`/`Espacio` y nombra botones reales (`M9`); `ProfilePage` unifica `"Discapacidad motriz: dificultades motoras finas"` (`N5`); `MainWindow` protege popups modales y perfil sin guardar frente a `Escape`/`F5`/`F6`.
+
+### Cierre de Implementación - Release v1.11.4
+
+- **Resultado de Pruebas:** 284 pruebas unitarias aprobadas al 100% (`284 passed, 0 failed, 0 skipped`).
+- **Compilación `MathTutor.WinUI` (`x64`):** 0 advertencias, 0 errores.
+- **Versión:** elevada a `1.11.4` en `MathTutor.Core.csproj`, `MathTutor.WinUI.csproj`, `LEEME.txt`, `README.md` y `context.md`.

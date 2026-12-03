@@ -662,3 +662,22 @@ Release de mejoras integrales sobre la auditoría v2 y revisión posterior a `v1
 - **Suite Automatizada:**
   - 284/284 pruebas unitarias superadas al 100% (0 advertencias, 0 errores en `MathTutor.WinUI`).
   - Versión general del sistema elevada a `1.11.3`.
+
+
+## 12. Accesibilidad con Lectores de Pantalla, Foco, Voz y Flujo de Misiones v1.11.4 (dic 2026)
+
+Release enfocada en pruebas reales con Narrador/NVDA y consistencia de flujo (`N1–N6`, `M1–M10`, `V1–V9`):
+- **Opciones, manipulables y foco (`GamePage`, `LessonPage`, `VerticalListNavigation`):**
+  - Reemplazo de `ItemsRepeater` virtualizado por `ItemsControl` no virtualizado (`VariableSizedWrapGrid` y `StackPanel` vertical) para materializar todas las opciones y manipulables en UIA desde el inicio; `GameOptionView` implementa `INotifyPropertyChanged` (`MarkWrong()`) sin destruir botones ni perder foco.
+  - Navegación con las cuatro flechas en opciones y transición fluida entre manipulables y respuestas; identidad visible en manipulables no-conteo de Kínder; protección de doble clic y callbacks diferidos.
+  - `VerticalListNavigation` respeta los botones de `ListView.Header`, anuncia extremos y soporta `Home`, `End`, `PageUp` y `PageDown`; `LessonPage` conserva el foco al retroceder al paso 1, soporta `Enter`/`Espacio` y nombra los botones reales.
+- **Bienvenida, voz y teclado (`AccessibilityManager`, `SpeechService`, `MainWindow`, vistas):**
+  - Foco inicial ejecutado antes del anuncio de bienvenida con `AutomationNotificationProcessing.All`, supresión temporal de `RootGrid_GotFocus` para evitar cortes en voz interna, eliminación de doble notificación en `TxtLiveAnnouncement` y lectura de `TextBox` de solo lectura y `ComboBox` en `ExtractAccessibleFocusLabel`.
+  - Voz interna activa cuando `ScreenReaderAnnouncements` está apagado (`V4`), restauración fiel de preferencias del perfil con `F2` (`V5`/`V6`), limpieza de audio en `RootFrame.Navigating` (`V7`), retiro de código muerto P/Invoke de `nvdaControllerClient64.dll` (`V2`) y corrección de `FreedomSci.JawsApi` (`V3`).
+  - Guardas en `MainWindow` para que `Escape`/`F5`/`F6` no cierren ni naveguen sobre diálogos modales abiertos o sin perfil guardado.
+- **Diálogos, repaso y menú/mapa (`MainWindow`, `MenuPage`, `ProfilePage`):**
+  - Textos honestos en `OnMissionCompleted` acordes a `DefaultButton = Close`, estilo en botón secundario y eliminación de botón de salida duplicado; `review_failed` excluido de `CompletedLessonIds`/`LessonStarRatings` y con `Escape` regresando al menú.
+  - `MenuPage` alineada con `MapPage` y `GetNextTopic` en orden canónico, bloqueo progresivo y estrellas en `AccessibleButtonName`; `ProfilePage` unifica `"Discapacidad motriz: dificultades motoras finas"`.
+- **Suite Automatizada:**
+  - 284/284 pruebas unitarias superadas al 100% (0 advertencias, 0 errores en `MathTutor.WinUI`).
+  - Versión general del sistema elevada a `1.11.4`.
