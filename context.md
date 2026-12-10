@@ -681,3 +681,14 @@ Release enfocada en pruebas reales con Narrador/NVDA y consistencia de flujo (`N
 - **Suite Automatizada:**
   - 284/284 pruebas unitarias superadas al 100% (0 advertencias, 0 errores en `MathTutor.WinUI`).
   - Versión general del sistema elevada a `1.11.4`.
+
+
+## 13. Canal A con Voces Pre-generadas (.ogg), Caché Local y Respaldo del Sistema v1.11.5 (dic 2026)
+
+- **Proveedor de voz local (`PttsSpeechProvider` en `MathTutor.Core` y `SpeechService` en `MathTutor.WinUI`):**
+  - Prioridad de reproducción en Canal A (sin lector externo activo o con anuncios al lector desactivados): carpeta local opcional `voices\<sha256>.ogg` junto al ejecutable → caché local `%LocalAppData%\MathTutor\tts-cache\ptts\<sha256>.wav` → respaldo automático instantáneo al sintetizador de Windows (`SpeechSynthesizer`) para frases dinámicas o equipos sin paquetes locales.
+  - Velocidad de reproducción fijada en `1.0` natural para los audios pre-generados/en caché respetando el volumen del perfil.
+  - Ni `ptts.exe` ni el modelo Phonon se distribuyen en el repositorio Git; los audios `.ogg` pre-generados (`voices/`) se incluyen únicamente en el paquete ZIP de distribución de la release.
+- **Suite Automatizada:**
+  - 289/289 pruebas unitarias superadas al 100% (incluyendo `PttsSpeechProviderTests`).
+  - Versión general del sistema elevada a `1.11.5`.

@@ -1168,3 +1168,17 @@ Implementación completada al 100% cubriendo los 15 hallazgos de usabilidad, foc
 - **Resultado de Pruebas:** 284 pruebas unitarias aprobadas al 100% (`284 passed, 0 failed, 0 skipped`).
 - **Compilación `MathTutor.WinUI` (`x64`):** 0 advertencias, 0 errores.
 - **Versión:** elevada a `1.11.4` en `MathTutor.Core.csproj`, `MathTutor.WinUI.csproj`, `LEEME.txt`, `README.md` y `context.md`.
+
+---
+
+## 🛠️ Canal A con Voces Pre-generadas (.ogg) y Respaldo Automático — Release v1.11.5 (dic 2026)
+
+- **Proveedor de voz (`PttsSpeechProvider.cs`, `SpeechService.cs`, `PttsSpeechProviderTests.cs`):**
+  - Soporte en Canal A para reproducir al instante audios `.ogg` pre-generados en una carpeta local opcional `voices\` junto al ejecutable o caché local `%LocalAppData%\MathTutor\tts-cache\ptts\`, manteniendo velocidad fija `1.0` y respaldo automático inmediato al sintetizador de Windows para frases dinámicas o equipos sin archivos locales.
+  - Los binarios/modelos externos permanecen fuera del repositorio y del paquete; la carpeta `voices/` con los 7,435 audios `.ogg` pre-generados se incluye en el ZIP de distribución de la release (fuera de Git).
+
+### Cierre de Implementación - Release v1.11.5
+
+- **Resultado de Pruebas:** 289 pruebas unitarias aprobadas al 100% (`289 passed, 0 failed, 0 skipped`).
+- **Compilación `MathTutor.WinUI` (`x64`):** 0 advertencias, 0 errores.
+- **Versión:** elevada a `1.11.5` en `MathTutor.Core.csproj`, `MathTutor.WinUI.csproj`, `LEEME.txt`, `README.md` y `context.md`.

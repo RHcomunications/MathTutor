@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
+using MathTutor.Core.Services;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Media.SpeechSynthesis;
@@ -34,6 +35,7 @@ public class SpeechService : IDisposable
     private SpeechSynthesizer? _internalSynthesizer;
     private MediaPlayer? _internalPlayer;
     private CancellationTokenSource? _internalSpeechCts;
+    private readonly PttsSpeechProvider _pttsProvider = new();
     private long _screenReaderCacheTicks = -10000;
     private bool _cachedExternalScreenReaderActive;
 
@@ -272,6 +274,16 @@ public class SpeechService : IDisposable
     {
         _speechVolume = Math.Clamp(volume, 0, 100);
         ApplyInternalSynthesizerOptions();
+        if (_internalPlayer != null)
+        {
+            try
+            {
+                _internalPlayer.Volume = _speechVolume / 100.0;
+            }
+            catch
+            {
+            }
+        }
     }
 
     private void ApplyInternalSynthesizerOptions()
@@ -292,6 +304,14 @@ public class SpeechService : IDisposable
         }
     }
 
+    private void EnsureInternalPlayerInitialized()
+    {
+        if (_internalPlayer == null)
+        {
+            _internalPlayer = new MediaPlayer();
+        }
+    }
+
     private void EnsureInternalVoiceInitialized()
     {
         if (_internalSynthesizer == null)
@@ -306,10 +326,7 @@ public class SpeechService : IDisposable
             ApplyInternalSynthesizerOptions();
         }
 
-        if (_internalPlayer == null)
-        {
-            _internalPlayer = new MediaPlayer();
-        }
+        EnsureInternalPlayerInitialized();
     }
 
     private async Task SpeakInternalAsync(string text, bool interruptPrevious)
@@ -321,14 +338,34 @@ public class SpeechService : IDisposable
                 StopInternalVoice();
             }
 
-            EnsureInternalVoiceInitialized();
-            if (_internalSynthesizer == null || _internalPlayer == null)
-                return;
-
             var cts = new CancellationTokenSource();
             var previousCts = Interlocked.Exchange(ref _internalSpeechCts, cts);
             previousCts?.Cancel();
             previousCts?.Dispose();
+
+            // Intentar primero con audio pre-generado (.ogg en voices/) o caché local existente.
+            // Las frases dinámicas nuevas pasan directo a la voz de Windows sin demora de carga.
+            string? pttsWavPath = _pttsProvider.FindAvailableAudioPath(text);
+            if (!string.IsNullOrWhiteSpace(pttsWavPath))
+            {
+                if (cts.IsCancellationRequested || !_internalVoiceEnabled)
+                    return;
+
+                EnsureInternalPlayerInitialized();
+                if (_internalPlayer == null)
+                    return;
+
+                _internalPlayer.Volume = Math.Clamp(_speechVolume / 100.0, 0.0, 1.0);
+                _internalPlayer.PlaybackSession.PlaybackRate = 1.0;
+                _internalPlayer.Source = MediaSource.CreateFromUri(new Uri(pttsWavPath));
+                _internalPlayer.Play();
+                return;
+            }
+
+            // Respaldo automático a la voz del sistema si ptts no está disponible o falla.
+            EnsureInternalVoiceInitialized();
+            if (_internalSynthesizer == null || _internalPlayer == null)
+                return;
 
             var stream = await _internalSynthesizer.SynthesizeTextToStreamAsync(text).AsTask(cts.Token);
             if (cts.IsCancellationRequested || !_internalVoiceEnabled)
@@ -337,10 +374,15 @@ public class SpeechService : IDisposable
                 return;
             }
 
+            _internalPlayer.Volume = 1.0;
+            _internalPlayer.PlaybackSession.PlaybackRate = 1.0;
             _internalPlayer.Source = MediaSource.CreateFromStream(stream, stream.ContentType);
             _internalPlayer.Play();
         }
         catch (OperationCanceledException)
+        {
+        }
+        catch (ObjectDisposedException)
         {
         }
         catch

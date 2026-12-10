@@ -1,6 +1,6 @@
 ﻿MATH TUTOR ACCESIBLE
 Guía para familias, docentes y estudiantes
-Versión 1.11.4 - Diciembre de 2026
+Versión 1.11.5 - Diciembre de 2026
 
 QUÉ ES MATH TUTOR
 
@@ -35,7 +35,7 @@ nada para usar el programa.
 
 CÓMO ABRIRLO
 
-1. Descarga el archivo MathTutor-v1.11.4-Windows.zip
+1. Descarga el archivo MathTutor-v1.11.5-Windows.zip
    desde la página de esta versión.
 
 2. Haz clic derecho sobre el archivo descargado y elige
@@ -187,13 +187,11 @@ No sé qué hacer:
 - Presiona F1 para escuchar o leer la instrucción otra vez.
 - Consulta el secreto matemático que aparece en la pantalla.
 
-NOVEDADES DE ESTA VERSIÓN (v1.11.4)
+NOVEDADES DE ESTA VERSIÓN (v1.11.5)
 
-- Opciones y elementos siempre visibles para lector de pantalla: todos los objetos y respuestas del reto existen desde el inicio, se recorren verticalmente con flechas arriba y abajo (con tope en los extremos, pasando a respuestas con Tab o teclas 1 a 4) y conservan el foco tras fallar; en conteo, la nota musical suena al pulsar Enter o Espacio.
-- Orden de lectura claro en cada pantalla: al entrar al menú, perfil, mapa, lección o reto, primero se anuncia el título y la bienvenida de la pantalla y después se ubica el foco inicial, con respuesta directa de F5, F6 y demás atajos.
-- Voz y tecla F2 más confiables: si el usuario usa voz interna y apaga los anuncios al lector, el programa sigue hablando; al reactivar con F2 se respetan exactamente las preferencias del perfil.
-- Diálogos, repaso y progresión coherentes: instrucciones honestas en el diálogo de misión completada, repaso de ejercicios fallados sin sumar estrellas fantasma y con salida limpia al menú, bloqueo progresivo uniforme entre menú y mapa, estrellas incluidas en el nombre de misiones completadas y navegación mejorada con Inicio, Fin y Re Pág/Av Pág.
+- Voces pre-generadas en español (carpeta voices/): incluye más de 7,400 audios en formato .ogg (voz Danae) para títulos, lecciones, pistas, opciones y conteos, con respaldo automático e instantáneo a la voz de Windows en frases dinámicas.
+- Mantiene todas las mejoras de accesibilidad con lectores de pantalla (NVDA y Narrador), navegación vertical con topes, bienvenida clara en cada pantalla, F2 temporal y flujo de misiones de v1.11.4.
 
 MathTutor Accesible
-Versión 1.11.4
+Versión 1.11.5
 Diciembre de 2026
